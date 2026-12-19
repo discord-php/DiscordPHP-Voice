@@ -14,7 +14,8 @@ Before doing anything else in a session on this repo, invoke the **`/caveman ult
   - `.github/copilot-instructions.md` — the most detailed architecture + conventions reference. Read it before any non-trivial change.
   - `docs/AUDIO_PIPELINE.md`, `docs/DAVE.md`, `docs/PROTOCOL.md`, `docs/TROUBLESHOOTING.md` — Mermaid diagrams and protocol details.
   - `CONTRIBUTING.md` — setup, code style, pre-push checklist.
-  - `.github/skills/discord-voice-spec/SKILL.md` — the protocol-lookup skill for verifying opcodes / DAVE behaviour against Discord's official docs.
+  - `.agents/skills/discord-voice-spec/SKILL.md` — the protocol-lookup skill for verifying opcodes / DAVE behaviour against Discord's official docs.
+  - `AGENTS.md` — the skills index (`voice-install-dependencies`, `voice-library-usage`, `discord-voice-spec`). Skills are edited in `.agents/skills/` and mirrored to `.claude/skills/` with `php scripts/sync-agent-skills.php`; CI fails if the mirror drifts.
 
 ## Common Commands
 
@@ -87,5 +88,7 @@ The full breakdown lives in `.github/copilot-instructions.md` — the points bel
 
 ## Useful Cross-References
 
-- Voice protocol questions (opcode numbers, payload shapes, DAVE/MLS, encryption modes, `seq_ack`) → use the `discord-voice-spec` skill in `.github/skills/discord-voice-spec/`. It queries Discord's official docs via MCP and is the authoritative answer for protocol details.
+- Voice protocol questions (opcode numbers, payload shapes, DAVE/MLS, encryption modes, `seq_ack`) → use the `discord-voice-spec` skill in `.agents/skills/discord-voice-spec/`. It queries Discord's official docs via MCP and is the authoritative answer for protocol details.
 - Library docs / API references for third-party deps (ReactPHP, libdave, etc.) → use the Context7 MCP server rather than guessing.
+- Installing or diagnosing runtime dependencies (libdave, ffmpeg, libopus, ext-ffi, ext-sodium) → use the `voice-install-dependencies` skill; `php scripts/check-dependencies.php` reports what is missing.
+- Writing bot code against the public API (join, play, record, events) → use the `voice-library-usage` skill.
