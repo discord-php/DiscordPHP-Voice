@@ -287,7 +287,7 @@ class WS implements GatewayCoordinatorHost
         if (! $this->sentLoginFrame) {
             $this->handleSendingOfLoginFrame();
             $this->sentLoginFrame = true;
-        } elseif ($this->vc->reconnecting && isset($this->data['token']) && null !== VoiceSessions::sessionId($this->discord, $this->vc->channel->guild_id)) {
+        } elseif ($this->canResume()) {
             $this->handleResume();
         } else {
             $this->getLogger()->debug('existing voice session or data not found, re-sending identify', ['guild_id' => $this->vc->channel->guild_id]);
@@ -397,7 +397,7 @@ class WS implements GatewayCoordinatorHost
         $ready = $this->discord->factory(Ready::class, (array) $data->d, true);
 
         $this->vc->ssrc = $ready->ssrc;
-        $this->getLogger()->debug('received voice ready packet', ['data' => json_decode(json_encode($data->d), true)]);
+        $this->getLogger()->debug('received voice ready packet', ['data' => $this->payloadDataForLog($data)]);
 
         // Select Protocol (sent once IP discovery answers) carries whatever mode is chosen here.
         $offered = $data->d['modes'] ?? [];
@@ -484,7 +484,7 @@ class WS implements GatewayCoordinatorHost
         /** @var Speaking */
         $speaking = $this->discord->factory(Speaking::class, (array) $data->d, true);
 
-        $this->getLogger()->debug('received speaking packet', ['data' => json_decode(json_encode($data->d), true)]);
+        $this->getLogger()->debug('received speaking packet', ['data' => $this->payloadDataForLog($data)]);
         $this->vc->updateSpeakingStatus($speaking);
         $this->vc->emit('speaking', [$speaking->speaking, $speaking->user_id, $this->vc]);
         $this->vc->emit("speaking.{$speaking->user_id}", [$speaking->speaking, $this->vc]);
@@ -574,9 +574,7 @@ class WS implements GatewayCoordinatorHost
      */
     public function handleAny(Payload $data): void
     {
-        $any = $this->discord->factory(Any::class, (array) $data->d, true);
-
-        $this->getLogger()->debug('received any packet', ['data' => $any->__debugInfo()]);
+        $this->logReceivedPart(Any::class, $data, 'any');
     }
 
     /**
@@ -586,9 +584,7 @@ class WS implements GatewayCoordinatorHost
      */
     protected function handleFlags(Payload $data): void
     {
-        $flags = $this->discord->factory(Flags::class, (array) $data->d, true);
-
-        $this->getLogger()->debug('received flags packet', ['data' => $flags->__debugInfo()]);
+        $this->logReceivedPart(Flags::class, $data, 'flags');
     }
 
     /**
@@ -598,9 +594,23 @@ class WS implements GatewayCoordinatorHost
      */
     protected function handlePlatform(Payload $data): void
     {
-        $platform = $this->discord->factory(Platform::class, (array) $data->d, true);
+        $this->logReceivedPart(Platform::class, $data, 'platform');
+    }
 
-        $this->getLogger()->debug('received platform packet', ['data' => $platform->__debugInfo()]);
+    /**
+     * Builds the voice Part for an informational opcode and logs it at debug level.
+     *
+     * @param class-string<\Discord\Parts\Part> $class The Part the payload data hydrates.
+     * @param Payload                            $data  The received payload.
+     * @param string                             $name  The packet name used in the log message.
+     *
+     * @since 8.4.0
+     */
+    protected function logReceivedPart(string $class, Payload $data, string $name): void
+    {
+        $part = $this->discord->factory($class, (array) $data->d, true);
+
+        $this->getLogger()->debug("received {$name} packet", ['data' => $part->__debugInfo()]);
     }
 
     /**
@@ -682,12 +692,7 @@ class WS implements GatewayCoordinatorHost
      */
     public function sendHeartbeat(): void
     {
-        $data = ['t' => (int) microtime(true)];
-        if ($this->daveState->lastReceivedSequence !== null) {
-            $data['seq_ack'] = $this->daveState->lastReceivedSequence;
-        }
-
-        $this->send(VoicePayload::new(Op::VOICE_HEARTBEAT, $data));
+        $this->send(VoicePayload::new(Op::VOICE_HEARTBEAT, $this->withSeqAck(['t' => (int) microtime(true)])));
         $this->getLogger()->debug('sending heartbeat');
         $this->vc->emit('ws-heartbeat', []);
     }
@@ -705,15 +710,7 @@ class WS implements GatewayCoordinatorHost
 
         $this->vc->clientsConnected = [];
 
-        // Cancel heartbeat timers — both WS's own timer and VoiceClient's timer.
-        if (isset($this->heartbeat)) {
-            $this->getLoop()->cancelTimer($this->heartbeat);
-            unset($this->heartbeat);
-        }
-        if (null !== $this->vc->heartbeat) {
-            $this->getLoop()->cancelTimer($this->vc->heartbeat);
-            $this->vc->heartbeat = null;
-        }
+        $this->cancelHeartbeats();
 
         // Close UDP socket.
         if (isset($this->vc->udp)) {
@@ -752,6 +749,34 @@ class WS implements GatewayCoordinatorHost
     }
 
     /**
+     * The payload's `d` as plain arrays, for log context.
+     *
+     * @since 8.4.0
+     */
+    protected function payloadDataForLog(Payload $data): mixed
+    {
+        return json_decode(json_encode($data->d), true);
+    }
+
+    /**
+     * Cancels the heartbeat timers: this socket's own and the voice client's.
+     *
+     * @since 8.4.0
+     */
+    protected function cancelHeartbeats(): void
+    {
+        if (isset($this->heartbeat)) {
+            $this->getLoop()->cancelTimer($this->heartbeat);
+            unset($this->heartbeat);
+        }
+
+        if (null !== $this->vc->heartbeat) {
+            $this->getLoop()->cancelTimer($this->vc->heartbeat);
+            $this->vc->heartbeat = null;
+        }
+    }
+
+    /**
      * Handles sending the login frame to the voice WebSocket.
      *
      * This method sends the initial identification payload to the voice gateway
@@ -766,10 +791,9 @@ class WS implements GatewayCoordinatorHost
         }
 
         // Only a reconnect may resume; initial connects already have the VOICE_STATE_UPDATE session id.
-        if ($this->vc->reconnecting && isset($this->data['token']) && null !== VoiceSessions::sessionId($this->discord, $this->vc->channel->guild_id)) {
+        if ($this->canResume()) {
             $this->handleResume();
-            $this->sentLoginFrame = true;
-            $this->vc->sentLoginFrame = true;
+            $this->markLoginFrameSent();
 
             return;
         }
@@ -790,8 +814,50 @@ class WS implements GatewayCoordinatorHost
         $this->getLogger()->debug('sending identify', ['op' => $payload->op]);
 
         $this->send($payload);
+        $this->markLoginFrameSent();
+    }
+
+    /**
+     * Whether this connection should resume rather than identify: only a
+     * reconnect that still has its token and a voice session id may resume.
+     *
+     * @since 8.4.0
+     */
+    protected function canResume(): bool
+    {
+        return $this->vc->reconnecting
+            && isset($this->data['token'])
+            && null !== VoiceSessions::sessionId($this->discord, $this->vc->channel->guild_id);
+    }
+
+    /**
+     * Records that identify or resume went out, on this socket and on the voice client.
+     *
+     * @since 8.4.0
+     */
+    protected function markLoginFrameSent(): void
+    {
         $this->sentLoginFrame = true;
         $this->vc->sentLoginFrame = true;
+    }
+
+    /**
+     * Adds the last received gateway sequence as `seq_ack`, which heartbeats and
+     * resumes carry from voice gateway v8.
+     *
+     * @param array<string, mixed> $data
+     *
+     * @return array<string, mixed>
+     *
+     * @since 8.4.0
+     */
+    protected function withSeqAck(array $data): array
+    {
+        if ($this->daveState->lastReceivedSequence !== null) {
+            $data['seq_ack'] = $this->daveState->lastReceivedSequence;
+        }
+
+        return $data;
     }
 
     /**
@@ -799,21 +865,12 @@ class WS implements GatewayCoordinatorHost
      */
     protected function handleResume(): void
     {
-        $data = [
+        $payload = VoicePayload::new(Op::VOICE_RESUME, $this->withSeqAck([
             'server_id' => $this->vc->channel->guild_id,
             'session_id' => VoiceSessions::sessionId($this->discord, $this->vc->channel->guild_id),
             'token' => $this->data['token'],
             'max_dave_protocol_version' => $this->maxDaveProtocolVersion,
-        ];
-
-        if ($this->daveState->lastReceivedSequence !== null) {
-            $data['seq_ack'] = $this->daveState->lastReceivedSequence;
-        }
-
-        $payload = VoicePayload::new(
-            Op::VOICE_RESUME,
-            $data
-        );
+        ]));
 
         $this->getLogger()->debug('sending identify (resume)', ['packet' => $payload->__debugInfo()]);
 
