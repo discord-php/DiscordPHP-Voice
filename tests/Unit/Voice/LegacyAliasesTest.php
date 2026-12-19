@@ -32,6 +32,29 @@ it('resolves a pre-restructuring class name to the class that replaced it', func
     'OpusTags' => ['Discord\Voice\OpusTags', \Discord\Voice\Ogg\OpusTags::class],
 ]);
 
+it('declares every legacy name before anything autoloads it', function (string $legacy): void {
+    // class_exists(..., false) does not autoload, so this only holds if aliases.php ran eagerly.
+    // That is what lets `instanceof` and `catch` with an old name work.
+    expect(class_exists($legacy, false) || interface_exists($legacy, false) || enum_exists($legacy, false))->toBeTrue();
+})->with([
+    'Discord\Voice\Client\WS',
+    'Discord\Voice\Client\UDP',
+    'Discord\Voice\Client\Packet',
+    'Discord\Voice\Client\RtpHeader',
+    'Discord\Voice\Client\HeaderValuesEnum',
+    'Discord\Voice\Client\User',
+    'Discord\Voice\OggPage',
+    'Discord\Voice\OggStream',
+    'Discord\Voice\OpusHead',
+    'Discord\Voice\OpusTags',
+    'Discord\Voice\Helpers\Buffer',
+    'Discord\Voice\Helpers\FormatPackEnum',
+    'Discord\Voice\Helpers\ByteBuffer\AbstractBuffer',
+    'Discord\Voice\Helpers\ByteBuffer\Buffer',
+    'Discord\Voice\Helpers\ByteBuffer\ReadableBuffer',
+    'Discord\Voice\Helpers\ByteBuffer\WriteableBuffer',
+]);
+
 it('keeps legacy type hints working against the moved classes', function (): void {
     $key = random_bytes(SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_KEYBYTES);
     $packet = new \Discord\Voice\Rtp\Packet('opus', 1, 2, 3, false, $key, null, null, 4, \Discord\Voice\Rtp\EncryptionMode::AEAD_XCHACHA20_POLY1305_RTPSIZE);

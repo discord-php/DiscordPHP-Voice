@@ -32,7 +32,10 @@
     "autoload": {
         "psr-4": {
             "Discord\\": "src/Discord"
-        }
+        },
+        "files": [
+            "src/Discord/Voice/aliases.php"
+        ]
     },
     "suggest": {
         "ext-ffi": "Required for voice support."
