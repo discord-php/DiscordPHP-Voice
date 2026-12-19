@@ -22,7 +22,7 @@ use React\ChildProcess\Process;
  *
  * @since 10.19.0
  */
-final class DCA extends ProcessAbstract
+class DCA extends ProcessAbstract
 {
     /**
      * The DCA version the client is using.

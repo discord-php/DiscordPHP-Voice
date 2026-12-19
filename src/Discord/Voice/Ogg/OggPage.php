@@ -34,7 +34,7 @@ class OggPage
      *
      * @var string
      */
-    private const FORMAT = 'Cversion/Cheader_type/Pgranule_position/Vbitstream_sn/Vpage_seq/Vcsum/Cpage_segments';
+    protected const FORMAT = 'Cversion/Cheader_type/Pgranule_position/Vbitstream_sn/Vpage_seq/Vcsum/Cpage_segments';
 
     /**
      * Create a new Ogg page.
@@ -50,14 +50,14 @@ class OggPage
      *
      * @link https://www.rfc-editor.org/rfc/rfc3533#section-6 The Ogg page format
      */
-    private function __construct(
-        private int $version,
-        private int $headerType,
-        private int $granulePosition,
-        private int $bitstreamSn,
-        private int $pageSeq,
-        private int $checksum,
-        private array $pageSegments,
+    protected function __construct(
+        protected int $version,
+        protected int $headerType,
+        protected int $granulePosition,
+        protected int $bitstreamSn,
+        protected int $pageSeq,
+        protected int $checksum,
+        protected array $pageSegments,
         public string $segmentData,
     ) {
     }
@@ -141,14 +141,14 @@ class OggPage
      *
      * @var int[]|null
      */
-    private static ?array $crcTable = null;
+    protected static ?array $crcTable = null;
 
     /**
      * Build the 256-entry CRC lookup table for polynomial 0x04C11DB7.
      *
      * @return int[]
      */
-    private static function buildCrcTable(): array
+    protected static function buildCrcTable(): array
     {
         $table = [];
         for ($i = 0; $i < 256; $i++) {
@@ -177,7 +177,7 @@ class OggPage
      *
      * @return int The computed CRC-32 value.
      */
-    private static function oggCrc32(string $data): int
+    protected static function oggCrc32(string $data): int
     {
         if (self::$crcTable === null) {
             self::$crcTable = self::buildCrcTable();

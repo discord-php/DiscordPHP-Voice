@@ -18,13 +18,13 @@ namespace Discord\Voice\Dave;
 use Discord\Voice\Exceptions\Libraries\LibDaveNotFoundException;
 use FFI;
 
-final class Runtime
+class Runtime
 {
     /**
      * Platform-specific typedefs prepended to FFI definitions.
      * PHP FFI::cdef() does not process C headers, so we provide these explicitly.
      */
-    private const FFI_TYPEDEF_PRELUDE = <<<'CDEF'
+    protected const FFI_TYPEDEF_PRELUDE = <<<'CDEF'
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
@@ -44,7 +44,7 @@ CDEF;
 
     protected static ?string $lastLoadError = null;
 
-    private static ?string $lastDestroyError = null;
+    protected static ?string $lastDestroyError = null;
 
     /**
      * @var null|callable(string, int): ?string
@@ -873,7 +873,7 @@ CDEF;
      *
      * @throws LibDaveNotFoundException when the library cannot be found in either location.
      */
-    private static function resolveDefaultLibraryPath(): string
+    protected static function resolveDefaultLibraryPath(): string
     {
         $relative = match (PHP_OS_FAMILY) {
             'Darwin' => '.cache/libdave/lib/libdave.dylib',
@@ -900,7 +900,7 @@ CDEF;
     }
 
     /** Whether `$path` is absolute (leading `/`, or a `C:\` / `C:/` drive prefix on Windows). */
-    private static function isAbsolutePath(string $path): bool
+    protected static function isAbsolutePath(string $path): bool
     {
         // Unix absolute path starts with /
         // Windows absolute path starts with a drive letter like C:\ or C:/
@@ -911,7 +911,7 @@ CDEF;
      * Resolves FFI C definitions from the dave.h header file co-located with
      * the resolved library. Throws if the header cannot be found or parsed.
      */
-    private static function resolveDefinitions(string $libraryPath): string
+    protected static function resolveDefinitions(string $libraryPath): string
     {
         $headerPath = self::deriveHeaderPath($libraryPath);
 
@@ -941,7 +941,7 @@ CDEF;
      *   Windows:     {root}/.cache/libdave/bin/libdave.dll
      * Header:        {root}/.cache/libdave/include/dave/dave.h
      */
-    private static function deriveHeaderPath(string $libraryPath): ?string
+    protected static function deriveHeaderPath(string $libraryPath): ?string
     {
         $libDir = dirname($libraryPath);
         $dirName = basename($libDir);
@@ -1032,7 +1032,7 @@ CDEF;
     }
 
     /** The loaded {@see \FFI} binding (loading it on first call), or null when libdave is unavailable. */
-    private static function ffi(): ?FFI
+    protected static function ffi(): ?FFI
     {
         self::load();
 

@@ -34,7 +34,7 @@ use Discord\Repository\AbstractRepository;
  *
  * @since 8.3.0
  */
-final class VoiceSessions
+class VoiceSessions
 {
     /**
      * The session part of each guild a voice client is connected in, by client.
@@ -45,7 +45,7 @@ final class VoiceSessions
      *
      * @var \WeakMap<Discord, array<string, Part>>|null
      */
-    private static ?\WeakMap $held = null;
+    protected static ?\WeakMap $held = null;
 
     /**
      * The session ID to identify or resume with, or null when there is none to use.
@@ -133,7 +133,7 @@ final class VoiceSessions
     /**
      * The client's voice sessions, as whichever type this DiscordPHP keeps them in.
      */
-    private static function of(Discord $discord): mixed
+    protected static function of(Discord $discord): mixed
     {
         return $discord->voice_sessions;
     }
@@ -145,7 +145,7 @@ final class VoiceSessions
      * and taking a reference to it would be an indirect modification. Typed loosely, as static analysis
      * against 10.66 sees the repository here.
      */
-    private static function &arrayOf(Discord $discord): mixed
+    protected static function &arrayOf(Discord $discord): mixed
     {
         return $discord->voice_sessions;
     }
@@ -153,7 +153,7 @@ final class VoiceSessions
     /**
      * Holds a guild's session part for the client, or lets go of it.
      */
-    private static function hold(Discord $discord, string $guildId, ?Part $session): void
+    protected static function hold(Discord $discord, string $guildId, ?Part $session): void
     {
         self::$held ??= new \WeakMap();
 

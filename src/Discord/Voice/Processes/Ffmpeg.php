@@ -23,7 +23,7 @@ use React\ChildProcess\Process;
  *
  * @since 10.19.0
  */
-final class Ffmpeg extends ProcessAbstract
+class Ffmpeg extends ProcessAbstract
 {
     protected static string $exec = '/usr/bin/ffmpeg';
 

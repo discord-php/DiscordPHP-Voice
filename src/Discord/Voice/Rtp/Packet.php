@@ -34,7 +34,7 @@ use Discord\Voice\Exceptions\Libraries\LibSodiumNotFoundException;
  *
  * @since 10.19.0
  */
-final class Packet
+class Packet
 {
     /**
      * The audio header, in binary, containing the version, flags, sequence, timestamp, and SSRC.

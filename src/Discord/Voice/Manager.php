@@ -42,7 +42,7 @@ use React\Promise\PromiseInterface;
  *
  * @since 10.19.0
  */
-final class Manager
+class Manager
 {
     use EventEmitterTrait;
 
@@ -51,12 +51,12 @@ final class Manager
      *
      * @var array<string, \Closure>
      */
-    private array $stateListeners = [];
+    protected array $stateListeners = [];
 
     /**
      * @var array<string, \Closure>
      */
-    private array $serverListeners = [];
+    protected array $serverListeners = [];
 
     /**
      * @param Discord               $discord
@@ -180,7 +180,7 @@ final class Manager
     /**
      * Removes the server update listener for a guild, if registered.
      */
-    private function removeServerListener(string|int $guildId): void
+    protected function removeServerListener(string|int $guildId): void
     {
         if (isset($this->serverListeners[$guildId])) {
             $this->discord->removeListener(Event::VOICE_SERVER_UPDATE, $this->serverListeners[$guildId]);
@@ -191,7 +191,7 @@ final class Manager
     /**
      * Removes all gateway listeners for a guild.
      */
-    private function removeAllListeners(string|int $guildId): void
+    protected function removeAllListeners(string|int $guildId): void
     {
         $this->removeServerListener($guildId);
 

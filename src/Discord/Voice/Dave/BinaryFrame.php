@@ -15,14 +15,14 @@ declare(strict_types=1);
 
 namespace Discord\Voice\Dave;
 
-final class BinaryFrame
+class BinaryFrame
 {
     /** 1 byte: opcode (uint8). */
-    private const CLIENT_MIN_HEADER_SIZE = 1;
+    protected const CLIENT_MIN_HEADER_SIZE = 1;
     /** 3 bytes: sequence (uint16 big-endian) + opcode (uint8). */
-    private const SERVER_MIN_HEADER_SIZE = 3;
-    private const SERVER_HEADER_UNPACK_FORMAT = 'nsequence/Copcode';
-    private const CLIENT_HEADER_UNPACK_FORMAT = 'Copcode';
+    protected const SERVER_MIN_HEADER_SIZE = 3;
+    protected const SERVER_HEADER_UNPACK_FORMAT = 'nsequence/Copcode';
+    protected const CLIENT_HEADER_UNPACK_FORMAT = 'Copcode';
 
     /**
      * @param int|null $sequence Gateway sequence number (server frames only; null for client frames).

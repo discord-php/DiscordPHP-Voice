@@ -70,12 +70,12 @@ class VoiceClient
     /**
      * Allowed URL schemes for playFile().
      */
-    private const ALLOWED_URL_SCHEMES = ['https'];
+    protected const ALLOWED_URL_SCHEMES = ['https'];
 
     /**
      * Maximum number of concurrent voice decoders to prevent resource exhaustion.
      */
-    private const MAX_DECODERS = 25;
+    protected const MAX_DECODERS = 25;
 
     /**
      * Is the voice client ready?
@@ -372,7 +372,7 @@ class VoiceClient
     /**
      * DAVE media-layer crypto service (lazy-initialized on first use).
      */
-    private ?MediaCryptoService $mediaCrypto = null;
+    protected ?MediaCryptoService $mediaCrypto = null;
 
     /**
      * Allows read-only access to selected protected properties from outside the class.
@@ -719,7 +719,7 @@ class VoiceClient
     }
 
     /** Maps `$packet`'s SSRC to a known remote user id, or null when the SSRC is not yet mapped. */
-    private function resolveDaveRemoteUserId(Packet $packet): ?string
+    protected function resolveDaveRemoteUserId(Packet $packet): ?string
     {
         return $this->ssrcToUserId[$packet->getSSRC()] ?? null;
     }

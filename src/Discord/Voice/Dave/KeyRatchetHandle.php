@@ -15,7 +15,7 @@ declare(strict_types=1);
 
 namespace Discord\Voice\Dave;
 
-final class KeyRatchetHandle extends NativeHandle
+class KeyRatchetHandle extends NativeHandle
 {
     /**
      * @inheritDoc

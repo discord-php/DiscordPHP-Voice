@@ -365,7 +365,7 @@ class UDP extends Socket
     /**
      * Gets the logger instance.
      */
-    private function getLogger(): LoggerInterface
+    protected function getLogger(): LoggerInterface
     {
         return $this->ws->vc->discord->getLogger();
     }
@@ -373,7 +373,7 @@ class UDP extends Socket
     /**
      * Gets the event loop instance.
      */
-    private function getLoop(): LoopInterface
+    protected function getLoop(): LoopInterface
     {
         return $this->ws->vc->discord->getLoop();
     }

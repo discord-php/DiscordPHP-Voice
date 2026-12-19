@@ -31,7 +31,7 @@ use Discord\WebSockets\VoicePayload;
 class GatewayCoordinator
 {
     /** @param GatewayCoordinatorHost $host The voice WebSocket that owns this coordinator and exposes the DAVE state, logger and send primitives. */
-    public function __construct(private readonly GatewayCoordinatorHost $host)
+    public function __construct(protected readonly GatewayCoordinatorHost $host)
     {
     }
 
@@ -529,7 +529,7 @@ class GatewayCoordinator
      * session; otherwise it sets the session protocol version, applies this
      * client's encryptor and marks the transition executed.
      */
-    private function executeDaveMediaTransition(int $transitionId): void
+    protected function executeDaveMediaTransition(int $transitionId): void
     {
         $daveState = $this->host->getDaveState();
 
@@ -567,7 +567,7 @@ class GatewayCoordinator
      * a decryptor for every recognised remote user so inbound media keeps decoding
      * across the switch.
      */
-    private function prepareDaveMediaTransition(int $transitionId, int $protocolVersion): void
+    protected function prepareDaveMediaTransition(int $transitionId, int $protocolVersion): void
     {
         $daveState = $this->host->getDaveState();
         $daveState->prepareTransition($transitionId, $protocolVersion);
@@ -582,7 +582,7 @@ class GatewayCoordinator
      * round-trip; any other id sends VOICE_DAVE_TRANSITION_READY and waits for the
      * gateway to drive execution.
      */
-    private function completeDaveMediaTransition(int $transitionId): void
+    protected function completeDaveMediaTransition(int $transitionId): void
     {
         if ($transitionId === 0) {
             $this->host->getLogger()->debug('DAVE: zero transition, executing immediately');
@@ -685,7 +685,7 @@ class GatewayCoordinator
     }
 
     /** Sends VOICE_DAVE_TRANSITION_READY (opcode 23) for `$transitionId`. */
-    private function sendDaveTransitionReady(int $transitionId): void
+    protected function sendDaveTransitionReady(int $transitionId): void
     {
         $this->host->getLogger()->debug('sending DAVE transition ready', [
             'transition_id' => $transitionId,
@@ -698,7 +698,7 @@ class GatewayCoordinator
     }
 
     /** Sends VOICE_DAVE_MLS_INVALID_COMMIT_WELCOME (opcode 31) with no payload. */
-    private function sendDaveInvalidCommitWelcome(): void
+    protected function sendDaveInvalidCommitWelcome(): void
     {
         $this->host->sendDaveBinary(Op::VOICE_DAVE_MLS_INVALID_COMMIT_WELCOME);
     }

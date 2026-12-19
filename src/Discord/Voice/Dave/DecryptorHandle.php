@@ -15,7 +15,7 @@ declare(strict_types=1);
 
 namespace Discord\Voice\Dave;
 
-final class DecryptorHandle extends NativeHandle
+class DecryptorHandle extends NativeHandle
 {
     /**
      * @inheritDoc

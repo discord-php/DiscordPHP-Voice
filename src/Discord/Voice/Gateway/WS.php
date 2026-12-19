@@ -57,7 +57,7 @@ use React\Promise\PromiseInterface;
  *
  * @since 10.19.0
  */
-final class WS implements GatewayCoordinatorHost
+class WS implements GatewayCoordinatorHost
 {
     use HandlesDaveOpcodes;
 
@@ -151,7 +151,7 @@ final class WS implements GatewayCoordinatorHost
     /**
      * Indicates whether the login frame has been sent.
      */
-    private bool $sentLoginFrame = false;
+    protected bool $sentLoginFrame = false;
 
     /**
      * The heartbeat timer for the voice connection.
@@ -183,7 +183,7 @@ final class WS implements GatewayCoordinatorHost
     /**
      * The DAVE gateway coordinator for this voice connection.
      */
-    private ?GatewayCoordinator $coordinator = null;
+    protected ?GatewayCoordinator $coordinator = null;
 
     /**
      * The WebSocket connection for the voice client.
@@ -357,7 +357,7 @@ final class WS implements GatewayCoordinatorHost
      * Lazy initialisation allows tests that bypass the constructor to still
      * exercise DAVE methods without explicitly injecting the coordinator.
      */
-    private function getCoordinator(): GatewayCoordinator
+    protected function getCoordinator(): GatewayCoordinator
     {
         if ($this->coordinator === null) {
             $this->coordinator = new GatewayCoordinator($this);
@@ -622,31 +622,31 @@ final class WS implements GatewayCoordinatorHost
     /**
      * @param array<mixed> $data
      */
-    private function extractProtocolVersion(array $data): int
+    protected function extractProtocolVersion(array $data): int
     {
         return $this->getCoordinator()->extractProtocolVersion($data);
     }
 
     /** Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::resolveDaveProtocolVersion()}. */
-    private function resolveDaveProtocolVersion(int $protocolVersion): int
+    protected function resolveDaveProtocolVersion(int $protocolVersion): int
     {
         return $this->getCoordinator()->resolveDaveProtocolVersion($protocolVersion);
     }
 
     /** Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::initializeDaveRuntimeState()}. */
-    private function initializeDaveRuntimeState(int $protocolVersion, bool $resetState = false): bool
+    protected function initializeDaveRuntimeState(int $protocolVersion, bool $resetState = false): bool
     {
         return $this->getCoordinator()->initializeDaveRuntimeState($protocolVersion, $resetState);
     }
 
     /** Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::sendDaveKeyPackage()}. */
-    private function sendDaveKeyPackage(): void
+    protected function sendDaveKeyPackage(): void
     {
         $this->getCoordinator()->sendDaveKeyPackage();
     }
 
     /** Records the last gateway sequence in the DAVE state and mirrors it into `$this->data['seq']` for resume. */
-    private function recordGatewaySequence(?int $sequence): void
+    protected function recordGatewaySequence(?int $sequence): void
     {
         $this->daveState->recordGatewaySequence($sequence);
 
@@ -662,7 +662,7 @@ final class WS implements GatewayCoordinatorHost
     }
 
     /** The MLS group id for this connection: the channel id, falling back to the guild id. */
-    private function resolveDaveGroupId(): int|string|null
+    protected function resolveDaveGroupId(): int|string|null
     {
         $channelId = $this->vc->channel->id;
         if ($channelId !== null) {
