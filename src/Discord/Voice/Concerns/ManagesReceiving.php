@@ -22,7 +22,9 @@ use Discord\Voice\ReceiveStream;
 use Discord\Voice\Recording\RecordingFormat;
 use Discord\Voice\Recording\WavWriter;
 use Discord\Voice\Rtp\Packet;
+use Discord\Voice\Gateway\WS;
 use Discord\Voice\Speaking;
+use Discord\WebSockets\VoicePayload;
 use React\ChildProcess\Process;
 
 /**
@@ -128,6 +130,65 @@ trait ManagesReceiving
         if ($speaking->ssrc !== null) {
             $this->ssrcToUserId[$speaking->ssrc] = (string) $speaking->user_id;
         }
+    }
+
+    /**
+     * Chooses whose voice data the voice server sends this client (Media Sink Wants).
+     *
+     * Maps the SSRC of other users to a value from 0 to 100: 0 means their packets are not sent,
+     * 100 means they are. Values in between only lower video quality and do nothing for audio.
+     * `$any` applies to every SSRC not in `$wants`. Each call replaces the previous one, so pass
+     * every SSRC you want a value for. A user's SSRC comes from their speaking events
+     * ({@see getReceiveStream()}, the `speaking` event).
+     *
+     * For example, `setMediaSinkWants([2 => 0])` stops receiving SSRC 2, and
+     * `setMediaSinkWants([2 => 100], 0)` receives only SSRC 2. `setMediaSinkWants()` receives everyone again.
+     *
+     * @link https://docs.discord.com/developers/topics/voice-connections#media-sink-wants
+     *
+     * @param array<int, int> $wants SSRC => value from 0 to 100.
+     * @param int             $any   The value for every other SSRC, from 0 to 100.
+     *
+     * @throws \RuntimeException       The voice client is not ready.
+     * @throws \InvalidArgumentException A key is not an SSRC or a value is outside 0 to 100.
+     *
+     * @since 8.4.0
+     */
+    public function setMediaSinkWants(array $wants = [], int $any = 100): void
+    {
+        if (! $this->ready) {
+            throw new \RuntimeException('Voice Client is not ready.');
+        }
+
+        $payload = ['any' => $this->checkMediaSinkWant($any)];
+
+        foreach ($wants as $ssrc => $value) {
+            if (! is_int($ssrc) || $ssrc < 0) {
+                throw new \InvalidArgumentException('Media sink wants are keyed by SSRC.');
+            }
+
+            if (! is_int($value)) {
+                throw new \InvalidArgumentException('Media sink want values must be integers from 0 to 100.');
+            }
+
+            $payload[(string) $ssrc] = $this->checkMediaSinkWant($value);
+        }
+
+        $this->udp->ws->send(VoicePayload::new(WS::OP_MEDIA_SINK_WANTS, $payload));
+    }
+
+    /**
+     * Checks a Media Sink Wants value is from 0 to 100.
+     *
+     * @throws \InvalidArgumentException
+     */
+    protected function checkMediaSinkWant(int $value): int
+    {
+        if ($value < 0 || $value > 100) {
+            throw new \InvalidArgumentException('Media sink want values must be from 0 to 100.');
+        }
+
+        return $value;
     }
 
     /**

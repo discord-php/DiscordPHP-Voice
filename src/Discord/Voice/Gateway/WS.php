@@ -67,6 +67,14 @@ final class WS implements GatewayCoordinatorHost
     public const MAX_DAVE_PROTOCOL_VERSION = 1;
 
     /**
+     * Opcode 15, Media Sink Wants: which users' voice data the client wants to receive.
+     * Sent by both the client and the server. Core DiscordPHP names it `Op::VOICE_CLIENT_UNKNOWN_15`.
+     *
+     * @link https://docs.discord.com/developers/topics/voice-connections#media-sink-wants
+     */
+    public const OP_MEDIA_SINK_WANTS = 15;
+
+    /**
      * Dispatch table mapping Discord Voice Gateway opcodes to handler methods.
      *
      * @var array<int,string> Method name indexed by opcode constant.
@@ -80,7 +88,7 @@ final class WS implements GatewayCoordinatorHost
         Op::VOICE_RESUMED => 'handleResumed',
         Op::VOICE_CLIENT_CONNECT => 'handleClientConnect',
         Op::VOICE_CLIENT_DISCONNECT => 'handleClientDisconnect',
-        Op::VOICE_CLIENT_UNKNOWN_15 => 'handleAny',
+        self::OP_MEDIA_SINK_WANTS => 'handleAny',
         Op::VOICE_CLIENT_UNKNOWN_18 => 'handleFlags',
         Op::VOICE_CLIENT_PLATFORM => 'handlePlatform',
         Op::VOICE_DAVE_PREPARE_TRANSITION => 'handleDavePrepareTransition',
@@ -567,7 +575,7 @@ final class WS implements GatewayCoordinatorHost
     }
 
     /**
-     * Handles the any event from the voice server.
+     * Handles the server's Media Sink Wants (opcode 15), whose `any` says what it sends by default.
      *
      * @param Payload $data
      */
