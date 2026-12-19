@@ -259,17 +259,11 @@ class GatewayCoordinator
             return;
         }
 
-        $tp = TransitionPayload::parse($data->payload);
-        $transitionId = $tp !== null ? $tp->transitionId : 0;
-        $commitWelcome = $tp !== null ? $tp->payload : '';
+        [$transitionId, $commitWelcome] = $this->parseTransitionFrame($data);
 
         $result = Runtime::processCommit($daveState->session, $commitWelcome);
         if ($result !== null && ! ($result['failed'] ?? true) && ! ($result['ignored'] ?? false)) {
-            $this->prepareDaveMediaTransition(
-                $transitionId,
-                $daveState->pendingProtocolVersion ?? $daveState->protocolVersion
-            );
-            $this->completeDaveMediaTransition($transitionId);
+            $this->advanceDaveMediaTransition($transitionId);
 
             return;
         }
@@ -281,11 +275,7 @@ class GatewayCoordinator
         );
 
         if ($joinedGroup) {
-            $this->prepareDaveMediaTransition(
-                $transitionId,
-                $daveState->pendingProtocolVersion ?? $daveState->protocolVersion
-            );
-            $this->completeDaveMediaTransition($transitionId);
+            $this->advanceDaveMediaTransition($transitionId);
 
             return;
         }
@@ -309,9 +299,7 @@ class GatewayCoordinator
             return;
         }
 
-        $tp = TransitionPayload::parse($data->payload);
-        $transitionId = $tp !== null ? $tp->transitionId : 0;
-        $commit = $tp !== null ? $tp->payload : '';
+        [$transitionId, $commit] = $this->parseTransitionFrame($data);
         $result = Runtime::processCommit($daveState->session, $commit);
 
         if ($result === null || ($result['failed'] ?? true)) {
@@ -324,11 +312,7 @@ class GatewayCoordinator
             return;
         }
 
-        $this->prepareDaveMediaTransition(
-            $transitionId,
-            $daveState->pendingProtocolVersion ?? $daveState->protocolVersion
-        );
-        $this->completeDaveMediaTransition($transitionId);
+        $this->advanceDaveMediaTransition($transitionId);
     }
 
     /**
@@ -347,9 +331,7 @@ class GatewayCoordinator
             return;
         }
 
-        $tp = TransitionPayload::parse($data->payload);
-        $transitionId = $tp !== null ? $tp->transitionId : 0;
-        $welcome = $tp !== null ? $tp->payload : '';
+        [$transitionId, $welcome] = $this->parseTransitionFrame($data);
         $joinedGroup = Runtime::processWelcome(
             $daveState->session,
             $welcome,
@@ -362,11 +344,7 @@ class GatewayCoordinator
             return;
         }
 
-        $this->prepareDaveMediaTransition(
-            $transitionId,
-            $daveState->pendingProtocolVersion ?? $daveState->protocolVersion
-        );
-        $this->completeDaveMediaTransition($transitionId);
+        $this->advanceDaveMediaTransition($transitionId);
     }
 
     /**
@@ -380,8 +358,7 @@ class GatewayCoordinator
     {
         $this->host->getLogger()->warning('DAVE: invalid MLS commit/welcome; recovering state.');
         if ($data instanceof BinaryFrame) {
-            $tp = TransitionPayload::parse($data->payload);
-            $transitionId = $tp !== null ? $tp->transitionId : 0;
+            [$transitionId] = $this->parseTransitionFrame($data);
         } else {
             $transitionId = (int) ($data->d['transition_id'] ?? 0);
         }
@@ -560,6 +537,38 @@ class GatewayCoordinator
 
         $this->applySelfDaveEncryptor($protocolVersion);
         $daveState->executeTransition($transitionId);
+    }
+
+    /**
+     * Prepares and completes the media transition for `$transitionId`, targeting
+     * the staged protocol version (or the active one when nothing is staged).
+     *
+     * @since 8.4.0
+     */
+    protected function advanceDaveMediaTransition(int $transitionId): void
+    {
+        $daveState = $this->host->getDaveState();
+
+        $this->prepareDaveMediaTransition(
+            $transitionId,
+            $daveState->pendingProtocolVersion ?? $daveState->protocolVersion
+        );
+        $this->completeDaveMediaTransition($transitionId);
+    }
+
+    /**
+     * Splits a binary MLS frame into its transition id and MLS message. A frame
+     * too short to carry a transition id yields id 0 and an empty message.
+     *
+     * @return array{0: int, 1: string}
+     *
+     * @since 8.4.0
+     */
+    protected function parseTransitionFrame(BinaryFrame $frame): array
+    {
+        $tp = TransitionPayload::parse($frame->payload);
+
+        return $tp !== null ? [$tp->transitionId, $tp->payload] : [0, ''];
     }
 
     /**
