@@ -19,6 +19,9 @@ use Discord\Voice\Dave\BinaryFrame;
 use Discord\Voice\VoiceClient;
 use Discord\WebSockets\Intents;
 use Discord\WebSockets\OpEnum as Op;
+use Monolog\Handler\StreamHandler;
+use Monolog\Logger;
+use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use React\EventLoop\Loop;
 
@@ -28,14 +31,49 @@ use React\EventLoop\Loop;
 
 /**
  * Build a minimal Discord client that writes nothing to stdout.
+ *
+ * Set VOICE_TEST_LOG to a file path to write the client's debug log there instead.
  */
 function makeDiscordForIntegration(): Discord
 {
     return new Discord([
         'token' => getenv('DISCORD_BOT_TOKEN'),
-        'logger' => new NullLogger(),
+        'logger' => integrationLogger(),
         'intents' => Intents::GUILDS | Intents::GUILD_VOICE_STATES,
     ]);
+}
+
+function integrationLogger(): LoggerInterface
+{
+    $path = getenv('VOICE_TEST_LOG');
+    if (! $path) {
+        return new NullLogger();
+    }
+
+    return new Logger('voice-integration', [new StreamHandler($path, Logger::DEBUG)]);
+}
+
+/**
+ * The audio file the playback tests send: VOICE_TEST_AUDIO when set, otherwise a 12 second
+ * stereo 48 kHz tone generated once with ffmpeg (which the library needs anyway), or null
+ * when neither is available.
+ */
+function integrationAudioFixture(): ?string
+{
+    $path = getenv('VOICE_TEST_AUDIO');
+    if ($path) {
+        return is_file($path) ? $path : null;
+    }
+
+    $path = sys_get_temp_dir().DIRECTORY_SEPARATOR.'discordphp-voice-integration-tone.ogg';
+    if (! is_file($path)) {
+        exec('ffmpeg -nostdin -loglevel error -y -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=12" -ac 2 -c:a libopus '.escapeshellarg($path), $output, $code);
+        if ($code !== 0) {
+            return null;
+        }
+    }
+
+    return is_file($path) ? $path : null;
 }
 
 /**
@@ -236,9 +274,9 @@ test('playFile() exercises the full outbound RTP+DAVE send pipeline against the 
     if (! getenv('INTEGRATION_FULL')) {
         $this->markTestSkipped('Set INTEGRATION_FULL=1 to run individual voice integration tests.');
     }
-    $musicFile = '/home/sky/discord-php/test-voice/music/a.mp3';
-    if (! file_exists($musicFile)) {
-        $this->markTestSkipped('Live integration audio fixture missing: '.$musicFile);
+    $musicFile = integrationAudioFixture();
+    if ($musicFile === null) {
+        $this->markTestSkipped('No audio to play: set VOICE_TEST_AUDIO to a file, or install ffmpeg to generate a tone.');
     }
 
     $done = false;
@@ -336,20 +374,21 @@ test('playFile() exercises the full outbound RTP+DAVE send pipeline against the 
 });
 
 test('full session: join → play → record → disconnect in a single bot connection', function (): void {
-    $musicFile = '/home/sky/discord-php/test-voice/music/a.mp3';
-    if (! file_exists($musicFile)) {
-        $this->markTestSkipped('Live integration audio fixture missing: '.$musicFile);
+    $musicFile = integrationAudioFixture();
+    if ($musicFile === null) {
+        $this->markTestSkipped('No audio to play: set VOICE_TEST_AUDIO to a file, or install ffmpeg to generate a tone.');
     }
 
     $done = false;
     $result = null;
     $stages = [];
     $stderr = [];
+    $metrics = ['ssrc' => null, 'dave_protocol_version' => null, 'frames_sent' => 0, 'packets_received' => 0];
     $channelId = getenv('CHANNEL_ID');
 
     $discord = makeDiscordForIntegration();
 
-    $discord->on('ready', function (Discord $discord) use ($channelId, $musicFile, &$done, &$result, &$stages, &$stderr): void {
+    $discord->on('ready', function (Discord $discord) use ($channelId, $musicFile, &$done, &$result, &$stages, &$stderr, &$metrics): void {
         $stages[] = 'ready';
 
         $channel = $discord->getChannel($channelId);
@@ -362,8 +401,10 @@ test('full session: join → play → record → disconnect in a single bot conn
         }
 
         $discord->voice->joinChannel($channel, $discord, $discord->voice_sessions, deaf: false)->then(
-            function (VoiceClient $vc) use ($musicFile, &$done, &$result, &$stages, &$stderr, $discord): void {
+            function (VoiceClient $vc) use ($musicFile, &$done, &$result, &$stages, &$stderr, &$metrics, $discord): void {
                 $stages[] = 'joined';
+                $metrics['ssrc'] = $vc->ssrc;
+                $metrics['dave_protocol_version'] = $vc->udp?->ws->getDaveProtocolVersion();
                 $vc->on('stderr', function (string $data) use (&$stderr): void {
                     $stderr[] = $data;
                 });
@@ -376,7 +417,7 @@ test('full session: join → play → record → disconnect in a single bot conn
                 });
 
                 // Drive ~10 seconds of real audio through the send pipeline, then advance.
-                Loop::addTimer(10.0, function () use ($vc, $discord, &$done, &$result, &$stages, &$playFailed): void {
+                Loop::addTimer(10.0, function () use ($vc, $discord, &$done, &$result, &$stages, &$metrics, &$playFailed): void {
                     if ($playFailed) {
                         $result = new \RuntimeException(end($stages) ?: 'play failed');
                         $done = true;
@@ -385,6 +426,9 @@ test('full session: join → play → record → disconnect in a single bot conn
                         return;
                     }
 
+                    // The RTP sequence counts the frames sent since playback started.
+                    $metrics['frames_sent'] = (int) $vc->seq;
+
                     try {
                         $vc->stop();
                     } catch (\Throwable) {
@@ -392,6 +436,9 @@ test('full session: join → play → record → disconnect in a single bot conn
                     $stages[] = 'played';
 
                     // Stage 2: record briefly, then stop.
+                    $vc->on('raw', function () use (&$metrics): void {
+                        ++$metrics['packets_received'];
+                    });
                     $vc->record();
                     $stages[] = 'recording';
 
@@ -442,8 +489,15 @@ test('full session: join → play → record → disconnect in a single bot conn
         );
     }
 
+    fwrite(STDERR, 'voice full session: '.json_encode($metrics).PHP_EOL);
+
     expect($result)->toBe('ok')
-        ->and($stages)->toContain('ready', 'joined', 'played', 'recording', 'stop-recorded', 'disconnected');
+        ->and($stages)->toContain('ready', 'joined', 'played', 'recording', 'stop-recorded', 'disconnected')
+        ->and($metrics['ssrc'])->toBeInt()->toBeGreaterThan(0)
+        // Discord now only accepts DAVE (end-to-end encrypted) voice.
+        ->and($metrics['dave_protocol_version'])->toBeGreaterThan(0)
+        // 10 seconds of 20 ms frames is 500; allow for the 500 ms start delay and loop jitter.
+        ->and($metrics['frames_sent'])->toBeGreaterThan(300);
 });
 
 test('record() drives the inbound UDP listener and resets recording state on stop', function (): void {
