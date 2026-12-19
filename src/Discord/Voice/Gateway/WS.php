@@ -396,7 +396,10 @@ class WS implements GatewayCoordinatorHost
         /** @var Ready */
         $ready = $this->discord->factory(Ready::class, (array) $data->d, true);
 
-        $this->vc->ssrc = $ready->ssrc;
+        // The top-level `ssrc` is this connection's audio SSRC. Read it from the payload: Ready::$ssrc
+        // reads the first video stream's SSRC instead, and fails when Discord sends no streams.
+        $ssrc = (int) $data->d['ssrc'];
+        $this->vc->ssrc = $ssrc;
         $this->getLogger()->debug('received voice ready packet', ['data' => $this->payloadDataForLog($data)]);
 
         // Select Protocol (sent once IP discovery answers) carries whatever mode is chosen here.
@@ -409,7 +412,7 @@ class WS implements GatewayCoordinatorHost
         }
 
         /** @var PromiseInterface */
-        $this->udpfac->createClient("{$ready->ip}:".$ready->port)->then(function (UDP $client) use ($ready): void {
+        $this->udpfac->createClient("{$ready->ip}:".$ready->port)->then(function (UDP $client) use ($ready, $ssrc): void {
             $this->vc->udp = $client;
             $client->handleSsrcSending()
                 ->handleHeartbeat()
@@ -418,7 +421,7 @@ class WS implements GatewayCoordinatorHost
 
             $client->ip = $ready->ip;
             $client->port = $ready->port;
-            $client->ssrc = $ready->ssrc;
+            $client->ssrc = $ssrc;
         }, function (\Throwable $e): void {
             $this->getLogger()->error('error while connecting to udp', ['e' => $e->getMessage()]);
             $this->vc->emit('error', [$e]);

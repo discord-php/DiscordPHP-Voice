@@ -168,7 +168,7 @@ it('handleReady triggers IP discovery by dispatching the announced host through 
 
     $resolverCalls = &installPendingUdpFactory($ws);
 
-    invokeHandlersMethod($ws, 'handleReady', [new Payload(Op::VOICE_READY, [])]);
+    invokeHandlersMethod($ws, 'handleReady', [new Payload(Op::VOICE_READY, ['ssrc' => 1, 'ip' => 'voice.example.invalid', 'port' => 12345])]);
 
     // resolveAddress() parses "host:port" then asks the resolver for just the host,
     // proving createClient was invoked with the announced address.
