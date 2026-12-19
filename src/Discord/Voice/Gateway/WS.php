@@ -157,7 +157,7 @@ class WS implements GatewayCoordinatorHost
     /**
      * The heartbeat timer for the voice connection.
      */
-    protected TimerInterface $heartbeat;
+    protected ?TimerInterface $heartbeat = null;
 
     /**
      * The heartbeat interval for the voice connection.
@@ -770,7 +770,7 @@ class WS implements GatewayCoordinatorHost
     {
         if (isset($this->heartbeat)) {
             $this->getLoop()->cancelTimer($this->heartbeat);
-            unset($this->heartbeat);
+            $this->heartbeat = null;
         }
 
         if (null !== $this->vc->heartbeat) {

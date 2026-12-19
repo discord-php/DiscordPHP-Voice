@@ -75,6 +75,23 @@ HEADER);
     $this->assertStringNotContainsString('DAVE_DECLARE_OPAQUE_HANDLE', $result);
 });
 
+it('expands opaque handle macros in a header with CRLF line endings', function (): void {
+    // The Windows libdave release ships dave.h with CRLF line endings
+    $header = createTempHeader(
+        "#pragma once\r\n"
+        ."DAVE_DECLARE_OPAQUE_HANDLE(DAVESessionHandle);\r\n"
+        ."DAVE_EXPORT void daveFree(void* ptr);\r\n"
+    );
+
+    $result = Runtime::loadHeaderDefinitions($header);
+
+    $this->assertNotNull($result);
+    $this->assertStringContainsString('typedef struct DAVESessionHandle_s* DAVESessionHandle;', $result);
+    $this->assertStringContainsString('void daveFree(void* ptr);', $result);
+    $this->assertStringNotContainsString("\r", $result);
+    $this->assertStringNotContainsString('DECLARE_OPAQUE_HANDLE', $result);
+});
+
 it('strips DAVE_EXPORT from function declarations', function (): void {
     $header = createTempHeader(<<<'HEADER'
 #define DAVE_EXPORT __attribute__((visibility("default")))

@@ -42,6 +42,16 @@ CDEF;
 
     protected static ?FFI $ffi = null;
 
+    /**
+     * Bindings that {@see reset()} let go of, kept so the library stays loaded.
+     *
+     * Releasing the last FFI binding unloads libdave. A native handle that outlives a reset
+     * would then be freed through a fresh copy of the library, which crashes the process.
+     *
+     * @var list<FFI>
+     */
+    protected static array $retiredFfi = [];
+
     protected static ?string $lastLoadError = null;
 
     protected static ?string $lastDestroyError = null;
@@ -153,6 +163,10 @@ CDEF;
     /** Unloads the FFI binding and clears every injected callback and cached error. Primarily for tests. */
     public static function reset(): void
     {
+        if (self::$ffi !== null) {
+            self::$retiredFfi[] = self::$ffi;
+        }
+
         self::$loaded = false;
         self::$ffi = null;
         self::$lastLoadError = null;
@@ -966,6 +980,9 @@ CDEF;
         if ($content === false) {
             return null;
         }
+
+        // The Windows libdave release ships dave.h with CRLF line endings
+        $content = str_replace(["\r\n", "\r"], "\n", $content);
 
         // Strip block comments (/** ... */ and /* ... */)
         $content = (string) preg_replace('/\/\*[\s\S]*?\*\//', '', $content);
