@@ -37,7 +37,7 @@ class BinaryFrame
     }
 
     /**
-     * @param  string      $payload Raw binary payload received from the voice gateway server.
+     * @param  string    $payload Raw binary payload received from the voice gateway server.
      * @return self|null Null if the payload is too short to contain the server header or unpack fails.
      */
     public static function fromServerPayload(string $payload): ?self
@@ -67,7 +67,7 @@ class BinaryFrame
     }
 
     /**
-     * @param  string      $payload Raw binary payload received from a voice gateway client.
+     * @param  string    $payload Raw binary payload received from a voice gateway client.
      * @return self|null Null if the payload is too short to contain the client header or unpack fails.
      */
     public static function fromClientPayload(string $payload): ?self

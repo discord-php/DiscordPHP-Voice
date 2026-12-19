@@ -601,8 +601,8 @@ class WS implements GatewayCoordinatorHost
      * Builds the voice Part for an informational opcode and logs it at debug level.
      *
      * @param class-string<\Discord\Parts\Part> $class The Part the payload data hydrates.
-     * @param Payload                            $data  The received payload.
-     * @param string                             $name  The packet name used in the log message.
+     * @param Payload                           $data  The received payload.
+     * @param string                            $name  The packet name used in the log message.
      *
      * @since 8.4.0
      */
