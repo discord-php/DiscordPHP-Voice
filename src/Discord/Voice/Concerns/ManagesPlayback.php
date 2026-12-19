@@ -118,7 +118,7 @@ trait ManagesPlayback
      */
     public function playRawStream($stream, int $channels = 2, int $audioRate = 48000): PromiseInterface
     {
-        if ($rejected = $this->rejectUnlessPlayable()) {
+        if ($rejected = $this->rejectUnlessPlayable('Voice Client is not ready.', 'Audio already playing.')) {
             return $rejected;
         }
 
@@ -179,7 +179,7 @@ trait ManagesPlayback
      */
     public function playOggStream($stream): PromiseInterface
     {
-        if ($rejected = $this->rejectUnlessPlayable()) {
+        if ($rejected = $this->rejectUnlessPlayable('Voice client is not ready yet.', 'Audio already playing.')) {
             return $rejected;
         }
 
@@ -275,12 +275,12 @@ trait ManagesPlayback
      */
     public function playDCAStream($stream): PromiseInterface
     {
-        if ($rejected = $this->rejectUnlessPlayable()) {
+        if ($rejected = $this->rejectUnlessPlayable('Voice client is not ready yet.', 'Audio already playing.')) {
             return $rejected;
         }
 
         if (null === $stream = $this->toReadableStream($stream)) {
-            return reject(new \InvalidArgumentException('The stream passed to playDCAStream was not an instance of resource, ReactPHP Process, ReactPHP Readable Stream'));
+            return reject(new \Exception('The stream passed to playDCAStream was not an instance of resource, ReactPHP Process, ReactPHP Readable Stream'));
         }
 
         $deferred = new Deferred();
@@ -356,16 +356,24 @@ trait ManagesPlayback
      * Returns a rejected promise when playback cannot start: the client is not
      * ready yet, or audio is already playing. Returns null when it can start.
      *
+     * Each play method passes the message it has always used, so a bot that
+     * compares exception messages keeps working. Both exceptions extend
+     * \RuntimeException, so existing `catch (\RuntimeException)` and
+     * `catch (\Exception)` blocks still catch them.
+     *
+     * @param string|null $notReadyMessage       Message when the client is not ready, or null for the exception's default.
+     * @param string|null $alreadyPlayingMessage Message when audio is already playing, or null for the exception's default.
+     *
      * @since 8.4.0
      */
-    protected function rejectUnlessPlayable(): ?PromiseInterface
+    protected function rejectUnlessPlayable(?string $notReadyMessage = null, ?string $alreadyPlayingMessage = null): ?PromiseInterface
     {
         if (! $this->isReady()) {
-            return reject(new ClientNotReadyException());
+            return reject(new ClientNotReadyException($notReadyMessage));
         }
 
         if ($this->speaking) {
-            return reject(new AudioAlreadyPlayingException());
+            return reject(new AudioAlreadyPlayingException($alreadyPlayingMessage));
         }
 
         return null;
