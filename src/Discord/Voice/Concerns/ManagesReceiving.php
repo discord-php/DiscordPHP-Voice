@@ -209,7 +209,7 @@ trait ManagesReceiving
             // We don't have a speaking status for this SSRC
             // Probably a "ping" to the udp socket
             // There's no message or the message threw an error inside the decrypt function
-            $this->discord->getLogger()->warning('No audio data.', ['voicePacket' => $voicePacket]);
+            $this->getLogger()->warning('No audio data.', ['voicePacket' => $voicePacket]);
 
             return;
         }
@@ -222,7 +222,7 @@ trait ManagesReceiving
 
         if (null === $ss) {
             // for some reason we don't have a speaking status
-            $this->discord->getLogger()->warning('Unknown SSRC.', ['ssrc' => $voicePacket->getSSRC(), 't' => $voicePacket->getTimestamp()]);
+            $this->getLogger()->warning('Unknown SSRC.', ['ssrc' => $voicePacket->getSSRC(), 't' => $voicePacket->getTimestamp()]);
 
             return;
         }
@@ -253,7 +253,7 @@ trait ManagesReceiving
                     $userId = $this->ssrcToUserId[$ss->ssrc] ?? (string) $ss->ssrc;
                     $path = ($this->recordingOutputPath)($userId);
                     $ffmpegProcess = new Process("ffmpeg -y -f s16le -ar 48000 -ac 2 -i pipe:0 -c:a libopus \"{$path}\"");
-                    $ffmpegProcess->start($this->discord->getLoop());
+                    $ffmpegProcess->start($this->getLoop());
                     $this->recordingProcesses[$ss->ssrc] = $ffmpegProcess;
                     $this->receiveStreams[$ss->ssrc]->on('pcm', function (string $pcm) use ($ffmpegProcess): void {
                         $ffmpegProcess->stdin->write($pcm);
@@ -284,7 +284,7 @@ trait ManagesReceiving
         }
 
         if ($decoder->stdin->isWritable() === false) {
-            $this->discord->getLogger()->warning('Decoder stdin is not writable.', ['ssrc' => $ss->ssrc]);
+            $this->getLogger()->warning('Decoder stdin is not writable.', ['ssrc' => $ss->ssrc]);
 
             return; // decoder stdin is not writable, cannot write audio data.
             // This should be either restarted or checked if the decoder is still running.
@@ -311,7 +311,7 @@ trait ManagesReceiving
             }
 
             if (empty(trim($data))) {
-                $this->discord->getLogger()->debug('Received empty audio data.', ['ssrc' => $ss->ssrc]);
+                $this->getLogger()->debug('Received empty audio data.', ['ssrc' => $ss->ssrc]);
 
                 return; // no audio data to write
             }
@@ -335,7 +335,7 @@ trait ManagesReceiving
     protected function createDecoder($ss): void
     {
         if (count($this->voiceDecoders) >= self::MAX_DECODERS) {
-            $this->discord->getLogger()->warning('Maximum decoder limit reached, refusing new decoder.', ['ssrc' => $ss->ssrc, 'limit' => self::MAX_DECODERS]);
+            $this->getLogger()->warning('Maximum decoder limit reached, refusing new decoder.', ['ssrc' => $ss->ssrc, 'limit' => self::MAX_DECODERS]);
 
             return;
         }
@@ -382,17 +382,17 @@ trait ManagesReceiving
 
         // Check every second if the process is still running
         if ($this->monitorProcessTimer !== null) {
-            $this->discord->getLoop()->cancelTimer($this->monitorProcessTimer);
+            $this->getLoop()->cancelTimer($this->monitorProcessTimer);
         }
 
-        $this->monitorProcessTimer = $this->discord->getLoop()->addPeriodicTimer(1.0, function () use ($process, $ss) {
+        $this->monitorProcessTimer = $this->getLoop()->addPeriodicTimer(1.0, function () use ($process, $ss) {
             // Check if the process is still running
             if (! $process->isRunning()) {
                 // Get the exit code
                 $exitCode = $process->getExitCode();
 
                 // Clean up the timer
-                $this->discord->getLoop()->cancelTimer($this->monitorProcessTimer);
+                $this->getLoop()->cancelTimer($this->monitorProcessTimer);
 
                 // If exit code indicates an error, emit event and recreate decoder
                 if ($exitCode > 0) {

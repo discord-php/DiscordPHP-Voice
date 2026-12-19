@@ -73,7 +73,7 @@ trait ManagesRecording
         $this->recordingOutputPath = $outputPath !== null ? \Closure::fromCallable($outputPath) : null;
 
         $this->shouldRecord = true;
-        $this->discord->getLogger()->info('Started recording audio.');
+        $this->getLogger()->info('Started recording audio.');
     }
 
     /**
@@ -91,13 +91,13 @@ trait ManagesRecording
         }
 
         $this->shouldRecord = false;
-        $this->discord->getLogger()->info('Stopped recording audio.');
+        $this->getLogger()->info('Stopped recording audio.');
 
         foreach ($this->recordingWriters as $writer) {
             try {
                 $writer->finalize();
             } catch (\Throwable $e) {
-                $this->discord->getLogger()->warning('Failed to finalize recording.', ['path' => $writer->getPath(), 'error' => $e->getMessage()]);
+                $this->getLogger()->warning('Failed to finalize recording.', ['path' => $writer->getPath(), 'error' => $e->getMessage()]);
             }
         }
         $this->recordingWriters = [];

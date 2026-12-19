@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace Discord\Voice;
 
 use Discord\Discord;
+use Discord\Voice\Concerns\InteractsWithDiscord;
 use Discord\Voice\Dave\Runtime as DaveRuntime;
 use Discord\Voice\Exceptions\Channels\CantJoinMoreThanOneChannelException;
 use Discord\Voice\Exceptions\Channels\CantSpeakInChannelException;
@@ -27,7 +28,6 @@ use Discord\Parts\WebSockets\VoiceServerUpdate;
 use Discord\Parts\WebSockets\VoiceStateUpdate;
 use Discord\Repository\AbstractRepository;
 use Discord\WebSockets\Event;
-use Discord\WebSockets\Op;
 use Discord\WebSockets\VoicePayload;
 use Evenement\EventEmitterTrait;
 use React\Promise\Deferred;
@@ -45,6 +45,7 @@ use React\Promise\PromiseInterface;
 class Manager
 {
     use EventEmitterTrait;
+    use InteractsWithDiscord;
 
     /**
      * Listener references keyed by guild ID for cleanup.
@@ -144,15 +145,7 @@ class Manager
         $discord->on(Event::VOICE_STATE_UPDATE, $stateListener);
         $discord->on(Event::VOICE_SERVER_UPDATE, $serverListener);
 
-        $discord->send(VoicePayload::new(
-            Op::OP_UPDATE_VOICE_STATE,
-            [
-                'guild_id' => $channel->guild_id,
-                'channel_id' => $channel->id,
-                'self_mute' => $mute,
-                'self_deaf' => $deaf,
-            ],
-        ));
+        $discord->send(VoicePayload::updateVoiceState($channel->guild_id, $channel->id, $mute, $deaf));
 
         return $deferred->promise();
     }
@@ -228,7 +221,7 @@ class Manager
             'mute' => $state->mute,
         ]);
 
-        $this->discord->getLogger()->info('received session id for voice session', ['guild' => $channel->guild_id]);
+        $this->getLogger()->info('received session id for voice session', ['guild' => $channel->guild_id]);
         VoiceSessions::remember($this->discord, $channel->guild_id, $state->session_id);
     }
 
@@ -251,25 +244,25 @@ class Manager
             return; // We might have left the voice channel already.
         }
 
-        $this->discord->getLogger()->info('received token and endpoint for voice session', [
+        $this->getLogger()->info('received token and endpoint for voice session', [
             'guild' => $channel->guild_id,
             'token' => '*****',
             'endpoint' => $state->endpoint,
         ]);
 
         $client->once('ready', function () use (&$client, $deferred, $channel) {
-            $this->discord->logger->info('voice manager is ready');
+            $this->getLogger()->info('voice manager is ready');
             $this->discord->voice->clients[$channel->guild_id] = $client;
             $this->removeServerListener($channel->guild_id);
             $deferred->resolve($client);
         });
         $client->once('error', function ($e) use ($deferred, $channel) {
-            $this->discord->logger->error('error initializing voice manager', ['e' => $e->getMessage()]);
+            $this->getLogger()->error('error initializing voice manager', ['e' => $e->getMessage()]);
             $this->removeAllListeners($channel->guild_id);
             $deferred->reject($e);
         });
         $client->once('close', function () use ($channel, $deferred) {
-            $this->discord->logger->warning('voice manager closed');
+            $this->getLogger()->warning('voice manager closed');
             unset($this->discord->voice->clients[$channel->guild_id]);
             VoiceSessions::forget($this->discord, $channel->guild_id);
             $this->removeAllListeners($channel->guild_id);

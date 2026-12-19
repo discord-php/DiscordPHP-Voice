@@ -309,7 +309,7 @@ it('playRawStream rejects when already speaking', function (): void {
     $rejection = captureRejection($vc->playRawStream(fopen('php://memory', 'r+')));
 
     expect($rejection)->toBeInstanceOf(\RuntimeException::class);
-    expect($rejection->getMessage())->toBe('Audio already playing.');
+    expect($rejection->getMessage())->toBe('Audio is already playing.');
 });
 
 it('playRawStream rejects when stream is not a resource or React Stream', function (): void {
@@ -334,7 +334,7 @@ it('playOggStream rejects when not ready', function (): void {
     $rejection = captureRejection($vc->playOggStream(fopen('php://memory', 'r+')));
 
     expect($rejection)->toBeInstanceOf(\RuntimeException::class);
-    expect($rejection->getMessage())->toBe('Voice client is not ready yet.');
+    expect($rejection->getMessage())->toBe('Voice Client is not ready.');
 });
 
 it('playOggStream rejects when already speaking', function (): void {
@@ -345,5 +345,5 @@ it('playOggStream rejects when already speaking', function (): void {
     $rejection = captureRejection($vc->playOggStream(fopen('php://memory', 'r+')));
 
     expect($rejection)->toBeInstanceOf(\RuntimeException::class);
-    expect($rejection->getMessage())->toBe('Audio already playing.');
+    expect($rejection->getMessage())->toBe('Audio is already playing.');
 });

@@ -63,6 +63,29 @@ class VoicePayload extends Payload
     }
 
     /**
+     * Builds the main gateway Update Voice State payload (opcode 4) that joins,
+     * moves or leaves a voice channel, or changes self mute and deafen.
+     *
+     * @param string|int      $guildId   The guild the voice connection is in.
+     * @param string|int|null $channelId The channel to join, or null to leave.
+     * @param bool            $mute      Whether the bot is self-muted.
+     * @param bool            $deaf      Whether the bot is self-deafened.
+     *
+     * @link https://discord.com/developers/docs/events/gateway-events#update-voice-state
+     *
+     * @since 8.4.0
+     */
+    public static function updateVoiceState(string|int $guildId, string|int|null $channelId, bool $mute, bool $deaf): self
+    {
+        return static::new(Op::OP_UPDATE_VOICE_STATE, [
+            'guild_id' => $guildId,
+            'channel_id' => $channelId,
+            'self_mute' => $mute,
+            'self_deaf' => $deaf,
+        ]);
+    }
+
+    /**
      * Sets the voice token merged into `d.token` when the payload is serialised.
      *
      * @return $this

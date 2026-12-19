@@ -28,6 +28,8 @@ use Discord\WebSockets\VoicePayload;
 use React\ChildProcess\Process;
 use React\Promise\Deferred;
 use React\Promise\PromiseInterface;
+
+use function React\Promise\reject;
 use React\Stream\ReadableResourceStream as Stream;
 use React\Stream\ReadableStreamInterface;
 
@@ -57,36 +59,21 @@ trait ManagesPlayback
      */
     public function playFile(string $file, int $channels = 2): PromiseInterface
     {
-        $deferred = new Deferred();
-        $notAValidFile = filter_var($file, FILTER_VALIDATE_URL) === false && ! file_exists($file);
+        if (filter_var($file, FILTER_VALIDATE_URL) === false && ! file_exists($file)) {
+            return reject(new FileNotFoundException("Could not find the file \"{$file}\"."));
+        }
 
-        if (
-            $notAValidFile || (! $this->ready) || $this->speaking
-        ) {
-            if ($notAValidFile) {
-                $deferred->reject(new FileNotFoundException("Could not find the file \"{$file}\"."));
-            }
-
-            if (! $this->ready) {
-                $deferred->reject(new ClientNotReadyException());
-            }
-
-            if ($this->speaking) {
-                $deferred->reject(new AudioAlreadyPlayingException());
-            }
-
-            return $deferred->promise();
+        if ($rejected = $this->rejectUnlessPlayable()) {
+            return $rejected;
         }
 
         // Validate URL scheme to prevent SSRF via dangerous protocols
         if (filter_var($file, FILTER_VALIDATE_URL) !== false) {
             $scheme = parse_url($file, PHP_URL_SCHEME);
             if ($scheme === null || ! in_array(strtolower($scheme), self::ALLOWED_URL_SCHEMES, true)) {
-                $deferred->reject(new \InvalidArgumentException(
+                return reject(new \InvalidArgumentException(
                     "URL scheme '{$scheme}' is not allowed. Only ".implode(', ', self::ALLOWED_URL_SCHEMES).' URLs are supported.'
                 ));
-
-                return $deferred->promise();
             }
 
             // Block literal private/reserved/loopback IP addresses and known loopback
@@ -94,22 +81,18 @@ trait ManagesPlayback
             $host = parse_url($file, PHP_URL_HOST);
             if ($host !== null) {
                 if (in_array(strtolower($host), ['localhost'], true)) {
-                    $deferred->reject(new \InvalidArgumentException(
+                    return reject(new \InvalidArgumentException(
                         'Remote playback does not allow private or reserved hostnames.'
                     ));
-
-                    return $deferred->promise();
                 }
 
                 $bare = ltrim(rtrim($host, ']'), '['); // strip IPv6 brackets
                 if (filter_var($bare, FILTER_VALIDATE_IP) !== false) {
                     $isPublic = filter_var($bare, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
                     if (! $isPublic) {
-                        $deferred->reject(new \InvalidArgumentException(
+                        return reject(new \InvalidArgumentException(
                             'Remote playback does not allow private or reserved IP addresses.'
                         ));
-
-                        return $deferred->promise();
                     }
                 }
             }
@@ -135,29 +118,15 @@ trait ManagesPlayback
      */
     public function playRawStream($stream, int $channels = 2, int $audioRate = 48000): PromiseInterface
     {
-        $deferred = new Deferred();
-
-        if (! $this->ready) {
-            $deferred->reject(new \RuntimeException('Voice Client is not ready.'));
-
-            return $deferred->promise();
-        }
-
-        if ($this->speaking) {
-            $deferred->reject(new \RuntimeException('Audio already playing.'));
-
-            return $deferred->promise();
+        if ($rejected = $this->rejectUnlessPlayable()) {
+            return $rejected;
         }
 
         if (! is_resource($stream) && ! $stream instanceof Stream) {
-            $deferred->reject(new \InvalidArgumentException('The stream passed to playRawStream was not an instance of resource or ReactPHP Stream.'));
-
-            return $deferred->promise();
+            return reject(new \InvalidArgumentException('The stream passed to playRawStream was not an instance of resource or ReactPHP Stream.'));
         }
 
-        if (is_resource($stream)) {
-            $stream = new Stream($stream);
-        }
+        $stream = $this->toReadableStream($stream);
 
         $process = Ffmpeg::encode(volume: $this->getDbVolume(), preArgs: [
             '-f', 's16le',
@@ -188,19 +157,13 @@ trait ManagesPlayback
      */
     public function playPcmFile(string $path, int $channels = 2, int $audioRate = 48000): PromiseInterface
     {
-        $deferred = new Deferred();
-
         if (! file_exists($path)) {
-            $deferred->reject(new FileNotFoundException("Could not find the file \"{$path}\"."));
-
-            return $deferred->promise();
+            return reject(new FileNotFoundException("Could not find the file \"{$path}\"."));
         }
 
         $handle = fopen($path, 'rb');
         if ($handle === false) {
-            $deferred->reject(new \RuntimeException("Could not open file for reading: \"{$path}\"."));
-
-            return $deferred->promise();
+            return reject(new \RuntimeException("Could not open file for reading: \"{$path}\"."));
         }
 
         return $this->playRawStream($handle, $channels, $audioRate);
@@ -216,42 +179,15 @@ trait ManagesPlayback
      */
     public function playOggStream($stream): PromiseInterface
     {
+        if ($rejected = $this->rejectUnlessPlayable()) {
+            return $rejected;
+        }
+
+        if (null === $stream = $this->toReadableStream($stream)) {
+            return reject(new \InvalidArgumentException('The stream passed to playOggStream was not an instance of resource, ReactPHP Process, ReactPHP Readable Stream'));
+        }
+
         $deferred = new Deferred();
-
-        if (! $this->isReady()) {
-            $deferred->reject(new \RuntimeException('Voice client is not ready yet.'));
-
-            return $deferred->promise();
-        }
-
-        if ($this->speaking) {
-            $deferred->reject(new \RuntimeException('Audio already playing.'));
-
-            return $deferred->promise();
-        }
-
-        if ($stream instanceof Process) {
-            $stream->stderr->on('data', function ($d) {
-                if (empty($d)) {
-                    return;
-                }
-
-                $this->emit('stderr', [$d, $this]);
-            });
-
-            $stream = $stream->stdout;
-        }
-
-        if (is_resource($stream)) {
-            $stream = new Stream($stream);
-        }
-
-        if (! ($stream instanceof ReadableStreamInterface)) {
-            $deferred->reject(new \InvalidArgumentException('The stream passed to playOggStream was not an instance of resource, ReactPHP Process, ReactPHP Readable Stream'));
-
-            return $deferred->promise();
-        }
-
         $this->buffer = new RealBuffer();
         $stream->on('data', fn ($d) => $this->buffer->write($d));
         $stream->on('end', fn () => $this->buffer->end());
@@ -265,8 +201,7 @@ trait ManagesPlayback
 
         OggStream::fromBuffer($this->buffer)->then(function (OggStream $os) use ($deferred, &$ogg, &$loops) {
             $ogg = $os;
-            $this->startTime = microtime(true) + 0.5;
-            $this->readOpusTimer = $this->discord->getLoop()->addTimer(0.5, fn () => $this->readOggOpus($deferred, $ogg, $loops));
+            $this->scheduleFirstFrame(fn () => $this->readOggOpus($deferred, $ogg, $loops));
         }, function (\Throwable $e) use ($deferred) {
             // Surface the failure on the playback deferred instead of letting the
             // promise rejection bubble out as an unhandled-rejection notice. This
@@ -299,7 +234,7 @@ trait ManagesPlayback
         if ($this->paused) {
             $this->udp->insertSilence();
             $delay = max(0.0, $targetTime + (20.0 / 1000.0) - microtime(true));
-            $this->readOpusTimer = $this->discord->getLoop()->addTimer($delay, fn () => $this->readOggOpus($deferred, $ogg, $loops));
+            $this->readOpusTimer = $this->getLoop()->addTimer($delay, fn () => $this->readOggOpus($deferred, $ogg, $loops));
 
             return;
         }
@@ -317,7 +252,7 @@ trait ManagesPlayback
 
             // Use addTimer(0) even when the deadline has already passed to avoid
             // unbounded recursion if several consecutive packets arrive late.
-            $this->readOpusTimer = $this->discord->getLoop()->addTimer($delay, function () use ($packet, $deferred, &$ogg, &$loops) {
+            $this->readOpusTimer = $this->getLoop()->addTimer($delay, function () use ($packet, $deferred, &$ogg, &$loops) {
                 $this->udp->sendBuffer($packet);
                 $this->readOggOpus($deferred, $ogg, $loops);
             });
@@ -340,43 +275,16 @@ trait ManagesPlayback
      */
     public function playDCAStream($stream): PromiseInterface
     {
+        if ($rejected = $this->rejectUnlessPlayable()) {
+            return $rejected;
+        }
+
+        if (null === $stream = $this->toReadableStream($stream)) {
+            return reject(new \InvalidArgumentException('The stream passed to playDCAStream was not an instance of resource, ReactPHP Process, ReactPHP Readable Stream'));
+        }
+
         $deferred = new Deferred();
-
-        if (! $this->isReady()) {
-            $deferred->reject(new \Exception('Voice client is not ready yet.'));
-
-            return $deferred->promise();
-        }
-
-        if ($this->speaking) {
-            $deferred->reject(new \Exception('Audio already playing.'));
-
-            return $deferred->promise();
-        }
-
-        if ($stream instanceof Process) {
-            $stream->stderr->on('data', function ($d) {
-                if (empty($d)) {
-                    return;
-                }
-
-                $this->emit('stderr', [$d, $this]);
-            });
-
-            $stream = $stream->stdout;
-        }
-
-        if (is_resource($stream)) {
-            $stream = new Stream($stream, $this->discord->getLoop());
-        }
-
-        if (! ($stream instanceof ReadableStreamInterface)) {
-            $deferred->reject(new \Exception('The stream passed to playDCAStream was not an instance of resource, ReactPHP Process, ReactPHP Readable Stream'));
-
-            return $deferred->promise();
-        }
-
-        $this->buffer = new RealBuffer($this->discord->getLoop());
+        $this->buffer = new RealBuffer($this->getLoop());
         $stream->on('data', fn ($d) => $this->buffer->write($d));
 
         $this->setSpeaking(self::MICROPHONE);
@@ -407,8 +315,7 @@ trait ManagesPlayback
                 $this->frameSize = $frameSize;
             }
 
-            $this->startTime = microtime(true) + 0.5;
-            $this->readOpusTimer = $this->discord->getLoop()->addTimer(0.5, fn () => $this->readDCAOpus($deferred));
+            $this->scheduleFirstFrame(fn () => $this->readDCAOpus($deferred));
         });
 
         return $deferred->promise();
@@ -426,7 +333,7 @@ trait ManagesPlayback
         // If the client is paused, delay by frame size and check again.
         if ($this->paused) {
             $this->udp->insertSilence();
-            $this->readOpusTimer = $this->discord->getLoop()->addTimer($this->frameSize / 1000, fn () => $this->readDCAOpus($deferred));
+            $this->readOpusTimer = $this->getLoop()->addTimer($this->frameSize / 1000, fn () => $this->readDCAOpus($deferred));
 
             return;
         }
@@ -438,11 +345,76 @@ trait ManagesPlayback
         })->then(function ($opus) use ($deferred) {
             $this->udp->sendBuffer($opus);
 
-            $this->readOpusTimer = $this->discord->getLoop()->addTimer(($this->frameSize - 1) / 1000, fn () => $this->readDCAOpus($deferred));
+            $this->readOpusTimer = $this->getLoop()->addTimer(($this->frameSize - 1) / 1000, fn () => $this->readDCAOpus($deferred));
         }, function () use ($deferred) {
             $this->reset();
             $deferred->resolve(null);
         });
+    }
+
+    /**
+     * Returns a rejected promise when playback cannot start: the client is not
+     * ready yet, or audio is already playing. Returns null when it can start.
+     *
+     * @since 8.4.0
+     */
+    protected function rejectUnlessPlayable(): ?PromiseInterface
+    {
+        if (! $this->isReady()) {
+            return reject(new ClientNotReadyException());
+        }
+
+        if ($this->speaking) {
+            return reject(new AudioAlreadyPlayingException());
+        }
+
+        return null;
+    }
+
+    /**
+     * Turns what the play* methods accept into a ReactPHP readable stream.
+     *
+     * A child process is read from its stdout, and its stderr is re-emitted on
+     * this client as `stderr` events. A PHP stream resource is wrapped. Returns
+     * null for anything else.
+     *
+     * @param mixed $stream A stream resource, ReactPHP process or ReactPHP readable stream.
+     *
+     * @since 8.4.0
+     */
+    protected function toReadableStream($stream): ?ReadableStreamInterface
+    {
+        if ($stream instanceof Process) {
+            $stream->stderr->on('data', function ($d) {
+                if (empty($d)) {
+                    return;
+                }
+
+                $this->emit('stderr', [$d, $this]);
+            });
+
+            $stream = $stream->stdout;
+        }
+
+        if (is_resource($stream)) {
+            $stream = new Stream($stream, $this->getLoop());
+        }
+
+        return $stream instanceof ReadableStreamInterface ? $stream : null;
+    }
+
+    /**
+     * Starts the playback clock and sends the first frame after half a second,
+     * which gives the buffer time to fill.
+     *
+     * @param callable $readFrame Reads and sends the first frame, then schedules the next.
+     *
+     * @since 8.4.0
+     */
+    protected function scheduleFirstFrame(callable $readFrame): void
+    {
+        $this->startTime = microtime(true) + 0.5;
+        $this->readOpusTimer = $this->getLoop()->addTimer(0.5, $readFrame);
     }
 
     /**
@@ -451,7 +423,7 @@ trait ManagesPlayback
     protected function reset(): void
     {
         if ($this->readOpusTimer) {
-            $this->discord->getLoop()->cancelTimer($this->readOpusTimer);
+            $this->getLoop()->cancelTimer($this->readOpusTimer);
             $this->readOpusTimer = null;
         }
 
