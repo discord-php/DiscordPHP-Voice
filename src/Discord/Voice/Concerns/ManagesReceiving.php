@@ -149,7 +149,7 @@ trait ManagesReceiving
      * @param array<int, int> $wants SSRC => value from 0 to 100.
      * @param int             $any   The value for every other SSRC, from 0 to 100.
      *
-     * @throws \RuntimeException       The voice client is not ready.
+     * @throws \RuntimeException         The voice client is not ready.
      * @throws \InvalidArgumentException A key is not an SSRC or a value is outside 0 to 100.
      *
      * @since 8.4.0
