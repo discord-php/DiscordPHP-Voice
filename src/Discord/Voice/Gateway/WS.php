@@ -221,10 +221,10 @@ class WS implements GatewayCoordinatorHost
         /** @var PromiseInterface<WebSocket> */
         $f('wss://'.$this->data['endpoint'].'?v='.self::$version)->then(
             fn (WebSocket $ws) => $this->handleConnection($ws),
-            fn (\Throwable $e) => $this->getLogger()->error(
-                'Failed to connect to voice gateway: {error}',
-                ['error' => $e->getMessage()]
-            ) && $this->vc->emit('error', arguments: [$e])
+            function (\Throwable $e): void {
+                $this->getLogger()->error('Failed to connect to voice gateway: {error}', ['error' => $e->getMessage()]);
+                $this->vc->emit('error', [$e]);
+            }
         );
     }
 
