@@ -20,7 +20,7 @@ use Discord\Voice\Rtp\UDP;
 use React\Datagram\Factory;
 use React\Dns\Resolver\Factory as DnsFactory;
 
-final class SocketFactory extends Factory
+class SocketFactory extends Factory
 {
     protected ?WS $ws;
 

@@ -19,7 +19,7 @@ abstract class NativeHandle
 {
     protected mixed $handle;
 
-    private bool $destroyed = false;
+    protected bool $destroyed = false;
 
     /** @param mixed $handle The raw libdave native pointer/object this wrapper takes ownership of. */
     public function __construct(mixed $handle)

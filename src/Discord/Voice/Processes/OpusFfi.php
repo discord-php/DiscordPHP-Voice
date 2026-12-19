@@ -34,7 +34,7 @@ class OpusFfi implements OpusDecoderInterface
     protected FFI $ffi;
 
     /** @var array<string, mixed> Persistent decoder handles keyed by "channels:rate". */
-    private array $decoderHandles = [];
+    protected array $decoderHandles = [];
 
     /** Destroys every cached libopus decoder handle. */
     public function __destruct()

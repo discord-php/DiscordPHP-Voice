@@ -25,17 +25,17 @@ use RuntimeException;
  */
 class WavWriter
 {
-    private const SAMPLE_RATE = 48000;
-    private const NUM_CHANNELS = 2;
-    private const BITS_PER_SAMPLE = 16;
+    protected const SAMPLE_RATE = 48000;
+    protected const NUM_CHANNELS = 2;
+    protected const BITS_PER_SAMPLE = 16;
 
     /** @var resource|null */
-    private $handle = null;
+    protected $handle = null;
 
-    private int $dataBytes = 0;
+    protected int $dataBytes = 0;
 
     /** @param string $path Destination path for the WAV file. */
-    public function __construct(private string $path)
+    public function __construct(protected string $path)
     {
     }
 
@@ -120,7 +120,7 @@ class WavWriter
      *  36–39  "data"
      *  40–43  subchunk2Size  = dataBytes
      */
-    private function buildHeader(int $dataBytes): string
+    protected function buildHeader(int $dataBytes): string
     {
         $byteRate = self::SAMPLE_RATE * self::NUM_CHANNELS * (self::BITS_PER_SAMPLE / 8);
         $blockAlign = self::NUM_CHANNELS * (self::BITS_PER_SAMPLE / 8);

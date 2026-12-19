@@ -37,14 +37,14 @@ class OggStream
      *
      * @var string
      */
-    private string $leftover = '';
+    protected string $leftover = '';
 
     /**
      * Buffer of packets that have been parsed and split into Opus chunks.
      *
      * @var string[]|null
      */
-    private ?array $packets = [];
+    protected ?array $packets = [];
 
     /**
      * Create a new Ogg Opus stream.
@@ -53,8 +53,8 @@ class OggStream
      * @param OpusHead $header The header that has already been read from `$buffer`.
      * @param OpusTags $tags   The tags that have already been read from `$buffer`.
      */
-    private function __construct(
-        private Buffer $buffer,
+    protected function __construct(
+        protected Buffer $buffer,
         public OpusHead $header,
         public OpusTags $tags
     ) {
@@ -118,7 +118,7 @@ class OggStream
      *
      * @return PromiseInterface<string[]|null> Promise containing an array of Opus packets.
      */
-    private function parsePackets(): PromiseInterface
+    protected function parsePackets(): PromiseInterface
     {
         return new Promise(function ($resolve, $reject) {
             OggPage::fromBuffer($this->buffer, timeout: -1)->then(function ($page) use ($resolve) {

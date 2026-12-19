@@ -25,6 +25,7 @@ use Discord\Voice\Dave\GatewayCoordinator;
 use Discord\Voice\Dave\GatewayCoordinatorHost;
 use Discord\Voice\Dave\Runtime as DaveRuntime;
 use Discord\Voice\Dave\State as DaveState;
+use Discord\Voice\Concerns\InteractsWithDiscord;
 use Discord\Voice\Gateway\Concerns\HandlesDaveOpcodes;
 use Discord\Voice\Exceptions\Libraries\LibDaveNotFoundException;
 use Discord\Voice\Flags;
@@ -41,7 +42,6 @@ use Discord\Voice\VoiceSessions;
 use Discord\WebSockets\Op;
 use Discord\WebSockets\Payload;
 use Discord\WebSockets\VoicePayload;
-use Psr\Log\LoggerInterface;
 use Ratchet\Client\Connector;
 use Ratchet\Client\WebSocket;
 use Ratchet\RFC6455\Messaging\Frame;
@@ -57,9 +57,10 @@ use React\Promise\PromiseInterface;
  *
  * @since 10.19.0
  */
-final class WS implements GatewayCoordinatorHost
+class WS implements GatewayCoordinatorHost
 {
     use HandlesDaveOpcodes;
+    use InteractsWithDiscord;
 
     /**
      * The maximum DAVE protocol version supported.
@@ -151,12 +152,12 @@ final class WS implements GatewayCoordinatorHost
     /**
      * Indicates whether the login frame has been sent.
      */
-    private bool $sentLoginFrame = false;
+    protected bool $sentLoginFrame = false;
 
     /**
      * The heartbeat timer for the voice connection.
      */
-    protected TimerInterface $heartbeat;
+    protected ?TimerInterface $heartbeat = null;
 
     /**
      * The heartbeat interval for the voice connection.
@@ -183,7 +184,7 @@ final class WS implements GatewayCoordinatorHost
     /**
      * The DAVE gateway coordinator for this voice connection.
      */
-    private ?GatewayCoordinator $coordinator = null;
+    protected ?GatewayCoordinator $coordinator = null;
 
     /**
      * The WebSocket connection for the voice client.
@@ -213,17 +214,17 @@ final class WS implements GatewayCoordinatorHost
             throw new \InvalidArgumentException('Endpoint is required for the voice WebSocket connection.');
         }
 
-        $this->discord->logger->debug('Creating new voice websocket', ['endpoint' => $this->data['endpoint']]);
+        $this->getLogger()->debug('Creating new voice websocket', ['endpoint' => $this->data['endpoint']]);
 
         $f = new Connector();
 
         /** @var PromiseInterface<WebSocket> */
         $f('wss://'.$this->data['endpoint'].'?v='.self::$version)->then(
             fn (WebSocket $ws) => $this->handleConnection($ws),
-            fn (\Throwable $e) => $this->discord->logger->error(
-                'Failed to connect to voice gateway: {error}',
-                ['error' => $e->getMessage()]
-            ) && $this->vc->emit('error', arguments: [$e])
+            function (\Throwable $e): void {
+                $this->getLogger()->error('Failed to connect to voice gateway: {error}', ['error' => $e->getMessage()]);
+                $this->vc->emit('error', [$e]);
+            }
         );
     }
 
@@ -246,7 +247,7 @@ final class WS implements GatewayCoordinatorHost
      */
     public function handleConnection(WebSocket $ws): void
     {
-        $this->discord->logger->debug('connected to voice websocket');
+        $this->getLogger()->debug('connected to voice websocket');
 
         $this->udpfac = new SocketFactory(ws: $this);
 
@@ -271,13 +272,13 @@ final class WS implements GatewayCoordinatorHost
                 $handler = self::VOICE_OP_HANDLERS[$data->op];
                 $this->$handler($data);
             } else {
-                $this->discord->getLogger()->debug('unknown voice op', ['op' => $data->op]);
+                $this->getLogger()->debug('unknown voice op', ['op' => $data->op]);
                 $this->handleUndocumented($data);
             }
         });
 
         $ws->on('error', function ($e): void {
-            $this->discord->logger->error('error with voice websocket', ['e' => $e->getMessage()]);
+            $this->getLogger()->error('error with voice websocket', ['e' => $e->getMessage()]);
             $this->vc->emit('ws-error', [$e]);
         });
 
@@ -286,10 +287,10 @@ final class WS implements GatewayCoordinatorHost
         if (! $this->sentLoginFrame) {
             $this->handleSendingOfLoginFrame();
             $this->sentLoginFrame = true;
-        } elseif ($this->vc->reconnecting && isset($this->data['token']) && null !== VoiceSessions::sessionId($this->discord, $this->vc->channel->guild_id)) {
+        } elseif ($this->canResume()) {
             $this->handleResume();
         } else {
-            $this->discord->getLogger()->debug('existing voice session or data not found, re-sending identify', ['guild_id' => $this->vc->channel->guild_id]);
+            $this->getLogger()->debug('existing voice session or data not found, re-sending identify', ['guild_id' => $this->vc->channel->guild_id]);
             $this->handleSendingOfLoginFrame();
         }
     }
@@ -307,7 +308,7 @@ final class WS implements GatewayCoordinatorHost
      */
     public function sendDaveBinary(int $opcode, string $payload = ''): void
     {
-        $this->discord->logger->debug('sending DAVE binary packet', [
+        $this->getLogger()->debug('sending DAVE binary packet', [
             'opcode' => $opcode,
             'payload_length' => strlen($payload),
         ]);
@@ -325,14 +326,6 @@ final class WS implements GatewayCoordinatorHost
     public function closeConnection(): void
     {
         $this->socket->close();
-    }
-
-    /**
-     * Returns the PSR-3 logger for this voice connection.
-     */
-    public function getLogger(): LoggerInterface
-    {
-        return $this->discord->logger;
     }
 
     /**
@@ -357,7 +350,7 @@ final class WS implements GatewayCoordinatorHost
      * Lazy initialisation allows tests that bypass the constructor to still
      * exercise DAVE methods without explicitly injecting the coordinator.
      */
-    private function getCoordinator(): GatewayCoordinator
+    protected function getCoordinator(): GatewayCoordinator
     {
         if ($this->coordinator === null) {
             $this->coordinator = new GatewayCoordinator($this);
@@ -380,7 +373,7 @@ final class WS implements GatewayCoordinatorHost
         $this->vc->emit('ws-binary-message', [$frame, $this->vc]);
 
         if (! isset(self::VOICE_OP_HANDLERS[$frame->opcode])) {
-            $this->discord->logger->debug('unknown voice binary op', ['op' => $frame->opcode]);
+            $this->getLogger()->debug('unknown voice binary op', ['op' => $frame->opcode]);
 
             return;
         }
@@ -403,8 +396,11 @@ final class WS implements GatewayCoordinatorHost
         /** @var Ready */
         $ready = $this->discord->factory(Ready::class, (array) $data->d, true);
 
-        $this->vc->ssrc = $ready->ssrc;
-        $this->discord->logger->debug('received voice ready packet', ['data' => json_decode(json_encode($data->d), true)]);
+        // The top-level `ssrc` is this connection's audio SSRC. Read it from the payload: Ready::$ssrc
+        // reads the first video stream's SSRC instead, and fails when Discord sends no streams.
+        $ssrc = (int) $data->d['ssrc'];
+        $this->vc->ssrc = $ssrc;
+        $this->getLogger()->debug('received voice ready packet', ['data' => $this->payloadDataForLog($data)]);
 
         // Select Protocol (sent once IP discovery answers) carries whatever mode is chosen here.
         $offered = $data->d['modes'] ?? [];
@@ -412,11 +408,11 @@ final class WS implements GatewayCoordinatorHost
         if ($mode !== null) {
             $this->mode = $mode->value;
         } else {
-            $this->discord->logger->warning('voice server offered no encryption mode this machine supports', ['modes' => $offered, 'mode' => $this->mode]);
+            $this->getLogger()->warning('voice server offered no encryption mode this machine supports', ['modes' => $offered, 'mode' => $this->mode]);
         }
 
         /** @var PromiseInterface */
-        $this->udpfac->createClient("{$ready->ip}:".$ready->port)->then(function (UDP $client) use ($ready): void {
+        $this->udpfac->createClient("{$ready->ip}:".$ready->port)->then(function (UDP $client) use ($ready, $ssrc): void {
             $this->vc->udp = $client;
             $client->handleSsrcSending()
                 ->handleHeartbeat()
@@ -425,9 +421,9 @@ final class WS implements GatewayCoordinatorHost
 
             $client->ip = $ready->ip;
             $client->port = $ready->port;
-            $client->ssrc = $ready->ssrc;
+            $client->ssrc = $ssrc;
         }, function (\Throwable $e): void {
-            $this->discord->logger->error('error while connecting to udp', ['e' => $e->getMessage()]);
+            $this->getLogger()->error('error while connecting to udp', ['e' => $e->getMessage()]);
             $this->vc->emit('error', [$e]);
         });
     }
@@ -449,7 +445,7 @@ final class WS implements GatewayCoordinatorHost
         if ($confirmed?->isAvailable()) {
             $this->mode = $confirmed->value;
         } else {
-            $this->discord->logger->warning('voice session description named an unsupported encryption mode', ['mode' => $sd->mode, 'selected' => $this->mode]);
+            $this->getLogger()->warning('voice session description named an unsupported encryption mode', ['mode' => $sd->mode, 'selected' => $this->mode]);
         }
 
         $this->rawKey = $data->d['secret_key'];
@@ -465,7 +461,7 @@ final class WS implements GatewayCoordinatorHost
             $this->daveState->setProtocolVersion(0);
         }
 
-        $this->discord->logger->debug('received description packet, vc ready', ['data' => $sd->__debugInfo()]);
+        $this->getLogger()->debug('received description packet, vc ready', ['data' => $sd->__debugInfo()]);
 
         if (! $this->vc->reconnecting) {
             $this->vc->emit('ready', [$this->vc]);
@@ -491,7 +487,7 @@ final class WS implements GatewayCoordinatorHost
         /** @var Speaking */
         $speaking = $this->discord->factory(Speaking::class, (array) $data->d, true);
 
-        $this->discord->logger->debug('received speaking packet', ['data' => json_decode(json_encode($data->d), true)]);
+        $this->getLogger()->debug('received speaking packet', ['data' => $this->payloadDataForLog($data)]);
         $this->vc->updateSpeakingStatus($speaking);
         $this->vc->emit('speaking', [$speaking->speaking, $speaking->user_id, $this->vc]);
         $this->vc->emit("speaking.{$speaking->user_id}", [$speaking->speaking, $this->vc]);
@@ -506,7 +502,7 @@ final class WS implements GatewayCoordinatorHost
     {
         $diff = (microtime(true) - $data->d['t']) * 1000;
 
-        $this->discord->logger->debug('received heartbeat ack', ['response_time' => $diff]);
+        $this->getLogger()->debug('received heartbeat ack', ['response_time' => $diff]);
         $this->vc->emit('ws-ping', [$diff]);
         $this->vc->emit('ws-heartbeat-ack', [$data->d['t']]);
     }
@@ -523,7 +519,7 @@ final class WS implements GatewayCoordinatorHost
 
         $this->hbInterval = $this->vc->heartbeatInterval = $hello->heartbeat_interval;
         $this->sendHeartbeat();
-        $this->heartbeat = $this->discord->loop->addPeriodicTimer(
+        $this->heartbeat = $this->getLoop()->addPeriodicTimer(
             $this->hbInterval / 1000,
             fn () => $this->sendHeartbeat()
         );
@@ -538,7 +534,7 @@ final class WS implements GatewayCoordinatorHost
     {
         /** @var Resumed */
         $resumed = $this->discord->factory(Resumed::class, (array) $data->d, true);
-        $this->discord->getLogger()->debug('received resumed packet', ['data' => $resumed]);
+        $this->getLogger()->debug('received resumed packet', ['data' => $resumed]);
 
         $rawVersion = $this->extractProtocolVersion(is_array($data->d) ? $data->d : []);
         if ($rawVersion > 0) {
@@ -553,7 +549,7 @@ final class WS implements GatewayCoordinatorHost
      */
     protected function handleClientConnect(Payload $data): void
     {
-        $this->discord->getLogger()->debug('received client connect packet', ['data' => $data]);
+        $this->getLogger()->debug('received client connect packet', ['data' => $data]);
         // "d" contains an array with ['user_ids' => array<string>]
         $userIds = is_array($data->d['user_ids'] ?? null) ? $data->d['user_ids'] : [];
         $this->daveState->addRecognizedUsers($userIds);
@@ -569,7 +565,7 @@ final class WS implements GatewayCoordinatorHost
      */
     protected function handleClientDisconnect(Payload $data): void
     {
-        $this->discord->logger->debug('received client disconnected packet', ['data' => $data]);
+        $this->getLogger()->debug('received client disconnected packet', ['data' => $data]);
         $this->daveState->removeRecognizedUser($data->d['user_id']);
         unset($this->vc->clientsConnected[$data->d['user_id']]);
     }
@@ -581,9 +577,7 @@ final class WS implements GatewayCoordinatorHost
      */
     public function handleAny(Payload $data): void
     {
-        $any = $this->discord->factory(Any::class, (array) $data->d, true);
-
-        $this->discord->logger->debug('received any packet', ['data' => $any->__debugInfo()]);
+        $this->logReceivedPart(Any::class, $data, 'any');
     }
 
     /**
@@ -593,9 +587,7 @@ final class WS implements GatewayCoordinatorHost
      */
     protected function handleFlags(Payload $data): void
     {
-        $flags = $this->discord->factory(Flags::class, (array) $data->d, true);
-
-        $this->discord->logger->debug('received flags packet', ['data' => $flags->__debugInfo()]);
+        $this->logReceivedPart(Flags::class, $data, 'flags');
     }
 
     /**
@@ -605,9 +597,23 @@ final class WS implements GatewayCoordinatorHost
      */
     protected function handlePlatform(Payload $data): void
     {
-        $platform = $this->discord->factory(Platform::class, (array) $data->d, true);
+        $this->logReceivedPart(Platform::class, $data, 'platform');
+    }
 
-        $this->discord->logger->debug('received platform packet', ['data' => $platform->__debugInfo()]);
+    /**
+     * Builds the voice Part for an informational opcode and logs it at debug level.
+     *
+     * @param class-string<\Discord\Parts\Part> $class The Part the payload data hydrates.
+     * @param Payload                           $data  The received payload.
+     * @param string                            $name  The packet name used in the log message.
+     *
+     * @since 8.4.0
+     */
+    protected function logReceivedPart(string $class, Payload $data, string $name): void
+    {
+        $part = $this->discord->factory($class, (array) $data->d, true);
+
+        $this->getLogger()->debug("received {$name} packet", ['data' => $part->__debugInfo()]);
     }
 
     /**
@@ -622,31 +628,31 @@ final class WS implements GatewayCoordinatorHost
     /**
      * @param array<mixed> $data
      */
-    private function extractProtocolVersion(array $data): int
+    protected function extractProtocolVersion(array $data): int
     {
         return $this->getCoordinator()->extractProtocolVersion($data);
     }
 
     /** Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::resolveDaveProtocolVersion()}. */
-    private function resolveDaveProtocolVersion(int $protocolVersion): int
+    protected function resolveDaveProtocolVersion(int $protocolVersion): int
     {
         return $this->getCoordinator()->resolveDaveProtocolVersion($protocolVersion);
     }
 
     /** Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::initializeDaveRuntimeState()}. */
-    private function initializeDaveRuntimeState(int $protocolVersion, bool $resetState = false): bool
+    protected function initializeDaveRuntimeState(int $protocolVersion, bool $resetState = false): bool
     {
         return $this->getCoordinator()->initializeDaveRuntimeState($protocolVersion, $resetState);
     }
 
     /** Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::sendDaveKeyPackage()}. */
-    private function sendDaveKeyPackage(): void
+    protected function sendDaveKeyPackage(): void
     {
         $this->getCoordinator()->sendDaveKeyPackage();
     }
 
     /** Records the last gateway sequence in the DAVE state and mirrors it into `$this->data['seq']` for resume. */
-    private function recordGatewaySequence(?int $sequence): void
+    protected function recordGatewaySequence(?int $sequence): void
     {
         $this->daveState->recordGatewaySequence($sequence);
 
@@ -658,11 +664,11 @@ final class WS implements GatewayCoordinatorHost
     /** Handles a VOICE_DISCONNECTED close opcode (logs it; the reconnect path is driven elsewhere). */
     public function handleCloseVoiceDisconnected(Payload $data): void
     {
-        $this->discord->logger->debug('Voice disconnected close opcode received.', ['data' => $data]);
+        $this->getLogger()->debug('Voice disconnected close opcode received.', ['data' => $data]);
     }
 
     /** The MLS group id for this connection: the channel id, falling back to the guild id. */
-    private function resolveDaveGroupId(): int|string|null
+    protected function resolveDaveGroupId(): int|string|null
     {
         $channelId = $this->vc->channel->id;
         if ($channelId !== null) {
@@ -689,13 +695,8 @@ final class WS implements GatewayCoordinatorHost
      */
     public function sendHeartbeat(): void
     {
-        $data = ['t' => (int) microtime(true)];
-        if ($this->daveState->lastReceivedSequence !== null) {
-            $data['seq_ack'] = $this->daveState->lastReceivedSequence;
-        }
-
-        $this->send(VoicePayload::new(Op::VOICE_HEARTBEAT, $data));
-        $this->discord->logger->debug('sending heartbeat');
+        $this->send(VoicePayload::new(Op::VOICE_HEARTBEAT, $this->withSeqAck(['t' => (int) microtime(true)])));
+        $this->getLogger()->debug('sending heartbeat');
         $this->vc->emit('ws-heartbeat', []);
     }
 
@@ -707,24 +708,16 @@ final class WS implements GatewayCoordinatorHost
      */
     public function handleClose(int $op, string $reason): void
     {
-        $this->discord->logger->warning('voice websocket closed', ['op' => $op, 'reason' => $reason]);
+        $this->getLogger()->warning('voice websocket closed', ['op' => $op, 'reason' => $reason]);
         $this->vc->emit('ws-close', [$op, $reason, $this]);
 
         $this->vc->clientsConnected = [];
 
-        // Cancel heartbeat timers — both WS's own timer and VoiceClient's timer.
-        if (isset($this->heartbeat)) {
-            $this->discord->loop->cancelTimer($this->heartbeat);
-            unset($this->heartbeat);
-        }
-        if (null !== $this->vc->heartbeat) {
-            $this->discord->loop->cancelTimer($this->vc->heartbeat);
-            $this->vc->heartbeat = null;
-        }
+        $this->cancelHeartbeats();
 
         // Close UDP socket.
         if (isset($this->vc->udp)) {
-            $this->discord->logger->warning('closing UDP client');
+            $this->getLogger()->warning('closing UDP client');
             $this->vc->udp->close();
         }
 
@@ -733,10 +726,10 @@ final class WS implements GatewayCoordinatorHost
 
         // Don't reconnect on a critical opcode or if closed by user.
         if (in_array($op, Op::getCriticalVoiceCloseCodes()) || $this?->vc->userClose) {
-            $this->discord->logger->warning('received critical opcode - not reconnecting', ['op' => $op, 'reason' => $reason]);
+            $this->getLogger()->warning('received critical opcode - not reconnecting', ['op' => $op, 'reason' => $reason]);
             VoiceSessions::invalidate($this->discord, $this->vc->channel->guild_id);
             if ($op === Op::CLOSE_INVALID_SESSION) {
-                $this->discord->logger->debug('sessions', ['voice_sessions' => $this->discord->voice_sessions]);
+                $this->getLogger()->debug('sessions', ['voice_sessions' => $this->discord->voice_sessions]);
             }
             // prevent race conditions
             if ($this->vc->ready) {
@@ -746,16 +739,44 @@ final class WS implements GatewayCoordinatorHost
             return;
         }
 
-        $this->discord->logger->warning('reconnecting in 2 seconds');
+        $this->getLogger()->warning('reconnecting in 2 seconds');
 
         // Retry connect after 2 seconds
-        $this->discord->loop->addTimer(2, function (): void {
+        $this->getLoop()->addTimer(2, function (): void {
             $this->vc->reconnecting = true;
             $this->vc->sentLoginFrame = false;
             $this->sentLoginFrame = false;
 
             $this->vc->boot();
         });
+    }
+
+    /**
+     * The payload's `d` as plain arrays, for log context.
+     *
+     * @since 8.4.0
+     */
+    protected function payloadDataForLog(Payload $data): mixed
+    {
+        return json_decode(json_encode($data->d), true);
+    }
+
+    /**
+     * Cancels the heartbeat timers: this socket's own and the voice client's.
+     *
+     * @since 8.4.0
+     */
+    protected function cancelHeartbeats(): void
+    {
+        if (isset($this->heartbeat)) {
+            $this->getLoop()->cancelTimer($this->heartbeat);
+            $this->heartbeat = null;
+        }
+
+        if (null !== $this->vc->heartbeat) {
+            $this->getLoop()->cancelTimer($this->vc->heartbeat);
+            $this->vc->heartbeat = null;
+        }
     }
 
     /**
@@ -773,10 +794,9 @@ final class WS implements GatewayCoordinatorHost
         }
 
         // Only a reconnect may resume; initial connects already have the VOICE_STATE_UPDATE session id.
-        if ($this->vc->reconnecting && isset($this->data['token']) && null !== VoiceSessions::sessionId($this->discord, $this->vc->channel->guild_id)) {
+        if ($this->canResume()) {
             $this->handleResume();
-            $this->sentLoginFrame = true;
-            $this->vc->sentLoginFrame = true;
+            $this->markLoginFrameSent();
 
             return;
         }
@@ -794,11 +814,53 @@ final class WS implements GatewayCoordinatorHost
 
         $payload = VoicePayload::new(Op::VOICE_IDENTIFY, $data);
 
-        $this->discord->logger->debug('sending identify', ['op' => $payload->op]);
+        $this->getLogger()->debug('sending identify', ['op' => $payload->op]);
 
         $this->send($payload);
+        $this->markLoginFrameSent();
+    }
+
+    /**
+     * Whether this connection should resume rather than identify: only a
+     * reconnect that still has its token and a voice session id may resume.
+     *
+     * @since 8.4.0
+     */
+    protected function canResume(): bool
+    {
+        return $this->vc->reconnecting
+            && isset($this->data['token'])
+            && null !== VoiceSessions::sessionId($this->discord, $this->vc->channel->guild_id);
+    }
+
+    /**
+     * Records that identify or resume went out, on this socket and on the voice client.
+     *
+     * @since 8.4.0
+     */
+    protected function markLoginFrameSent(): void
+    {
         $this->sentLoginFrame = true;
         $this->vc->sentLoginFrame = true;
+    }
+
+    /**
+     * Adds the last received gateway sequence as `seq_ack`, which heartbeats and
+     * resumes carry from voice gateway v8.
+     *
+     * @param array<string, mixed> $data
+     *
+     * @return array<string, mixed>
+     *
+     * @since 8.4.0
+     */
+    protected function withSeqAck(array $data): array
+    {
+        if ($this->daveState->lastReceivedSequence !== null) {
+            $data['seq_ack'] = $this->daveState->lastReceivedSequence;
+        }
+
+        return $data;
     }
 
     /**
@@ -806,23 +868,14 @@ final class WS implements GatewayCoordinatorHost
      */
     protected function handleResume(): void
     {
-        $data = [
+        $payload = VoicePayload::new(Op::VOICE_RESUME, $this->withSeqAck([
             'server_id' => $this->vc->channel->guild_id,
             'session_id' => VoiceSessions::sessionId($this->discord, $this->vc->channel->guild_id),
             'token' => $this->data['token'],
             'max_dave_protocol_version' => $this->maxDaveProtocolVersion,
-        ];
+        ]));
 
-        if ($this->daveState->lastReceivedSequence !== null) {
-            $data['seq_ack'] = $this->daveState->lastReceivedSequence;
-        }
-
-        $payload = VoicePayload::new(
-            Op::VOICE_RESUME,
-            $data
-        );
-
-        $this->discord->logger->debug('sending identify (resume)', ['packet' => $payload->__debugInfo()]);
+        $this->getLogger()->debug('sending identify (resume)', ['packet' => $payload->__debugInfo()]);
 
         $this->send($payload);
     }

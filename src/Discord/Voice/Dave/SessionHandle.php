@@ -15,7 +15,7 @@ declare(strict_types=1);
 
 namespace Discord\Voice\Dave;
 
-final class SessionHandle extends NativeHandle
+class SessionHandle extends NativeHandle
 {
     /**
      * @inheritDoc

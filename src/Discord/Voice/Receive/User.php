@@ -24,7 +24,7 @@ use React\ChildProcess\Process;
 /**
  * @since 10.19.0
  */
-final class User
+class User
 {
     /**
      * @param Discord       $discord     The Discord client.

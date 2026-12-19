@@ -15,9 +15,9 @@ declare(strict_types=1);
 
 namespace Discord\Voice\Rtp;
 
-final class RtpHeader
+class RtpHeader
 {
-    private const BASE_HEADER_SIZE = 12;
+    protected const BASE_HEADER_SIZE = 12;
 
     /**
      * Returns the fixed-size portion of an RTP header in bytes (base 12 + CSRC list).

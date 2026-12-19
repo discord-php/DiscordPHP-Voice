@@ -1,0 +1,10 @@
+{
+    "op": 0,
+    "d": {
+        "server_id": "41771983423143937",
+        "user_id": "104694319306248192",
+        "token": "my_token",
+        "max_dave_protocol_version": 1,
+        "session_id": "my_session_id"
+    }
+}

@@ -18,7 +18,7 @@ namespace Discord\Voice\Exceptions;
  *
  * @since 10.0.0
  */
-final class ClientNotReadyException extends \RuntimeException implements VoiceException
+class ClientNotReadyException extends \RuntimeException implements VoiceException
 {
     /**
      * @param string|null $message Custom message, or null to use this exception's default.

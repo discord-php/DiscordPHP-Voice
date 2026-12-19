@@ -316,7 +316,7 @@ class UDP extends Socket
 
         if (++$vc->nonce >= 2 ** 32) {
             $vc->nonce = 0;
-            $vc->discord->getLogger()->critical(
+            $vc->getLogger()->critical(
                 'Voice nonce counter wrapped at 2^32. Triggering reconnect.',
                 ['guild' => $vc->channel->guild_id ?? null]
             );
@@ -365,16 +365,16 @@ class UDP extends Socket
     /**
      * Gets the logger instance.
      */
-    private function getLogger(): LoggerInterface
+    protected function getLogger(): LoggerInterface
     {
-        return $this->ws->vc->discord->getLogger();
+        return $this->ws->getLogger();
     }
 
     /**
      * Gets the event loop instance.
      */
-    private function getLoop(): LoopInterface
+    protected function getLoop(): LoopInterface
     {
-        return $this->ws->vc->discord->getLoop();
+        return $this->ws->getLoop();
     }
 }

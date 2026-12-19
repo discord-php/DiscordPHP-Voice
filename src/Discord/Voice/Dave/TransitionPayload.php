@@ -15,7 +15,7 @@ declare(strict_types=1);
 
 namespace Discord\Voice\Dave;
 
-final class TransitionPayload
+class TransitionPayload
 {
     /**
      * @param int    $transitionId The 16-bit transition id this MLS payload belongs to.
