@@ -29,6 +29,8 @@ Before you start using this Library, you **need** to know how PHP works, you nee
 - CI uses the same setup script and enables `ext-ffi` so native DAVE coverage stays runnable.
 - libdave is **required** for voice connections. `Manager::__construct()` and the voice WebSocket throw `LibDaveNotFoundException` immediately when [`ext-ffi`](https://www.php.net/manual/en/book.ffi.php) or a working libdave library cannot be loaded — there is currently no automatic fallback to protocol version `0`. Discord has required the DAVE E2EE protocol for all voice and video connections since March 1st, 2026.
 
+Check what is installed with `php vendor/discord-php-helpers/voice/scripts/check-dependencies.php` (or `php scripts/check-dependencies.php` in a checkout). Run it from the directory your bot starts in; it lists each missing dependency with the fix.
+
 #### Local setup
 
 ```bash
@@ -138,6 +140,10 @@ $discord->voice->joinChannel($channel)->catch(function (VoiceException $e) {
 ```
 
 Common exceptions include `LibDaveNotFoundException`, `EnterChannelDeniedException`, `CantSpeakInChannelException`, `FFmpegNotFoundException`, and `LibSodiumNotFoundException`.
+
+## AI agent skills
+
+The repository ships agent skills that Codex, Claude Code, OpenCode and GitHub Copilot load automatically: `voice-install-dependencies` (PHP extensions, ffmpeg, libopus and libdave on Linux, macOS and Windows), `voice-library-usage` (joining, playback, recording, events and errors) and `discord-voice-spec` (protocol lookups). See [AGENTS.md](AGENTS.md), including how to copy them into your own bot project.
 
 ## Contributing
 
