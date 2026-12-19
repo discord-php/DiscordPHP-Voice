@@ -19,7 +19,7 @@ use Discord\Voice\VoiceClient;
 
 it('sends media sink wants as opcode 15 keyed by SSRC with an any default', function (): void {
     $sent = [];
-    $vc = makeVoiceClientForMediaSinkWantsTest($this, $sent);
+    $vc = makeVoiceClientForMediaSinkWantsTest($this->getMockBuilder(\Ratchet\Client\WebSocket::class), $sent);
 
     $vc->setMediaSinkWants([2 => 0, 7 => 100], 100);
 
@@ -32,7 +32,7 @@ it('sends media sink wants as opcode 15 keyed by SSRC with an any default', func
 
 it('can receive only the listed SSRCs', function (): void {
     $sent = [];
-    $vc = makeVoiceClientForMediaSinkWantsTest($this, $sent);
+    $vc = makeVoiceClientForMediaSinkWantsTest($this->getMockBuilder(\Ratchet\Client\WebSocket::class), $sent);
 
     $vc->setMediaSinkWants([2 => 100], 0);
 
@@ -41,7 +41,7 @@ it('can receive only the listed SSRCs', function (): void {
 
 it('resets to receiving everyone with no arguments', function (): void {
     $sent = [];
-    $vc = makeVoiceClientForMediaSinkWantsTest($this, $sent);
+    $vc = makeVoiceClientForMediaSinkWantsTest($this->getMockBuilder(\Ratchet\Client\WebSocket::class), $sent);
 
     $vc->setMediaSinkWants();
 
@@ -50,7 +50,7 @@ it('resets to receiving everyone with no arguments', function (): void {
 
 it('rejects values outside 0 to 100 and keys that are not SSRCs without sending', function (array $wants, int $any): void {
     $sent = [];
-    $vc = makeVoiceClientForMediaSinkWantsTest($this, $sent);
+    $vc = makeVoiceClientForMediaSinkWantsTest($this->getMockBuilder(\Ratchet\Client\WebSocket::class), $sent);
 
     expect(fn () => $vc->setMediaSinkWants($wants, $any))->toThrow(\InvalidArgumentException::class);
     expect($sent)->toBeEmpty();
@@ -64,7 +64,7 @@ it('rejects values outside 0 to 100 and keys that are not SSRCs without sending'
 
 it('refuses to send media sink wants before the client is ready', function (): void {
     $sent = [];
-    $vc = makeVoiceClientForMediaSinkWantsTest($this, $sent);
+    $vc = makeVoiceClientForMediaSinkWantsTest($this->getMockBuilder(\Ratchet\Client\WebSocket::class), $sent);
     $vc->ready = false;
 
     expect(fn () => $vc->setMediaSinkWants())->toThrow(\RuntimeException::class);
@@ -77,11 +77,11 @@ it('routes opcode 15 from the server to handleAny', function (): void {
 
 // Helpers
 
-function makeVoiceClientForMediaSinkWantsTest($test, array &$sent): VoiceClient
+function makeVoiceClientForMediaSinkWantsTest(\PHPUnit\Framework\MockObject\MockBuilder $socketBuilder, array &$sent): VoiceClient
 {
     $ws = (new \ReflectionClass(WS::class))->newInstanceWithoutConstructor();
 
-    $socket = $test->getMockBuilder(\Ratchet\Client\WebSocket::class)
+    $socket = $socketBuilder
         ->disableOriginalConstructor()
         ->onlyMethods(['send'])
         ->getMock();
