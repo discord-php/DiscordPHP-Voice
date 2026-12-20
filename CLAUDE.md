@@ -14,7 +14,8 @@ Before doing anything else in a session on this repo, invoke the **`/caveman ult
   - `.github/copilot-instructions.md` — the most detailed architecture + conventions reference. Read it before any non-trivial change.
   - `docs/AUDIO_PIPELINE.md`, `docs/DAVE.md`, `docs/PROTOCOL.md`, `docs/TROUBLESHOOTING.md` — Mermaid diagrams and protocol details.
   - `CONTRIBUTING.md` — setup, code style, pre-push checklist.
-  - `.github/skills/discord-voice-spec/SKILL.md` — the protocol-lookup skill for verifying opcodes / DAVE behaviour against Discord's official docs.
+  - `.agents/skills/discord-voice-spec/SKILL.md` — the protocol-lookup skill for verifying opcodes / DAVE behaviour against Discord's official docs.
+  - `AGENTS.md` — the skills index (`voice-install-dependencies`, `voice-library-usage`, `discord-voice-spec`). Skills are edited in `.agents/skills/` and mirrored to `.claude/skills/` with `php scripts/sync-agent-skills.php`; CI fails if the mirror drifts.
 
 ## Common Commands
 
@@ -63,9 +64,11 @@ The full breakdown lives in `.github/copilot-instructions.md` — the points bel
 
 ## Conventions That Bite
 
-- **Backwards-compatibility shims are load-bearing.** `Discord\Voice\Client` is an alias subclass for `VoiceClient`; `ReceiveStream` subclasses the legacy misspelled `RecieveStream`. Don't remove or rename these.
-- **`VoiceClient::$ssrcToUserId` and `$speakingStatus` were narrowed to `protected` in the audit-remediation pass.** `WS::handleSpeaking` writes to `ssrcToUserId` via reflection now; tests that need to seed the map should use `\ReflectionProperty` rather than direct assignment. Don't widen the visibility back to `public` without coordinating with the BC notes in `TODO.md`.
-- **`ByteBuffer` lives in two places.** `Discord\Voice\ByteBuffer` is the active implementation. `Discord\Voice\Helpers\ByteBuffer` is a legacy duplicate kept for BC — use the non-`Helpers` namespace for new code. PHPStan excludes `src/Discord/Voice/Helpers` and `OpEnum.php` for this reason.
+- **Backwards-compatibility shims are load-bearing.** `Discord\Voice\Client` is an alias subclass for `VoiceClient`; `ReceiveStream` subclasses the legacy misspelled `RecieveStream`. Don't remove or rename these. Moved classes keep their old names through `class_alias()` calls in `src/Discord/Voice/aliases.php`, which Composer loads eagerly (`autoload.files`), like DiscordPHP's `functions.php`; when you move a class, add its old name there rather than leaving a one-line shim file.
+- **No `private`, no `final`.** Like DiscordPHP, classes are open for extension: use `protected` for internal properties, methods and constants, and don't mark classes `final`. `private` needs a very strong reason and belongs only in a class that extends another. A protected method that only exists to be called from a sibling class is still preferable to `private` plus reflection.
+- **Shared behaviour goes in a trait or a named helper, not a copy.** Reach the DiscordPHP client's logger and loop through the `Concerns\InteractsWithDiscord` trait (`getLogger()`, `getLoop()`), never `$this->discord->logger` / `->loop`, which are protected on `Discord`. Before writing a guard, payload or parse step, look for the existing helper: `VoicePayload::updateVoiceState()`, `ManagesPlayback::rejectUnlessPlayable()` / `toReadableStream()` / `scheduleFirstFrame()`, `WS::canResume()` / `withSeqAck()`, `GatewayCoordinator::parseTransitionFrame()` / `advanceDaveMediaTransition()`.
+- **`VoiceClient::$ssrcToUserId` and `$speakingStatus` were narrowed to `protected` in the audit-remediation pass.** `WS::handleSpeaking` writes through `VoiceClient::updateSpeakingStatus()`; tests that need to seed the map should use `\ReflectionProperty` rather than direct assignment. Don't widen the visibility back to `public` without coordinating with the BC notes in `TODO.md`.
+- **`ByteBuffer` has one implementation.** `Discord\Voice\ByteBuffer` is it. The old `Discord\Voice\Helpers\ByteBuffer` names are aliases in `aliases.php`, except `BufferArrayAccessTrait`, which stays a forwarding trait file because traits are not aliased there. Use the non-`Helpers` namespace for new code.
 - **`VoiceClient` behaviour lives in method-only traits.** `Discord\Voice\Concerns\{ManagesPlayback, ManagesReceiving, ManagesRecording}` hold the method bodies; every property, constant and the constructor stay on `VoiceClient`. Add new methods to the matching concern; keep state on the class so reflection-based tests and `WS`/`UDP` pokes keep working.
 - **Playback state machine is strict.** Most public playback methods reject when not ready or already speaking. `pause()` keeps cadence by refreshing silence frames; `stop()` drains the buffer and inserts silence; `setVolume()` / `setAudioApplication()` are intentionally blocked while audio is playing.
 - **DCA is legacy.** Prefer the Ogg/Opus path (`playOggStream()` / `playRawStream()` / `Ffmpeg::encode()`); `playDCAStream()` stays for compatibility only.
@@ -87,5 +90,7 @@ The full breakdown lives in `.github/copilot-instructions.md` — the points bel
 
 ## Useful Cross-References
 
-- Voice protocol questions (opcode numbers, payload shapes, DAVE/MLS, encryption modes, `seq_ack`) → use the `discord-voice-spec` skill in `.github/skills/discord-voice-spec/`. It queries Discord's official docs via MCP and is the authoritative answer for protocol details.
+- Voice protocol questions (opcode numbers, payload shapes, DAVE/MLS, encryption modes, `seq_ack`) → use the `discord-voice-spec` skill in `.agents/skills/discord-voice-spec/`. It queries Discord's official docs via MCP and is the authoritative answer for protocol details.
 - Library docs / API references for third-party deps (ReactPHP, libdave, etc.) → use the Context7 MCP server rather than guessing.
+- Installing or diagnosing runtime dependencies (libdave, ffmpeg, libopus, ext-ffi, ext-sodium) → use the `voice-install-dependencies` skill; `php scripts/check-dependencies.php` reports what is missing.
+- Writing bot code against the public API (join, play, record, events) → use the `voice-library-usage` skill.

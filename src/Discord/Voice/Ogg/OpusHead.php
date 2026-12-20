@@ -31,14 +31,14 @@ class OpusHead
      *
      * @var string
      */
-    private const FORMAT = 'Cversion/Cchannel_count/vpre_skip/Vsample_rate/voutput_gain/Cchannel_map_family';
+    protected const FORMAT = 'Cversion/Cchannel_count/vpre_skip/Vsample_rate/voutput_gain/Cchannel_map_family';
 
     /**
      * Binary format string used to parse optional header.
      *
      * @var string
      */
-    private const STREAM_COUNT_FORMAT = 'Cstream_count/Ctwo_channel_stream_count';
+    protected const STREAM_COUNT_FORMAT = 'Cstream_count/Ctwo_channel_stream_count';
 
     /**
      * Version number of Opus file. Should always be 1.

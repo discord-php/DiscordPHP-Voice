@@ -22,7 +22,9 @@ use Discord\Voice\ReceiveStream;
 use Discord\Voice\Recording\RecordingFormat;
 use Discord\Voice\Recording\WavWriter;
 use Discord\Voice\Rtp\Packet;
+use Discord\Voice\Gateway\WS;
 use Discord\Voice\Speaking;
+use Discord\WebSockets\VoicePayload;
 use React\ChildProcess\Process;
 
 /**
@@ -131,6 +133,65 @@ trait ManagesReceiving
     }
 
     /**
+     * Chooses whose voice data the voice server sends this client (Media Sink Wants).
+     *
+     * Maps the SSRC of other users to a value from 0 to 100: 0 means their packets are not sent,
+     * 100 means they are. Values in between only lower video quality and do nothing for audio.
+     * `$any` applies to every SSRC not in `$wants`. Each call replaces the previous one, so pass
+     * every SSRC you want a value for. A user's SSRC comes from their speaking events
+     * ({@see getReceiveStream()}, the `speaking` event).
+     *
+     * For example, `setMediaSinkWants([2 => 0])` stops receiving SSRC 2, and
+     * `setMediaSinkWants([2 => 100], 0)` receives only SSRC 2. `setMediaSinkWants()` receives everyone again.
+     *
+     * @link https://docs.discord.com/developers/topics/voice-connections#media-sink-wants
+     *
+     * @param array<int, int> $wants SSRC => value from 0 to 100.
+     * @param int             $any   The value for every other SSRC, from 0 to 100.
+     *
+     * @throws \RuntimeException         The voice client is not ready.
+     * @throws \InvalidArgumentException A key is not an SSRC or a value is outside 0 to 100.
+     *
+     * @since 8.4.0
+     */
+    public function setMediaSinkWants(array $wants = [], int $any = 100): void
+    {
+        if (! $this->ready) {
+            throw new \RuntimeException('Voice Client is not ready.');
+        }
+
+        $payload = ['any' => $this->checkMediaSinkWant($any)];
+
+        foreach ($wants as $ssrc => $value) {
+            if (! is_int($ssrc) || $ssrc < 0) {
+                throw new \InvalidArgumentException('Media sink wants are keyed by SSRC.');
+            }
+
+            if (! is_int($value)) {
+                throw new \InvalidArgumentException('Media sink want values must be integers from 0 to 100.');
+            }
+
+            $payload[(string) $ssrc] = $this->checkMediaSinkWant($value);
+        }
+
+        $this->udp->ws->send(VoicePayload::new(WS::OP_MEDIA_SINK_WANTS, $payload));
+    }
+
+    /**
+     * Checks a Media Sink Wants value is from 0 to 100.
+     *
+     * @throws \InvalidArgumentException
+     */
+    protected function checkMediaSinkWant(int $value): int
+    {
+        if ($value < 0 || $value > 100) {
+            throw new \InvalidArgumentException('Media sink want values must be from 0 to 100.');
+        }
+
+        return $value;
+    }
+
+    /**
      * Handles raw opus data from the UDP server.
      *
      * @param Packet $voicePacket The data from the UDP server.
@@ -148,7 +209,7 @@ trait ManagesReceiving
             // We don't have a speaking status for this SSRC
             // Probably a "ping" to the udp socket
             // There's no message or the message threw an error inside the decrypt function
-            $this->discord->getLogger()->warning('No audio data.', ['voicePacket' => $voicePacket]);
+            $this->getLogger()->warning('No audio data.', ['voicePacket' => $voicePacket]);
 
             return;
         }
@@ -161,7 +222,7 @@ trait ManagesReceiving
 
         if (null === $ss) {
             // for some reason we don't have a speaking status
-            $this->discord->getLogger()->warning('Unknown SSRC.', ['ssrc' => $voicePacket->getSSRC(), 't' => $voicePacket->getTimestamp()]);
+            $this->getLogger()->warning('Unknown SSRC.', ['ssrc' => $voicePacket->getSSRC(), 't' => $voicePacket->getTimestamp()]);
 
             return;
         }
@@ -192,7 +253,7 @@ trait ManagesReceiving
                     $userId = $this->ssrcToUserId[$ss->ssrc] ?? (string) $ss->ssrc;
                     $path = ($this->recordingOutputPath)($userId);
                     $ffmpegProcess = new Process("ffmpeg -y -f s16le -ar 48000 -ac 2 -i pipe:0 -c:a libopus \"{$path}\"");
-                    $ffmpegProcess->start($this->discord->getLoop());
+                    $ffmpegProcess->start($this->getLoop());
                     $this->recordingProcesses[$ss->ssrc] = $ffmpegProcess;
                     $this->receiveStreams[$ss->ssrc]->on('pcm', function (string $pcm) use ($ffmpegProcess): void {
                         $ffmpegProcess->stdin->write($pcm);
@@ -223,7 +284,7 @@ trait ManagesReceiving
         }
 
         if ($decoder->stdin->isWritable() === false) {
-            $this->discord->getLogger()->warning('Decoder stdin is not writable.', ['ssrc' => $ss->ssrc]);
+            $this->getLogger()->warning('Decoder stdin is not writable.', ['ssrc' => $ss->ssrc]);
 
             return; // decoder stdin is not writable, cannot write audio data.
             // This should be either restarted or checked if the decoder is still running.
@@ -250,7 +311,7 @@ trait ManagesReceiving
             }
 
             if (empty(trim($data))) {
-                $this->discord->getLogger()->debug('Received empty audio data.', ['ssrc' => $ss->ssrc]);
+                $this->getLogger()->debug('Received empty audio data.', ['ssrc' => $ss->ssrc]);
 
                 return; // no audio data to write
             }
@@ -274,7 +335,7 @@ trait ManagesReceiving
     protected function createDecoder($ss): void
     {
         if (count($this->voiceDecoders) >= self::MAX_DECODERS) {
-            $this->discord->getLogger()->warning('Maximum decoder limit reached, refusing new decoder.', ['ssrc' => $ss->ssrc, 'limit' => self::MAX_DECODERS]);
+            $this->getLogger()->warning('Maximum decoder limit reached, refusing new decoder.', ['ssrc' => $ss->ssrc, 'limit' => self::MAX_DECODERS]);
 
             return;
         }
@@ -321,17 +382,17 @@ trait ManagesReceiving
 
         // Check every second if the process is still running
         if ($this->monitorProcessTimer !== null) {
-            $this->discord->getLoop()->cancelTimer($this->monitorProcessTimer);
+            $this->getLoop()->cancelTimer($this->monitorProcessTimer);
         }
 
-        $this->monitorProcessTimer = $this->discord->getLoop()->addPeriodicTimer(1.0, function () use ($process, $ss) {
+        $this->monitorProcessTimer = $this->getLoop()->addPeriodicTimer(1.0, function () use ($process, $ss) {
             // Check if the process is still running
             if (! $process->isRunning()) {
                 // Get the exit code
                 $exitCode = $process->getExitCode();
 
                 // Clean up the timer
-                $this->discord->getLoop()->cancelTimer($this->monitorProcessTimer);
+                $this->getLoop()->cancelTimer($this->monitorProcessTimer);
 
                 // If exit code indicates an error, emit event and recreate decoder
                 if ($exitCode > 0) {

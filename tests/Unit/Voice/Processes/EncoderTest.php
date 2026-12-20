@@ -65,11 +65,11 @@ afterEach(function (): void {
     setEncoderExec(DCA::class, $this->originalDcaExec);
 });
 
-it('exposes Ffmpeg and DCA as concrete subclasses of ProcessAbstract', function (): void {
+it('exposes Ffmpeg and DCA as extendable subclasses of ProcessAbstract', function (): void {
     expect(is_subclass_of(Ffmpeg::class, ProcessAbstract::class))->toBeTrue()
         ->and(is_subclass_of(DCA::class, ProcessAbstract::class))->toBeTrue()
-        ->and((new ReflectionClass(Ffmpeg::class))->isFinal())->toBeTrue()
-        ->and((new ReflectionClass(DCA::class))->isFinal())->toBeTrue();
+        ->and((new ReflectionClass(Ffmpeg::class))->isFinal())->toBeFalse()
+        ->and((new ReflectionClass(DCA::class))->isFinal())->toBeFalse();
 });
 
 it('declares the shared default sample rate constant on ProcessAbstract', function (): void {

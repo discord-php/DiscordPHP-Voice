@@ -60,7 +60,7 @@ class RecieveStream implements DuplexStreamInterface
     /**
      * Maximum number of frames to buffer while paused.
      */
-    private const MAX_PAUSE_BUFFER = 512;
+    protected const MAX_PAUSE_BUFFER = 512;
 
     /**
      * The PCM pause buffer.

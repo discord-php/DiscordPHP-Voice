@@ -17,6 +17,7 @@ namespace Discord\Voice;
 
 use Discord\Discord;
 use Discord\Voice\Dave\MediaCryptoService;
+use Discord\Voice\Concerns\InteractsWithDiscord;
 use Discord\Voice\Concerns\ManagesPlayback;
 use Discord\Voice\Concerns\ManagesReceiving;
 use Discord\Voice\Concerns\ManagesRecording;
@@ -35,7 +36,6 @@ use Discord\Voice\Processes\OpusDecoderInterface;
 use Discord\Voice\Processes\OpusFfi;
 use Discord\Voice\Recording\RecordingFormat;
 use Discord\Voice\Recording\WavWriter;
-use Discord\WebSockets\Op;
 use Discord\WebSockets\Payload;
 use Discord\WebSockets\VoicePayload;
 use Evenement\EventEmitterTrait;
@@ -54,6 +54,7 @@ use React\Promise\Deferred;
 class VoiceClient
 {
     use EventEmitterTrait;
+    use InteractsWithDiscord;
     use ManagesPlayback;
     use ManagesReceiving;
     use ManagesRecording;
@@ -70,12 +71,12 @@ class VoiceClient
     /**
      * Allowed URL schemes for playFile().
      */
-    private const ALLOWED_URL_SCHEMES = ['https'];
+    protected const ALLOWED_URL_SCHEMES = ['https'];
 
     /**
      * Maximum number of concurrent voice decoders to prevent resource exhaustion.
      */
-    private const MAX_DECODERS = 25;
+    protected const MAX_DECODERS = 25;
 
     /**
      * Is the voice client ready?
@@ -372,7 +373,7 @@ class VoiceClient
     /**
      * DAVE media-layer crypto service (lazy-initialized on first use).
      */
-    private ?MediaCryptoService $mediaCrypto = null;
+    protected ?MediaCryptoService $mediaCrypto = null;
 
     /**
      * Allows read-only access to selected protected properties from outside the class.
@@ -505,15 +506,7 @@ class VoiceClient
             $this->channel = $channel;
         }
 
-        $this->mainSend(VoicePayload::new(
-            Op::OP_UPDATE_VOICE_STATE,
-            [
-                'guild_id' => $this->channel->guild_id,
-                'channel_id' => $channel?->id,
-                'self_mute' => $this->mute,
-                'self_deaf' => $this->deaf,
-            ],
-        ));
+        $this->mainSend(VoicePayload::updateVoiceState($this->channel->guild_id, $channel?->id, $this->mute, $this->deaf));
 
         return $this;
     }
@@ -557,15 +550,7 @@ class VoiceClient
         $this->mute = $mute;
         $this->deaf = $deaf;
 
-        $this->mainSend(VoicePayload::new(
-            Op::OP_UPDATE_VOICE_STATE,
-            [
-                'guild_id' => $this->channel->guild_id,
-                'channel_id' => $this->channel->id,
-                'self_mute' => $mute,
-                'self_deaf' => $deaf,
-            ],
-        ));
+        $this->mainSend(VoicePayload::updateVoiceState($this->channel->guild_id, $this->channel->id, $mute, $deaf));
 
         $this->udp->removeListener('message', [$this, 'handleAudioData']);
 
@@ -623,7 +608,7 @@ class VoiceClient
         $this->heartbeatInterval = null;
 
         if (null !== $this->heartbeat) {
-            $this->discord->getLoop()->cancelTimer($this->heartbeat);
+            $this->getLoop()->cancelTimer($this->heartbeat);
             $this->heartbeat = null;
         }
 
@@ -667,7 +652,7 @@ class VoiceClient
      */
     public function handleVoiceServerChange(array $data = []): void
     {
-        $this->discord->getLogger()->debug('voice server has changed, dynamically changing servers in the background', ['data' => $data]);
+        $this->getLogger()->debug('voice server has changed, dynamically changing servers in the background', ['data' => $data]);
         $this->reconnecting = true;
         $this->sentLoginFrame = false;
         $this->pause();
@@ -675,7 +660,7 @@ class VoiceClient
         $this->close();
 
         $this->on('resumed', function () {
-            $this->discord->getLogger()->debug('voice client resumed');
+            $this->getLogger()->debug('voice client resumed');
             $this->unpause();
             $this->speaking = self::NOT_SPEAKING;
             $this->setSpeaking(self::MICROPHONE);
@@ -683,7 +668,7 @@ class VoiceClient
 
         $data = array_merge($this->data, $data);
         $this->data['token'] = $data['token']; // set the token if it changed
-        $this->endpoint = str_replace([':80', ':443'], '', $data['endpoint']);
+        $this->endpoint = static::normalizeEndpoint($data['endpoint']);
 
         WS::make($this, $this->discord, $data);
     }
@@ -697,9 +682,7 @@ class VoiceClient
             return $frame;
         }
 
-        $this->mediaCrypto ??= new MediaCryptoService($this->udp->ws->getDaveState(), $this->discord->getLogger());
-
-        return $this->mediaCrypto->encrypt($frame, $this->ssrc);
+        return $this->getMediaCrypto()->encrypt($frame, $this->ssrc);
     }
 
     /**
@@ -711,15 +694,31 @@ class VoiceClient
             return $frame;
         }
 
-        $this->mediaCrypto ??= new MediaCryptoService($this->udp->ws->getDaveState(), $this->discord->getLogger());
-
         $userId = $packet !== null ? $this->resolveDaveRemoteUserId($packet) : null;
 
-        return $this->mediaCrypto->decrypt($frame, $userId, $packet?->getSSRC());
+        return $this->getMediaCrypto()->decrypt($frame, $userId, $packet?->getSSRC());
+    }
+
+    /**
+     * The DAVE media-layer crypto service, created on first use from the voice
+     * gateway's DAVE state. Callers must check that `$this->udp->ws` is set.
+     */
+    protected function getMediaCrypto(): MediaCryptoService
+    {
+        return $this->mediaCrypto ??= new MediaCryptoService($this->udp->ws->getDaveState(), $this->getLogger());
+    }
+
+    /**
+     * Strips the default `:80` / `:443` port from a voice server endpoint, which
+     * the voice gateway URL must not carry.
+     */
+    protected static function normalizeEndpoint(string $endpoint): string
+    {
+        return str_replace([':80', ':443'], '', $endpoint);
     }
 
     /** Maps `$packet`'s SSRC to a known remote user id, or null when the SSRC is not yet mapped. */
-    private function resolveDaveRemoteUserId(Packet $packet): ?string
+    protected function resolveDaveRemoteUserId(Packet $packet): ?string
     {
         return $this->ssrcToUserId[$packet->getSSRC()] ?? null;
     }
@@ -761,7 +760,7 @@ class VoiceClient
     public function boot(): bool
     {
         return $this->once('ready', function () {
-            $this->discord->getLogger()->info('voice client is ready');
+            $this->getLogger()->info('voice client is ready');
             if ($this->manager !== null &&
                 isset($this->manager->clients[$this->channel->guild_id]) &&
                 $this->manager->clients[$this->channel->guild_id] !== $this) {
@@ -774,18 +773,18 @@ class VoiceClient
 
             $this->setBitrate($this->channel->bitrate);
 
-            $this->discord->getLogger()->info('set voice client bitrate', ['bitrate' => $this->channel->bitrate]);
+            $this->getLogger()->info('set voice client bitrate', ['bitrate' => $this->channel->bitrate]);
             $this->deferred->resolve($this);
         })
         ->once('error', function ($e) {
-            $this->discord->getLogger()->error('error initializing voice client', ['e' => $e->getMessage()]);
+            $this->getLogger()->error('error initializing voice client', ['e' => $e->getMessage()]);
             if ($this->manager !== null) {
                 unset($this->manager->clients[$this->channel->guild_id]);
             }
             $this->deferred->reject($e);
         })
         ->once('close', function () {
-            $this->discord->getLogger()->warning('voice client closed');
+            $this->getLogger()->warning('voice client closed');
             if ($this->manager !== null) {
                 unset($this->manager->clients[$this->channel->guild_id]);
             }
@@ -807,7 +806,7 @@ class VoiceClient
         $this->data = array_merge($this->data, $data);
 
         if (isset($this->data['token'], $this->data['endpoint'], $this->data['session'], $this->data['dnsConfig'])) {
-            $this->endpoint = str_replace([':80', ':443'], '', $this->data['endpoint']);
+            $this->endpoint = static::normalizeEndpoint($this->data['endpoint']);
             $this->dnsConfig = $this->data['dnsConfig'];
             $this->data['user_id'] ??= $this->discord->id;
             $this->boot();

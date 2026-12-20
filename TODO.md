@@ -7,7 +7,15 @@
   - `VoiceClient::$speakingStatus` and `VoiceClient::$ssrcToUserId` changed from `public` to `protected`.
   - `VoiceClient::$voiceDecoders` changed from untyped/null default to `public array $voiceDecoders = []`.
   - `Client\UDP` no longer `final` (kept effectively final by convention; only public usage is via `SocketFactory`).
+  - Restructure (8.4.0): every `private` member is now `protected` and no class is `final` any more, matching DiscordPHP. The play* methods now all reject with `ClientNotReadyException` / `AudioAlreadyPlayingException` (both `\RuntimeException`s), so `playOggStream()`, `playRawStream()` and `playDCAStream()` messages read "Voice Client is not ready." and "Audio is already playing."; `playDCAStream()` rejects a bad stream with `\InvalidArgumentException` instead of a bare `\Exception`.
+  - Restructure (8.4.0): the per-file `class_alias()` shims for pre-8.2 names were replaced by the eagerly loaded `src/Discord/Voice/aliases.php`.
 - [ ] Address Composer/PHP 8.4 deprecation noise separately from the audit remediation work.
+
+## Restructure follow-ups
+
+- [ ] `VoiceClient`, `Gateway\WS` and `Rtp\UDP` each keep their own `heartbeat`, `hbInterval`, `sentLoginFrame`, `silenceRemaining` and `streamTime`, and the copies are kept in step by hand. Pick one owner for each.
+- [ ] `Dave\Runtime` (~1,100 lines) could split its FFI loading, header parsing and per-handle operations into traits the way `VoiceClient` uses `Concerns\`.
+- [ ] `Gateway\WS` could move its voice opcode handlers into a `Gateway\Concerns\HandlesVoiceOpcodes` trait next to `HandlesDaveOpcodes`.
 
 ## Coverage follow-ups
 

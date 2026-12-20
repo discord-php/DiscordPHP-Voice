@@ -57,7 +57,7 @@ $discord->on('init', function (Discord $discord): void {
 
             // channel-opus fires with the raw Opus packet before decoding.
             // Use this if you want to forward Opus directly without re-encoding.
-            // $vc->on('channel-opus', function (string $userId, string $opus): void { ... });
+            // $vc->on('channel-opus', function (string $opus, VoiceClient $vc): void { ... });
 
             // --- Alternative: automatic per-user WAV files ---
             // use Discord\Voice\Recording\RecordingFormat;

@@ -28,18 +28,18 @@ namespace Discord\Voice\Dave;
  *  executeTransition()      → passthroughMode=false (media E2EE active)
  *  resetProtocolState()     → passthroughMode=true (all handles freed)
  */
-final class State
+class State
 {
     /** @var array<string, bool> */
-    private array $recognizedUserIds = [];
+    protected array $recognizedUserIds = [];
 
     /** @var array<string, DecryptorHandle> */
-    private array $decryptors = [];
+    protected array $decryptors = [];
 
     /** @var array<string, KeyRatchetHandle> */
-    private array $keyRatchets = [];
+    protected array $keyRatchets = [];
 
-    private ?KeyRatchetHandle $selfKeyRatchet = null;
+    protected ?KeyRatchetHandle $selfKeyRatchet = null;
 
     public ?SessionHandle $session = null;
 

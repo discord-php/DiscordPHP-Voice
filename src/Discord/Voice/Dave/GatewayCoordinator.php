@@ -31,7 +31,7 @@ use Discord\WebSockets\VoicePayload;
 class GatewayCoordinator
 {
     /** @param GatewayCoordinatorHost $host The voice WebSocket that owns this coordinator and exposes the DAVE state, logger and send primitives. */
-    public function __construct(private readonly GatewayCoordinatorHost $host)
+    public function __construct(protected readonly GatewayCoordinatorHost $host)
     {
     }
 
@@ -259,17 +259,11 @@ class GatewayCoordinator
             return;
         }
 
-        $tp = TransitionPayload::parse($data->payload);
-        $transitionId = $tp !== null ? $tp->transitionId : 0;
-        $commitWelcome = $tp !== null ? $tp->payload : '';
+        [$transitionId, $commitWelcome] = $this->parseTransitionFrame($data);
 
         $result = Runtime::processCommit($daveState->session, $commitWelcome, $daveState->recognizedUsersIncludingSelf());
         if ($result !== null && ! ($result['failed'] ?? true) && ! ($result['ignored'] ?? false)) {
-            $this->prepareDaveMediaTransition(
-                $transitionId,
-                $daveState->pendingProtocolVersion ?? $daveState->protocolVersion
-            );
-            $this->completeDaveMediaTransition($transitionId);
+            $this->advanceDaveMediaTransition($transitionId);
 
             return;
         }
@@ -281,11 +275,7 @@ class GatewayCoordinator
         );
 
         if ($joinedGroup) {
-            $this->prepareDaveMediaTransition(
-                $transitionId,
-                $daveState->pendingProtocolVersion ?? $daveState->protocolVersion
-            );
-            $this->completeDaveMediaTransition($transitionId);
+            $this->advanceDaveMediaTransition($transitionId);
 
             return;
         }
@@ -309,9 +299,7 @@ class GatewayCoordinator
             return;
         }
 
-        $tp = TransitionPayload::parse($data->payload);
-        $transitionId = $tp !== null ? $tp->transitionId : 0;
-        $commit = $tp !== null ? $tp->payload : '';
+        [$transitionId, $commit] = $this->parseTransitionFrame($data);
         $result = Runtime::processCommit($daveState->session, $commit, $daveState->recognizedUsersIncludingSelf());
 
         if ($result === null || ($result['failed'] ?? true)) {
@@ -324,11 +312,7 @@ class GatewayCoordinator
             return;
         }
 
-        $this->prepareDaveMediaTransition(
-            $transitionId,
-            $daveState->pendingProtocolVersion ?? $daveState->protocolVersion
-        );
-        $this->completeDaveMediaTransition($transitionId);
+        $this->advanceDaveMediaTransition($transitionId);
     }
 
     /**
@@ -347,9 +331,7 @@ class GatewayCoordinator
             return;
         }
 
-        $tp = TransitionPayload::parse($data->payload);
-        $transitionId = $tp !== null ? $tp->transitionId : 0;
-        $welcome = $tp !== null ? $tp->payload : '';
+        [$transitionId, $welcome] = $this->parseTransitionFrame($data);
         $joinedGroup = Runtime::processWelcome(
             $daveState->session,
             $welcome,
@@ -362,11 +344,7 @@ class GatewayCoordinator
             return;
         }
 
-        $this->prepareDaveMediaTransition(
-            $transitionId,
-            $daveState->pendingProtocolVersion ?? $daveState->protocolVersion
-        );
-        $this->completeDaveMediaTransition($transitionId);
+        $this->advanceDaveMediaTransition($transitionId);
     }
 
     /**
@@ -380,8 +358,7 @@ class GatewayCoordinator
     {
         $this->host->getLogger()->warning('DAVE: invalid MLS commit/welcome; recovering state.');
         if ($data instanceof BinaryFrame) {
-            $tp = TransitionPayload::parse($data->payload);
-            $transitionId = $tp !== null ? $tp->transitionId : 0;
+            [$transitionId] = $this->parseTransitionFrame($data);
         } else {
             $transitionId = (int) ($data->d['transition_id'] ?? 0);
         }
@@ -529,7 +506,7 @@ class GatewayCoordinator
      * session; otherwise it sets the session protocol version, applies this
      * client's encryptor and marks the transition executed.
      */
-    private function executeDaveMediaTransition(int $transitionId): void
+    protected function executeDaveMediaTransition(int $transitionId): void
     {
         $daveState = $this->host->getDaveState();
 
@@ -563,11 +540,43 @@ class GatewayCoordinator
     }
 
     /**
+     * Prepares and completes the media transition for `$transitionId`, targeting
+     * the staged protocol version (or the active one when nothing is staged).
+     *
+     * @since 8.4.0
+     */
+    protected function advanceDaveMediaTransition(int $transitionId): void
+    {
+        $daveState = $this->host->getDaveState();
+
+        $this->prepareDaveMediaTransition(
+            $transitionId,
+            $daveState->pendingProtocolVersion ?? $daveState->protocolVersion
+        );
+        $this->completeDaveMediaTransition($transitionId);
+    }
+
+    /**
+     * Splits a binary MLS frame into its transition id and MLS message. A frame
+     * too short to carry a transition id yields id 0 and an empty message.
+     *
+     * @return array{0: int, 1: string}
+     *
+     * @since 8.4.0
+     */
+    protected function parseTransitionFrame(BinaryFrame $frame): array
+    {
+        $tp = TransitionPayload::parse($frame->payload);
+
+        return $tp !== null ? [$tp->transitionId, $tp->payload] : [0, ''];
+    }
+
+    /**
      * Records the pending transition and target protocol version, then pre-creates
      * a decryptor for every recognised remote user so inbound media keeps decoding
      * across the switch.
      */
-    private function prepareDaveMediaTransition(int $transitionId, int $protocolVersion): void
+    protected function prepareDaveMediaTransition(int $transitionId, int $protocolVersion): void
     {
         $daveState = $this->host->getDaveState();
         $daveState->prepareTransition($transitionId, $protocolVersion);
@@ -582,7 +591,7 @@ class GatewayCoordinator
      * round-trip; any other id sends VOICE_DAVE_TRANSITION_READY and waits for the
      * gateway to drive execution.
      */
-    private function completeDaveMediaTransition(int $transitionId): void
+    protected function completeDaveMediaTransition(int $transitionId): void
     {
         if ($transitionId === 0) {
             $this->host->getLogger()->debug('DAVE: zero transition, executing immediately');
@@ -685,7 +694,7 @@ class GatewayCoordinator
     }
 
     /** Sends VOICE_DAVE_TRANSITION_READY (opcode 23) for `$transitionId`. */
-    private function sendDaveTransitionReady(int $transitionId): void
+    protected function sendDaveTransitionReady(int $transitionId): void
     {
         $this->host->getLogger()->debug('sending DAVE transition ready', [
             'transition_id' => $transitionId,
@@ -698,7 +707,7 @@ class GatewayCoordinator
     }
 
     /** Sends VOICE_DAVE_MLS_INVALID_COMMIT_WELCOME (opcode 31) with no payload. */
-    private function sendDaveInvalidCommitWelcome(): void
+    protected function sendDaveInvalidCommitWelcome(): void
     {
         $this->host->sendDaveBinary(Op::VOICE_DAVE_MLS_INVALID_COMMIT_WELCOME);
     }

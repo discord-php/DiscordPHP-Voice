@@ -22,7 +22,7 @@ use Discord\Voice\Exceptions\VoiceException;
  *
  * @since 10.0.0
  */
-final class AudioAlreadyPlayingException extends \RuntimeException implements VoiceException
+class AudioAlreadyPlayingException extends \RuntimeException implements VoiceException
 {
     /**
      * @param string|null $message Custom message, or null to use this exception's default.

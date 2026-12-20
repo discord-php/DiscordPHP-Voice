@@ -347,3 +347,38 @@ it('playOggStream rejects when already speaking', function (): void {
     expect($rejection)->toBeInstanceOf(\RuntimeException::class);
     expect($rejection->getMessage())->toBe('Audio already playing.');
 });
+
+// Rejection messages are part of the public contract
+// ──────────────────────────────────────────────────────────────
+
+it('keeps each play method\'s original rejection messages', function (string $method, bool $ready, int $speaking, string $message): void {
+    $vc = (new \ReflectionClass(VoiceClient::class))->newInstanceWithoutConstructor();
+    $vc->ready = $ready;
+    $vc->speaking = $speaking;
+
+    $argument = $method === 'playFile' ? __FILE__ : fopen('php://memory', 'r+');
+    $rejection = captureRejection(@$vc->{$method}($argument));
+
+    expect($rejection)->toBeInstanceOf(\RuntimeException::class);
+    expect($rejection->getMessage())->toBe($message);
+})->with([
+    'playFile not ready' => ['playFile', false, VoiceClient::NOT_SPEAKING, 'Voice Client is not ready.'],
+    'playFile playing' => ['playFile', true, VoiceClient::MICROPHONE, 'Audio is already playing.'],
+    'playRawStream not ready' => ['playRawStream', false, VoiceClient::NOT_SPEAKING, 'Voice Client is not ready.'],
+    'playRawStream playing' => ['playRawStream', true, VoiceClient::MICROPHONE, 'Audio already playing.'],
+    'playOggStream not ready' => ['playOggStream', false, VoiceClient::NOT_SPEAKING, 'Voice client is not ready yet.'],
+    'playOggStream playing' => ['playOggStream', true, VoiceClient::MICROPHONE, 'Audio already playing.'],
+    'playDCAStream not ready' => ['playDCAStream', false, VoiceClient::NOT_SPEAKING, 'Voice client is not ready yet.'],
+    'playDCAStream playing' => ['playDCAStream', true, VoiceClient::MICROPHONE, 'Audio already playing.'],
+]);
+
+it('playDCAStream rejects an invalid stream with a plain Exception', function (): void {
+    $vc = (new \ReflectionClass(VoiceClient::class))->newInstanceWithoutConstructor();
+    $vc->ready = true;
+    $vc->speaking = VoiceClient::NOT_SPEAKING;
+
+    $rejection = captureRejection(@$vc->playDCAStream('not-a-stream'));
+
+    expect(get_class($rejection))->toBe(\Exception::class);
+    expect($rejection->getMessage())->toBe('The stream passed to playDCAStream was not an instance of resource, ReactPHP Process, ReactPHP Readable Stream');
+});
