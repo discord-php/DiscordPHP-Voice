@@ -261,7 +261,7 @@ class GatewayCoordinator
 
         [$transitionId, $commitWelcome] = $this->parseTransitionFrame($data);
 
-        $result = Runtime::processCommit($daveState->session, $commitWelcome);
+        $result = Runtime::processCommit($daveState->session, $commitWelcome, $daveState->recognizedUsersIncludingSelf());
         if ($result !== null && ! ($result['failed'] ?? true) && ! ($result['ignored'] ?? false)) {
             $this->advanceDaveMediaTransition($transitionId);
 
@@ -300,7 +300,7 @@ class GatewayCoordinator
         }
 
         [$transitionId, $commit] = $this->parseTransitionFrame($data);
-        $result = Runtime::processCommit($daveState->session, $commit);
+        $result = Runtime::processCommit($daveState->session, $commit, $daveState->recognizedUsersIncludingSelf());
 
         if ($result === null || ($result['failed'] ?? true)) {
             $this->handleInvalidDaveTransition($transitionId, true);
