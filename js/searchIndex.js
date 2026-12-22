@@ -501,6 +501,26 @@ Search.appendIndex(
             "summary": "The\u0020Discord\u0020voice\u0020client.",
             "url": "classes/Discord-Voice-Client.html"
         },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\InteractsWithDiscord",
+            "name": "InteractsWithDiscord",
+            "summary": "Shared\u0020access\u0020to\u0020the\u0020DiscordPHP\u0020client\u0027s\u0020runtime\u0020services\u0020for\u0020classes\u0020that\nhold\u0020it\u0020in\u0020a\u0020\u0060\u0024discord\u0060\u0020property\u003A\u0020the\u0020client\u0020itself,\u0020its\u0020logger\u0020and\u0020its\u0020loop.",
+            "url": "classes/Discord-Voice-Concerns-InteractsWithDiscord.html"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\InteractsWithDiscord\u003A\u003AgetDiscord\u0028\u0029",
+            "name": "getDiscord",
+            "summary": "The\u0020DiscordPHP\u0020client\u0020this\u0020object\u0020works\u0020for.",
+            "url": "classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getDiscord"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\InteractsWithDiscord\u003A\u003AgetLogger\u0028\u0029",
+            "name": "getLogger",
+            "summary": "The\u0020PSR\u002D3\u0020logger\u0020of\u0020the\u0020DiscordPHP\u0020client.",
+            "url": "classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLogger"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\InteractsWithDiscord\u003A\u003AgetLoop\u0028\u0029",
+            "name": "getLoop",
+            "summary": "The\u0020ReactPHP\u0020event\u0020loop\u0020of\u0020the\u0020DiscordPHP\u0020client.",
+            "url": "classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLoop"
+        },                {
             "fqsen": "\\Discord\\Voice\\Concerns\\ManagesPlayback",
             "name": "ManagesPlayback",
             "summary": "Outbound\u002Daudio\u0020concern\u0020of\u0020\u007B\u0040see\u0020\\Discord\\Voice\\VoiceClient\u007D\u003A\u0020the\u0020play\u002A\u0020entry\npoints,\u0020the\u0020Ogg\/DCA\u0020read\u0020loops,\u0020and\u0020the\u0020playback\u0020state\u0020controls\u0020\u0028speaking,\nvolume,\u0020bitrate,\u0020pause\/stop\/reset\u0029.",
@@ -540,6 +560,21 @@ Search.appendIndex(
             "name": "readDCAOpus",
             "summary": "Reads\u0020and\u0020processes\u0020a\u0020single\u0020Opus\u0020audio\u0020frame\u0020from\u0020a\u0020DCA\u0020\u0028Discord\u0020Compressed\u0020Audio\u0029\u0020stream.",
             "url": "classes/Discord-Voice-Concerns-ManagesPlayback.html#method_readDCAOpus"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\ManagesPlayback\u003A\u003ArejectUnlessPlayable\u0028\u0029",
+            "name": "rejectUnlessPlayable",
+            "summary": "Returns\u0020a\u0020rejected\u0020promise\u0020when\u0020playback\u0020cannot\u0020start\u003A\u0020the\u0020client\u0020is\u0020not\nready\u0020yet,\u0020or\u0020audio\u0020is\u0020already\u0020playing.\u0020Returns\u0020null\u0020when\u0020it\u0020can\u0020start.",
+            "url": "classes/Discord-Voice-Concerns-ManagesPlayback.html#method_rejectUnlessPlayable"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\ManagesPlayback\u003A\u003AtoReadableStream\u0028\u0029",
+            "name": "toReadableStream",
+            "summary": "Turns\u0020what\u0020the\u0020play\u002A\u0020methods\u0020accept\u0020into\u0020a\u0020ReactPHP\u0020readable\u0020stream.",
+            "url": "classes/Discord-Voice-Concerns-ManagesPlayback.html#method_toReadableStream"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\ManagesPlayback\u003A\u003AscheduleFirstFrame\u0028\u0029",
+            "name": "scheduleFirstFrame",
+            "summary": "Starts\u0020the\u0020playback\u0020clock\u0020and\u0020sends\u0020the\u0020first\u0020frame\u0020after\u0020half\u0020a\u0020second,\nwhich\u0020gives\u0020the\u0020buffer\u0020time\u0020to\u0020fill.",
+            "url": "classes/Discord-Voice-Concerns-ManagesPlayback.html#method_scheduleFirstFrame"
         },                {
             "fqsen": "\\Discord\\Voice\\Concerns\\ManagesPlayback\u003A\u003Areset\u0028\u0029",
             "name": "reset",
@@ -610,6 +645,16 @@ Search.appendIndex(
             "name": "getReceiveStream",
             "summary": "Gets\u0020a\u0020receive\u0020voice\u0020stream.",
             "url": "classes/Discord-Voice-Concerns-ManagesReceiving.html#method_getReceiveStream"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\ManagesReceiving\u003A\u003AsetMediaSinkWants\u0028\u0029",
+            "name": "setMediaSinkWants",
+            "summary": "Chooses\u0020whose\u0020voice\u0020data\u0020the\u0020voice\u0020server\u0020sends\u0020this\u0020client\u0020\u0028Media\u0020Sink\u0020Wants\u0029.",
+            "url": "classes/Discord-Voice-Concerns-ManagesReceiving.html#method_setMediaSinkWants"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\ManagesReceiving\u003A\u003AcheckMediaSinkWant\u0028\u0029",
+            "name": "checkMediaSinkWant",
+            "summary": "Checks\u0020a\u0020Media\u0020Sink\u0020Wants\u0020value\u0020is\u0020from\u00200\u0020to\u0020100.",
+            "url": "classes/Discord-Voice-Concerns-ManagesReceiving.html#method_checkMediaSinkWant"
         },                {
             "fqsen": "\\Discord\\Voice\\Concerns\\ManagesReceiving\u003A\u003AhandleAudioData\u0028\u0029",
             "name": "handleAudioData",
@@ -825,6 +870,16 @@ Search.appendIndex(
             "name": "executeDaveMediaTransition",
             "summary": "Promotes\u0020the\u0020pending\u0020transition\u0020when\u0020\u0060\u0024transitionId\u0060\u0020matches\u003A\u0020for\u0020a\nnon\u002Dpositive\u0020protocol\u0020version\u0020it\u0020downgrades\u0020to\u0020passthrough\u0020and\u0020resets\u0020the\nsession\u003B\u0020otherwise\u0020it\u0020sets\u0020the\u0020session\u0020protocol\u0020version,\u0020applies\u0020this\nclient\u0027s\u0020encryptor\u0020and\u0020marks\u0020the\u0020transition\u0020executed.",
             "url": "classes/Discord-Voice-Dave-GatewayCoordinator.html#method_executeDaveMediaTransition"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Dave\\GatewayCoordinator\u003A\u003AadvanceDaveMediaTransition\u0028\u0029",
+            "name": "advanceDaveMediaTransition",
+            "summary": "Prepares\u0020and\u0020completes\u0020the\u0020media\u0020transition\u0020for\u0020\u0060\u0024transitionId\u0060,\u0020targeting\nthe\u0020staged\u0020protocol\u0020version\u0020\u0028or\u0020the\u0020active\u0020one\u0020when\u0020nothing\u0020is\u0020staged\u0029.",
+            "url": "classes/Discord-Voice-Dave-GatewayCoordinator.html#method_advanceDaveMediaTransition"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Dave\\GatewayCoordinator\u003A\u003AparseTransitionFrame\u0028\u0029",
+            "name": "parseTransitionFrame",
+            "summary": "Splits\u0020a\u0020binary\u0020MLS\u0020frame\u0020into\u0020its\u0020transition\u0020id\u0020and\u0020MLS\u0020message.\u0020A\u0020frame\ntoo\u0020short\u0020to\u0020carry\u0020a\u0020transition\u0020id\u0020yields\u0020id\u00200\u0020and\u0020an\u0020empty\u0020message.",
+            "url": "classes/Discord-Voice-Dave-GatewayCoordinator.html#method_parseTransitionFrame"
         },                {
             "fqsen": "\\Discord\\Voice\\Dave\\GatewayCoordinator\u003A\u003AprepareDaveMediaTransition\u0028\u0029",
             "name": "prepareDaveMediaTransition",
@@ -1081,6 +1136,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Discord-Voice-Dave-Runtime.html#method_processWelcome"
         },                {
+            "fqsen": "\\Discord\\Voice\\Dave\\Runtime\u003A\u003AsynchronizeRecognizedUsers\u0028\u0029",
+            "name": "synchronizeRecognizedUsers",
+            "summary": "Synchronizes\u0020the\u0020current\u0020signaling\u0020roster\u0020before\u0020any\u0020MLS\u0020operation\u0020\u0028libdave\u00201.3\u002B\u0029.",
+            "url": "classes/Discord-Voice-Dave-Runtime.html#method_synchronizeRecognizedUsers"
+        },                {
             "fqsen": "\\Discord\\Voice\\Dave\\Runtime\u003A\u003AgetMarshalledKeyPackage\u0028\u0029",
             "name": "getMarshalledKeyPackage",
             "summary": "The\u0020serialised\u0020MLS\u0020key\u0020package\u0020for\u0020\u0060\u0024session\u0060,\u0020or\u0020null.",
@@ -1220,6 +1280,21 @@ Search.appendIndex(
             "name": "loaded",
             "summary": "",
             "url": "classes/Discord-Voice-Dave-Runtime.html#property_loaded"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Dave\\Runtime\u003A\u003A\u0024statefulRecognizedUsers",
+            "name": "statefulRecognizedUsers",
+            "summary": "",
+            "url": "classes/Discord-Voice-Dave-Runtime.html#property_statefulRecognizedUsers"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Dave\\Runtime\u003A\u003A\u0024recognizedUsers",
+            "name": "recognizedUsers",
+            "summary": "",
+            "url": "classes/Discord-Voice-Dave-Runtime.html#property_recognizedUsers"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Dave\\Runtime\u003A\u003A\u0024retiredFfi",
+            "name": "retiredFfi",
+            "summary": "Bindings\u0020that\u0020\u007B\u0040see\u0020reset\u0028\u0029\u007D\u0020let\u0020go\u0020of,\u0020kept\u0020so\u0020the\u0020library\u0020stays\u0020loaded.",
+            "url": "classes/Discord-Voice-Dave-Runtime.html#property_retiredFfi"
         },                {
             "fqsen": "\\Discord\\Voice\\Dave\\Runtime\u003A\u003A\u0024lastLoadError",
             "name": "lastLoadError",
@@ -1811,11 +1886,6 @@ Search.appendIndex(
             "summary": "Closes\u0020the\u0020underlying\u0020WebSocket\u0020connection.",
             "url": "classes/Discord-Voice-Gateway-WS.html#method_closeConnection"
         },                {
-            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AgetLogger\u0028\u0029",
-            "name": "getLogger",
-            "summary": "Returns\u0020the\u0020PSR\u002D3\u0020logger\u0020for\u0020this\u0020voice\u0020connection.",
-            "url": "classes/Discord-Voice-Gateway-WS.html#method_getLogger"
-        },                {
             "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AgetVoiceClient\u0028\u0029",
             "name": "getVoiceClient",
             "summary": "Returns\u0020the\u0020VoiceClient\u0020associated\u0020with\u0020this\u0020connection.",
@@ -1878,7 +1948,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AhandleAny\u0028\u0029",
             "name": "handleAny",
-            "summary": "Handles\u0020the\u0020any\u0020event\u0020from\u0020the\u0020voice\u0020server.",
+            "summary": "Handles\u0020the\u0020server\u0027s\u0020Media\u0020Sink\u0020Wants\u0020\u0028opcode\u002015\u0029,\u0020whose\u0020\u0060any\u0060\u0020says\u0020what\u0020it\u0020sends\u0020by\u0020default.",
             "url": "classes/Discord-Voice-Gateway-WS.html#method_handleAny"
         },                {
             "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AhandleFlags\u0028\u0029",
@@ -1890,6 +1960,11 @@ Search.appendIndex(
             "name": "handlePlatform",
             "summary": "Handles\u0020the\u0020platform\u0020event\u0020from\u0020the\u0020voice\u0020server.",
             "url": "classes/Discord-Voice-Gateway-WS.html#method_handlePlatform"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AlogReceivedPart\u0028\u0029",
+            "name": "logReceivedPart",
+            "summary": "Builds\u0020the\u0020voice\u0020Part\u0020for\u0020an\u0020informational\u0020opcode\u0020and\u0020logs\u0020it\u0020at\u0020debug\u0020level.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#method_logReceivedPart"
         },                {
             "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AhandleUndocumented\u0028\u0029",
             "name": "handleUndocumented",
@@ -1951,10 +2026,35 @@ Search.appendIndex(
             "summary": "Handles\u0020the\u0020close\u0020event\u0020of\u0020the\u0020WebSocket\u0020connection.",
             "url": "classes/Discord-Voice-Gateway-WS.html#method_handleClose"
         },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003ApayloadDataForLog\u0028\u0029",
+            "name": "payloadDataForLog",
+            "summary": "The\u0020payload\u0027s\u0020\u0060d\u0060\u0020as\u0020plain\u0020arrays,\u0020for\u0020log\u0020context.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#method_payloadDataForLog"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AcancelHeartbeats\u0028\u0029",
+            "name": "cancelHeartbeats",
+            "summary": "Cancels\u0020the\u0020heartbeat\u0020timers\u003A\u0020this\u0020socket\u0027s\u0020own\u0020and\u0020the\u0020voice\u0020client\u0027s.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#method_cancelHeartbeats"
+        },                {
             "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AhandleSendingOfLoginFrame\u0028\u0029",
             "name": "handleSendingOfLoginFrame",
             "summary": "Handles\u0020sending\u0020the\u0020login\u0020frame\u0020to\u0020the\u0020voice\u0020WebSocket.",
             "url": "classes/Discord-Voice-Gateway-WS.html#method_handleSendingOfLoginFrame"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AcanResume\u0028\u0029",
+            "name": "canResume",
+            "summary": "Whether\u0020this\u0020connection\u0020should\u0020resume\u0020rather\u0020than\u0020identify\u003A\u0020only\u0020a\nreconnect\u0020that\u0020still\u0020has\u0020its\u0020token\u0020and\u0020a\u0020voice\u0020session\u0020id\u0020may\u0020resume.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#method_canResume"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AmarkLoginFrameSent\u0028\u0029",
+            "name": "markLoginFrameSent",
+            "summary": "Records\u0020that\u0020identify\u0020or\u0020resume\u0020went\u0020out,\u0020on\u0020this\u0020socket\u0020and\u0020on\u0020the\u0020voice\u0020client.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#method_markLoginFrameSent"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AwithSeqAck\u0028\u0029",
+            "name": "withSeqAck",
+            "summary": "Adds\u0020the\u0020last\u0020received\u0020gateway\u0020sequence\u0020as\u0020\u0060seq_ack\u0060,\u0020which\u0020heartbeats\u0020and\nresumes\u0020carry\u0020from\u0020voice\u0020gateway\u0020v8.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#method_withSeqAck"
         },                {
             "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AhandleResume\u0028\u0029",
             "name": "handleResume",
@@ -1970,6 +2070,11 @@ Search.appendIndex(
             "name": "MAX_DAVE_PROTOCOL_VERSION",
             "summary": "The\u0020maximum\u0020DAVE\u0020protocol\u0020version\u0020supported.",
             "url": "classes/Discord-Voice-Gateway-WS.html#constant_MAX_DAVE_PROTOCOL_VERSION"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AOP_MEDIA_SINK_WANTS",
+            "name": "OP_MEDIA_SINK_WANTS",
+            "summary": "Opcode\u002015,\u0020Media\u0020Sink\u0020Wants\u003A\u0020which\u0020users\u0027\u0020voice\u0020data\u0020the\u0020client\u0020wants\u0020to\u0020receive.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#constant_OP_MEDIA_SINK_WANTS"
         },                {
             "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AVOICE_OP_HANDLERS",
             "name": "VOICE_OP_HANDLERS",
@@ -3061,6 +3166,16 @@ Search.appendIndex(
             "summary": "Decrypts\u0020an\u0020incoming\u0020Opus\u0020frame\u0020using\u0020DAVE\u0020when\u0020enabled.",
             "url": "classes/Discord-Voice-VoiceClient.html#method_decryptDaveFrame"
         },                {
+            "fqsen": "\\Discord\\Voice\\VoiceClient\u003A\u003AgetMediaCrypto\u0028\u0029",
+            "name": "getMediaCrypto",
+            "summary": "The\u0020DAVE\u0020media\u002Dlayer\u0020crypto\u0020service,\u0020created\u0020on\u0020first\u0020use\u0020from\u0020the\u0020voice\ngateway\u0027s\u0020DAVE\u0020state.\u0020Callers\u0020must\u0020check\u0020that\u0020\u0060\u0024this\u002D\u003Eudp\u002D\u003Ews\u0060\u0020is\u0020set.",
+            "url": "classes/Discord-Voice-VoiceClient.html#method_getMediaCrypto"
+        },                {
+            "fqsen": "\\Discord\\Voice\\VoiceClient\u003A\u003AnormalizeEndpoint\u0028\u0029",
+            "name": "normalizeEndpoint",
+            "summary": "Strips\u0020the\u0020default\u0020\u0060\u003A80\u0060\u0020\/\u0020\u0060\u003A443\u0060\u0020port\u0020from\u0020a\u0020voice\u0020server\u0020endpoint,\u0020which\nthe\u0020voice\u0020gateway\u0020URL\u0020must\u0020not\u0020carry.",
+            "url": "classes/Discord-Voice-VoiceClient.html#method_normalizeEndpoint"
+        },                {
             "fqsen": "\\Discord\\Voice\\VoiceClient\u003A\u003AresolveDaveRemoteUserId\u0028\u0029",
             "name": "resolveDaveRemoteUserId",
             "summary": "Maps\u0020\u0060\u0024packet\u0060\u0027s\u0020SSRC\u0020to\u0020a\u0020known\u0020remote\u0020user\u0020id,\u0020or\u0020null\u0020when\u0020the\u0020SSRC\u0020is\u0020not\u0020yet\u0020mapped.",
@@ -3776,6 +3891,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Discord-WebSockets-VoicePayload.html#method_new"
         },                {
+            "fqsen": "\\Discord\\WebSockets\\VoicePayload\u003A\u003AupdateVoiceState\u0028\u0029",
+            "name": "updateVoiceState",
+            "summary": "Builds\u0020the\u0020main\u0020gateway\u0020Update\u0020Voice\u0020State\u0020payload\u0020\u0028opcode\u00204\u0029\u0020that\u0020joins,\nmoves\u0020or\u0020leaves\u0020a\u0020voice\u0020channel,\u0020or\u0020changes\u0020self\u0020mute\u0020and\u0020deafen.",
+            "url": "classes/Discord-WebSockets-VoicePayload.html#method_updateVoiceState"
+        },                {
             "fqsen": "\\Discord\\WebSockets\\VoicePayload\u003A\u003AsetToken\u0028\u0029",
             "name": "setToken",
             "summary": "Sets\u0020the\u0020voice\u0020token\u0020merged\u0020into\u0020\u0060d.token\u0060\u0020when\u0020the\u0020payload\u0020is\u0020serialised.",
@@ -3871,15 +3991,15 @@ Search.appendIndex(
             "summary": "",
             "url": "namespaces/discord-voice-gateway.html"
         },                {
-            "fqsen": "\\Discord\\Voice\\Helpers",
-            "name": "Helpers",
-            "summary": "",
-            "url": "namespaces/discord-voice-helpers.html"
-        },                {
             "fqsen": "\\Discord\\Voice\\Helpers\\ByteBuffer",
             "name": "ByteBuffer",
             "summary": "",
             "url": "namespaces/discord-voice-helpers-bytebuffer.html"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Helpers",
+            "name": "Helpers",
+            "summary": "",
+            "url": "namespaces/discord-voice-helpers.html"
         },                {
             "fqsen": "\\Discord\\Voice\\Ogg",
             "name": "Ogg",

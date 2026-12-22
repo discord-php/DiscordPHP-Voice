@@ -129,12 +129,10 @@
     
             <span class="phpdocumentor-element__extends">
             uses
-                            <a href="classes/Discord-Voice-Gateway-Concerns-HandlesDaveOpcodes.html"><abbr title="\Discord\Voice\Gateway\Concerns\HandlesDaveOpcodes">HandlesDaveOpcodes</abbr></a>                    </span>
+                            <a href="classes/Discord-Voice-Gateway-Concerns-HandlesDaveOpcodes.html"><abbr title="\Discord\Voice\Gateway\Concerns\HandlesDaveOpcodes">HandlesDaveOpcodes</abbr></a>,                             <a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html"><abbr title="\Discord\Voice\Concerns\InteractsWithDiscord">InteractsWithDiscord</abbr></a>                    </span>
     </h2>
 
 <div class="phpdocumentor-label-line">
-
-    <div class="phpdocumentor-label phpdocumentor-label--success"><span>Final</span><span>Yes</span></div>
 
 
 </div>
@@ -204,6 +202,13 @@ handling events, sending messages, and managing the voice connection state.</p>
 <dd>The maximum DAVE protocol version supported.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#constant_OP_MEDIA_SINK_WANTS">OP_MEDIA_SINK_WANTS</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 15                            </span>
+</dt>
+<dd>Opcode 15, Media Sink Wants: which users&#039; voice data the client wants to receive.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#constant_VOICE_OP_HANDLERS">VOICE_OP_HANDLERS</a>
     <span>
         &nbsp;: array&lt;int, string&gt;&nbsp;= [\Discord\WebSockets\Op::VOICE_READY =&gt; &#039;handle...                            </span>
@@ -246,6 +251,13 @@ handling events, sending messages, and managing the voice connection state.</p>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_coordinator">$coordinator</a>
+    <span>
+                        &nbsp;: <a href="classes/Discord-Voice-Dave-GatewayCoordinator.html"><abbr title="\Discord\Voice\Dave\GatewayCoordinator">GatewayCoordinator</abbr></a>|null            </span>
+</dt>
+<dd>The DAVE gateway coordinator for this voice connection.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_daveState">$daveState</a>
     <span>
                         &nbsp;: <a href="classes/Discord-Voice-Dave-State.html"><abbr title="\Discord\Voice\Dave\State">State</abbr></a>            </span>
@@ -275,7 +287,7 @@ handling events, sending messages, and managing the voice connection state.</p>
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_heartbeat">$heartbeat</a>
     <span>
-                        &nbsp;: <abbr title="\React\EventLoop\TimerInterface">TimerInterface</abbr>            </span>
+                        &nbsp;: <abbr title="\React\EventLoop\TimerInterface">TimerInterface</abbr>|null            </span>
 </dt>
 <dd>The heartbeat timer for the voice connection.</dd>
 
@@ -301,6 +313,13 @@ handling events, sending messages, and managing the voice connection state.</p>
 <dd>The secret key used for encrypting voice.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_sentLoginFrame">$sentLoginFrame</a>
+    <span>
+                        &nbsp;: bool            </span>
+</dt>
+<dd>Indicates whether the login frame has been sent.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_socket">$socket</a>
     <span>
                         &nbsp;: <abbr title="\Ratchet\Client\WebSocket">WebSocket</abbr>            </span>
@@ -320,20 +339,6 @@ handling events, sending messages, and managing the voice connection state.</p>
                         &nbsp;: mixed            </span>
 </dt>
 <dd>The Discord voice gateway version.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -property -private">
-    <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_coordinator">$coordinator</a>
-    <span>
-                        &nbsp;: <a href="classes/Discord-Voice-Dave-GatewayCoordinator.html"><abbr title="\Discord\Voice\Dave\GatewayCoordinator">GatewayCoordinator</abbr></a>|null            </span>
-</dt>
-<dd>The DAVE gateway coordinator for this voice connection.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -property -private">
-    <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_sentLoginFrame">$sentLoginFrame</a>
-    <span>
-                        &nbsp;: bool            </span>
-</dt>
-<dd>Indicates whether the login frame has been sent.</dd>
 
     </dl>
 
@@ -379,11 +384,25 @@ handling events, sending messages, and managing the voice connection state.</p>
 <dd>The per-connection {@see DaveState}.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_getLogger">getLogger()</a>
+    <a class="" href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getDiscord">getDiscord()</a>
+    <span>
+                                &nbsp;: <abbr title="\Discord\Discord">Discord</abbr>    </span>
+</dt>
+<dd>The DiscordPHP client this object works for.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLogger">getLogger()</a>
     <span>
                                 &nbsp;: <abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>    </span>
 </dt>
-<dd>Returns the PSR-3 logger for this voice connection.</dd>
+<dd>The PSR-3 logger of the DiscordPHP client.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLoop">getLoop()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\EventLoop\LoopInterface">LoopInterface</abbr>    </span>
+</dt>
+<dd>The ReactPHP event loop of the DiscordPHP client.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_getMaxDaveProtocolVersion">getMaxDaveProtocolVersion()</a>
@@ -404,7 +423,7 @@ handling events, sending messages, and managing the voice connection state.</p>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>Handles the any event from the voice server.</dd>
+<dd>Handles the server&#039;s Media Sink Wants (opcode 15), whose `any` says what it sends by default.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_handleClose">handleClose()</a>
@@ -468,6 +487,34 @@ handling events, sending messages, and managing the voice connection state.</p>
                                 &nbsp;: void    </span>
 </dt>
 <dd>Sends a heartbeat to the voice WebSocket.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_cancelHeartbeats">cancelHeartbeats()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Cancels the heartbeat timers: this socket&#039;s own and the voice client&#039;s.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_canResume">canResume()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Whether this connection should resume rather than identify: only a
+reconnect that still has its token and a voice session id may resume.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_extractProtocolVersion">extractProtocolVersion()</a>
+    <span>
+                                &nbsp;: int    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_getCoordinator">getCoordinator()</a>
+    <span>
+                                &nbsp;: <a href="classes/Discord-Voice-Dave-GatewayCoordinator.html"><abbr title="\Discord\Voice\Dave\GatewayCoordinator">GatewayCoordinator</abbr></a>    </span>
+</dt>
+<dd>Returns the GatewayCoordinator, creating it lazily if needed.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_handleBinaryVoiceMessage">handleBinaryVoiceMessage()</a>
@@ -630,53 +677,69 @@ handling events, sending messages, and managing the voice connection state.</p>
 </dt>
 <dd>Handles undocumented voice opcodes not intended for use by bots.</dd>
 
-            <dt class="phpdocumentor-table-of-contents__entry -method -private">
-    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_extractProtocolVersion">extractProtocolVersion()</a>
-    <span>
-                                &nbsp;: int    </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -private">
-    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_getCoordinator">getCoordinator()</a>
-    <span>
-                                &nbsp;: <a href="classes/Discord-Voice-Dave-GatewayCoordinator.html"><abbr title="\Discord\Voice\Dave\GatewayCoordinator">GatewayCoordinator</abbr></a>    </span>
-</dt>
-<dd>Returns the GatewayCoordinator, creating it lazily if needed.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_initializeDaveRuntimeState">initializeDaveRuntimeState()</a>
     <span>
                                 &nbsp;: bool    </span>
 </dt>
 <dd>Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::initializeDaveRuntimeState()}.</dd>
 
-            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_logReceivedPart">logReceivedPart()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Builds the voice Part for an informational opcode and logs it at debug level.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_markLoginFrameSent">markLoginFrameSent()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Records that identify or resume went out, on this socket and on the voice client.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_payloadDataForLog">payloadDataForLog()</a>
+    <span>
+                                &nbsp;: mixed    </span>
+</dt>
+<dd>The payload&#039;s `d` as plain arrays, for log context.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_recordGatewaySequence">recordGatewaySequence()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
 <dd>Records the last gateway sequence in the DAVE state and mirrors it into `$this-&gt;data[&#039;seq&#039;]` for resume.</dd>
 
-            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_resolveDaveGroupId">resolveDaveGroupId()</a>
     <span>
                                 &nbsp;: int|string|null    </span>
 </dt>
 <dd>The MLS group id for this connection: the channel id, falling back to the guild id.</dd>
 
-            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_resolveDaveProtocolVersion">resolveDaveProtocolVersion()</a>
     <span>
                                 &nbsp;: int    </span>
 </dt>
 <dd>Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::resolveDaveProtocolVersion()}.</dd>
 
-            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_sendDaveKeyPackage">sendDaveKeyPackage()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
 <dd>Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::sendDaveKeyPackage()}.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_withSeqAck">withSeqAck()</a>
+    <span>
+                                &nbsp;: array&lt;string, mixed&gt;    </span>
+</dt>
+<dd>Adds the last received gateway sequence as `seq_ack`, which heartbeats and
+resumes carry from voice gateway v8.</dd>
 
     </dl>
 
@@ -699,7 +762,7 @@ handling events, sending messages, and managing the voice connection state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">67</span>
+    <span class="phpdocumentor-element-found-in__line">68</span>
 
     </aside>
 
@@ -721,6 +784,52 @@ handling events, sending messages, and managing the voice connection state.</p>
         
     </article>
                     <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_OP_MEDIA_SINK_WANTS">
+        OP_MEDIA_SINK_WANTS
+        <a href="classes/Discord-Voice-Gateway-WS.html#constant_OP_MEDIA_SINK_WANTS" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">76</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Opcode 15, Media Sink Wants: which users&#039; voice data the client wants to receive.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">OP_MEDIA_SINK_WANTS</span>
+    = <span class="phpdocumentor-signature__default-value">15</span>
+</code>
+
+
+        <section class="phpdocumentor-description"><p>Sent by both the client and the server. Core DiscordPHP names it <code class="prettyprint">Op::VOICE_CLIENT_UNKNOWN_15</code>.</p>
+</section>
+
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="constant_OP_MEDIA_SINK_WANTS_tags">
+        Tags
+        <a href="classes/Discord-Voice-Gateway-WS.html#constant_OP_MEDIA_SINK_WANTS_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">link</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                        <a class="phpdocumentor-tag-link" href="https://docs.discord.com/developers/topics/voice-connections#media-sink-wants"> https://docs.discord.com/developers/topics/voice-connections#media-sink-wants </a>
+                                    </dd>
+                        </dl>
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_VOICE_OP_HANDLERS">
         VOICE_OP_HANDLERS
         <a href="classes/Discord-Voice-Gateway-WS.html#constant_VOICE_OP_HANDLERS" class="headerlink"><i class="fas fa-link"></i></a>
@@ -730,7 +839,7 @@ handling events, sending messages, and managing the voice connection state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">74</span>
+    <span class="phpdocumentor-element-found-in__line">83</span>
 
     </aside>
 
@@ -741,7 +850,7 @@ handling events, sending messages, and managing the voice connection state.</p>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">array&lt;int, string&gt;</span>
     <span class="phpdocumentor-signature__name">VOICE_OP_HANDLERS</span>
-    = <span class="phpdocumentor-signature__default-value">[\Discord\WebSockets\Op::VOICE_READY =&gt; &#039;handleReady&#039;, \Discord\WebSockets\Op::VOICE_SESSION_DESCRIPTION =&gt; &#039;handleSessionDescription&#039;, \Discord\WebSockets\Op::VOICE_SPEAKING =&gt; &#039;handleSpeaking&#039;, \Discord\WebSockets\Op::VOICE_HEARTBEAT_ACK =&gt; &#039;handleHeartbeatAck&#039;, \Discord\WebSockets\Op::VOICE_HELLO =&gt; &#039;handleHello&#039;, \Discord\WebSockets\Op::VOICE_RESUMED =&gt; &#039;handleResumed&#039;, \Discord\WebSockets\Op::VOICE_CLIENT_CONNECT =&gt; &#039;handleClientConnect&#039;, \Discord\WebSockets\Op::VOICE_CLIENT_DISCONNECT =&gt; &#039;handleClientDisconnect&#039;, \Discord\WebSockets\Op::VOICE_CLIENT_UNKNOWN_15 =&gt; &#039;handleAny&#039;, \Discord\WebSockets\Op::VOICE_CLIENT_UNKNOWN_18 =&gt; &#039;handleFlags&#039;, \Discord\WebSockets\Op::VOICE_CLIENT_PLATFORM =&gt; &#039;handlePlatform&#039;, \Discord\WebSockets\Op::VOICE_DAVE_PREPARE_TRANSITION =&gt; &#039;handleDavePrepareTransition&#039;, \Discord\WebSockets\Op::VOICE_DAVE_EXECUTE_TRANSITION =&gt; &#039;handleDaveExecuteTransition&#039;, \Discord\WebSockets\Op::VOICE_DAVE_PREPARE_EPOCH =&gt; &#039;handleDavePrepareEpoch&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_EXTERNAL_SENDER =&gt; &#039;handleDaveMlsExternalSender&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_PROPOSALS =&gt; &#039;handleDaveMlsProposals&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_ANNOUNCE_COMMIT_TRANSITION =&gt; &#039;handleDaveMlsAnnounceCommitTransition&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_WELCOME =&gt; &#039;handleDaveMlsWelcome&#039;, \Discord\WebSockets\Op::VOICE_DAVE_TRANSITION_READY =&gt; &#039;handleDaveTransitionReady&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_KEY_PACKAGE =&gt; &#039;handleDaveMlsKeyPackage&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_COMMIT_WELCOME =&gt; &#039;handleDaveMlsCommitWelcome&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_INVALID_COMMIT_WELCOME =&gt; &#039;handleDaveMlsInvalidCommitWelcome&#039;, \Discord\WebSockets\Op::CLOSE_VOICE_DISCONNECTED =&gt; &#039;handleCloseVoiceDisconnected&#039;]</span>
+    = <span class="phpdocumentor-signature__default-value">[\Discord\WebSockets\Op::VOICE_READY =&gt; &#039;handleReady&#039;, \Discord\WebSockets\Op::VOICE_SESSION_DESCRIPTION =&gt; &#039;handleSessionDescription&#039;, \Discord\WebSockets\Op::VOICE_SPEAKING =&gt; &#039;handleSpeaking&#039;, \Discord\WebSockets\Op::VOICE_HEARTBEAT_ACK =&gt; &#039;handleHeartbeatAck&#039;, \Discord\WebSockets\Op::VOICE_HELLO =&gt; &#039;handleHello&#039;, \Discord\WebSockets\Op::VOICE_RESUMED =&gt; &#039;handleResumed&#039;, \Discord\WebSockets\Op::VOICE_CLIENT_CONNECT =&gt; &#039;handleClientConnect&#039;, \Discord\WebSockets\Op::VOICE_CLIENT_DISCONNECT =&gt; &#039;handleClientDisconnect&#039;, self::OP_MEDIA_SINK_WANTS =&gt; &#039;handleAny&#039;, \Discord\WebSockets\Op::VOICE_CLIENT_UNKNOWN_18 =&gt; &#039;handleFlags&#039;, \Discord\WebSockets\Op::VOICE_CLIENT_PLATFORM =&gt; &#039;handlePlatform&#039;, \Discord\WebSockets\Op::VOICE_DAVE_PREPARE_TRANSITION =&gt; &#039;handleDavePrepareTransition&#039;, \Discord\WebSockets\Op::VOICE_DAVE_EXECUTE_TRANSITION =&gt; &#039;handleDaveExecuteTransition&#039;, \Discord\WebSockets\Op::VOICE_DAVE_PREPARE_EPOCH =&gt; &#039;handleDavePrepareEpoch&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_EXTERNAL_SENDER =&gt; &#039;handleDaveMlsExternalSender&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_PROPOSALS =&gt; &#039;handleDaveMlsProposals&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_ANNOUNCE_COMMIT_TRANSITION =&gt; &#039;handleDaveMlsAnnounceCommitTransition&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_WELCOME =&gt; &#039;handleDaveMlsWelcome&#039;, \Discord\WebSockets\Op::VOICE_DAVE_TRANSITION_READY =&gt; &#039;handleDaveTransitionReady&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_KEY_PACKAGE =&gt; &#039;handleDaveMlsKeyPackage&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_COMMIT_WELCOME =&gt; &#039;handleDaveMlsCommitWelcome&#039;, \Discord\WebSockets\Op::VOICE_DAVE_MLS_INVALID_COMMIT_WELCOME =&gt; &#039;handleDaveMlsInvalidCommitWelcome&#039;, \Discord\WebSockets\Op::CLOSE_VOICE_DISCONNECTED =&gt; &#039;handleCloseVoiceDisconnected&#039;]</span>
 </code>
 
 
@@ -779,7 +888,7 @@ handling events, sending messages, and managing the voice connection state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">188</span>
+    <span class="phpdocumentor-element-found-in__line">197</span>
 
     </aside>
 
@@ -816,7 +925,7 @@ handling events, sending messages, and managing the voice connection state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">126</span>
+    <span class="phpdocumentor-element-found-in__line">135</span>
 
     </aside>
 
@@ -870,7 +979,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">141</span>
+    <span class="phpdocumentor-element-found-in__line">150</span>
 
     </aside>
 
@@ -908,7 +1017,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">186</span>
+    <span class="phpdocumentor-element-found-in__line">195</span>
 
     </aside>
 
@@ -935,6 +1044,44 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
             -protected
                                                                     "
 >
+    <h4 class="phpdocumentor-element__name" id="property_coordinator">
+        $coordinator
+        <a href="classes/Discord-Voice-Gateway-WS.html#property_coordinator" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">187</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The DAVE gateway coordinator for this voice connection.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type"><a href="classes/Discord-Voice-Dave-GatewayCoordinator.html"><abbr title="\Discord\Voice\Dave\GatewayCoordinator">GatewayCoordinator</abbr></a>|null</span>
+    <span class="phpdocumentor-signature__name">$coordinator</span>
+     = <span class="phpdocumentor-signature__default-value">null</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
     <h4 class="phpdocumentor-element__name" id="property_daveState">
         $daveState
         <a href="classes/Discord-Voice-Gateway-WS.html#property_daveState" class="headerlink"><i class="fas fa-link"></i></a>
@@ -945,7 +1092,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">168</span>
+    <span class="phpdocumentor-element-found-in__line">177</span>
 
     </aside>
 
@@ -983,7 +1130,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">187</span>
+    <span class="phpdocumentor-element-found-in__line">196</span>
 
     </aside>
 
@@ -1020,7 +1167,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">156</span>
+    <span class="phpdocumentor-element-found-in__line">165</span>
 
     </aside>
 
@@ -1058,7 +1205,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">163</span>
+    <span class="phpdocumentor-element-found-in__line">172</span>
 
     </aside>
 
@@ -1098,7 +1245,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">151</span>
+    <span class="phpdocumentor-element-found-in__line">160</span>
 
     </aside>
 
@@ -1107,9 +1254,9 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__type"><abbr title="\React\EventLoop\TimerInterface">TimerInterface</abbr></span>
+            <span class="phpdocumentor-signature__type"><abbr title="\React\EventLoop\TimerInterface">TimerInterface</abbr>|null</span>
     <span class="phpdocumentor-signature__name">$heartbeat</span>
-    </code>
+     = <span class="phpdocumentor-signature__default-value">null</span></code>
 
     
     
@@ -1136,7 +1283,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">173</span>
+    <span class="phpdocumentor-element-found-in__line">182</span>
 
     </aside>
 
@@ -1174,7 +1321,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">136</span>
+    <span class="phpdocumentor-element-found-in__line">145</span>
 
     </aside>
 
@@ -1212,7 +1359,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">131</span>
+    <span class="phpdocumentor-element-found-in__line">140</span>
 
     </aside>
 
@@ -1240,6 +1387,44 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
             -protected
                                                                     "
 >
+    <h4 class="phpdocumentor-element__name" id="property_sentLoginFrame">
+        $sentLoginFrame
+        <a href="classes/Discord-Voice-Gateway-WS.html#property_sentLoginFrame" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">155</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Indicates whether the login frame has been sent.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">bool</span>
+    <span class="phpdocumentor-signature__name">$sentLoginFrame</span>
+     = <span class="phpdocumentor-signature__default-value">false</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
     <h4 class="phpdocumentor-element__name" id="property_socket">
         $socket
         <a href="classes/Discord-Voice-Gateway-WS.html#property_socket" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1250,7 +1435,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">109</span>
+    <span class="phpdocumentor-element-found-in__line">118</span>
 
     </aside>
 
@@ -1288,7 +1473,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">104</span>
+    <span class="phpdocumentor-element-found-in__line">113</span>
 
     </aside>
 
@@ -1326,7 +1511,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">116</span>
+    <span class="phpdocumentor-element-found-in__line">125</span>
 
     </aside>
 
@@ -1361,82 +1546,6 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
         
 
 </article>
-                    <article
-        class="
-            phpdocumentor-element
-            -property
-            -private
-                                                                    "
->
-    <h4 class="phpdocumentor-element__name" id="property_coordinator">
-        $coordinator
-        <a href="classes/Discord-Voice-Gateway-WS.html#property_coordinator" class="headerlink"><i class="fas fa-link"></i></a>
-
-        <span class="phpdocumentor-element__modifiers">
-                                            </span>
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">178</span>
-
-    </aside>
-
-        <p class="phpdocumentor-summary">The DAVE gateway coordinator for this voice connection.</p>
-
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-        <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type"><a href="classes/Discord-Voice-Dave-GatewayCoordinator.html"><abbr title="\Discord\Voice\Dave\GatewayCoordinator">GatewayCoordinator</abbr></a>|null</span>
-    <span class="phpdocumentor-signature__name">$coordinator</span>
-     = <span class="phpdocumentor-signature__default-value">null</span></code>
-
-    
-    
-    
-
-        
-        
-
-</article>
-                    <article
-        class="
-            phpdocumentor-element
-            -property
-            -private
-                                                                    "
->
-    <h4 class="phpdocumentor-element__name" id="property_sentLoginFrame">
-        $sentLoginFrame
-        <a href="classes/Discord-Voice-Gateway-WS.html#property_sentLoginFrame" class="headerlink"><i class="fas fa-link"></i></a>
-
-        <span class="phpdocumentor-element__modifiers">
-                                            </span>
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">146</span>
-
-    </aside>
-
-        <p class="phpdocumentor-summary">Indicates whether the login frame has been sent.</p>
-
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-        <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">bool</span>
-    <span class="phpdocumentor-signature__name">$sentLoginFrame</span>
-     = <span class="phpdocumentor-signature__default-value">false</span></code>
-
-    
-    
-    
-
-        
-        
-
-</article>
             </section>
 
             <section class="phpdocumentor-methods">
@@ -1459,7 +1568,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">185</span>
+    <span class="phpdocumentor-element-found-in__line">194</span>
 
     </aside>
 
@@ -1520,7 +1629,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">859</span>
+    <span class="phpdocumentor-element-found-in__line">920</span>
 
     </aside>
 
@@ -1559,7 +1668,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">317</span>
+    <span class="phpdocumentor-element-found-in__line">326</span>
 
     </aside>
 
@@ -1594,7 +1703,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">668</span>
+    <span class="phpdocumentor-element-found-in__line">682</span>
 
     </aside>
 
@@ -1633,7 +1742,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">674</span>
+    <span class="phpdocumentor-element-found-in__line">688</span>
 
     </aside>
 
@@ -1664,19 +1773,58 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_getLogger">
-        getLogger()
-        <a href="classes/Discord-Voice-Gateway-WS.html#method_getLogger" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_getDiscord">
+        getDiscord()
+        <a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getDiscord" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/InteractsWithDiscord.php"><a href="files/src-discord-voice-concerns-interactswithdiscord.html"><abbr title="src/Discord/Voice/Concerns/InteractsWithDiscord.php">InteractsWithDiscord.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">325</span>
+    <span class="phpdocumentor-element-found-in__line">38</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Returns the PSR-3 logger for this voice connection.</p>
+        <p class="phpdocumentor-summary">The DiscordPHP client this object works for.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">getDiscord</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Discord\Discord">Discord</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\Discord\Discord">Discord</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getLogger">
+        getLogger()
+        <a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLogger" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/InteractsWithDiscord.php"><a href="files/src-discord-voice-concerns-interactswithdiscord.html"><abbr title="src/Discord/Voice/Concerns/InteractsWithDiscord.php">InteractsWithDiscord.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">46</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The PSR-3 logger of the DiscordPHP client.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -1703,6 +1851,45 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_getLoop">
+        getLoop()
+        <a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLoop" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/InteractsWithDiscord.php"><a href="files/src-discord-voice-concerns-interactswithdiscord.html"><abbr title="src/Discord/Voice/Concerns/InteractsWithDiscord.php">InteractsWithDiscord.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">54</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The ReactPHP event loop of the DiscordPHP client.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">getLoop</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\EventLoop\LoopInterface">LoopInterface</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\EventLoop\LoopInterface">LoopInterface</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_getMaxDaveProtocolVersion">
         getMaxDaveProtocolVersion()
         <a href="classes/Discord-Voice-Gateway-WS.html#method_getMaxDaveProtocolVersion" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1711,7 +1898,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">341</span>
+    <span class="phpdocumentor-element-found-in__line">342</span>
 
     </aside>
 
@@ -1750,7 +1937,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">333</span>
+    <span class="phpdocumentor-element-found-in__line">334</span>
 
     </aside>
 
@@ -1789,11 +1976,11 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">574</span>
+    <span class="phpdocumentor-element-found-in__line">578</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Handles the any event from the voice server.</p>
+        <p class="phpdocumentor-summary">Handles the server&#039;s Media Sink Wants (opcode 15), whose `any` says what it sends by default.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -1834,7 +2021,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">700</span>
+    <span class="phpdocumentor-element-found-in__line">709</span>
 
     </aside>
 
@@ -1890,7 +2077,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">651</span>
+    <span class="phpdocumentor-element-found-in__line">665</span>
 
     </aside>
 
@@ -1935,7 +2122,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">239</span>
+    <span class="phpdocumentor-element-found-in__line">248</span>
 
     </aside>
 
@@ -1980,7 +2167,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">497</span>
+    <span class="phpdocumentor-element-found-in__line">501</span>
 
     </aside>
 
@@ -2025,7 +2212,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">761</span>
+    <span class="phpdocumentor-element-found-in__line">790</span>
 
     </aside>
 
@@ -2076,7 +2263,7 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">231</span>
+    <span class="phpdocumentor-element-found-in__line">240</span>
 
     </aside>
 
@@ -2139,7 +2326,7 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">292</span>
+    <span class="phpdocumentor-element-found-in__line">301</span>
 
     </aside>
 
@@ -2184,7 +2371,7 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">300</span>
+    <span class="phpdocumentor-element-found-in__line">309</span>
 
     </aside>
 
@@ -2236,7 +2423,7 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">682</span>
+    <span class="phpdocumentor-element-found-in__line">696</span>
 
     </aside>
 
@@ -2263,6 +2450,199 @@ to establish the voice connection.</p>
             -protected
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_cancelHeartbeats">
+        cancelHeartbeats()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_cancelHeartbeats" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">769</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Cancels the heartbeat timers: this socket&#039;s own and the voice client&#039;s.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">cancelHeartbeats</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_cancelHeartbeats_tags">
+        Tags
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_cancelHeartbeats_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_canResume">
+        canResume()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_canResume" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">829</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Whether this connection should resume rather than identify: only a
+reconnect that still has its token and a voice session id may resume.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">canResume</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_canResume_tags">
+        Tags
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_canResume_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_extractProtocolVersion">
+        extractProtocolVersion()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_extractProtocolVersion" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">631</span>
+
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">extractProtocolVersion</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$data</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$data</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getCoordinator">
+        getCoordinator()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_getCoordinator" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">353</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Returns the GatewayCoordinator, creating it lazily if needed.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">getCoordinator</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Discord-Voice-Dave-GatewayCoordinator.html"><abbr title="\Discord\Voice\Dave\GatewayCoordinator">GatewayCoordinator</abbr></a></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Lazy initialisation allows tests that bypass the constructor to still
+exercise DAVE methods without explicitly injecting the coordinator.</p>
+</section>
+
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Discord-Voice-Dave-GatewayCoordinator.html"><abbr title="\Discord\Voice\Dave\GatewayCoordinator">GatewayCoordinator</abbr></a></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_handleBinaryVoiceMessage">
         handleBinaryVoiceMessage()
         <a href="classes/Discord-Voice-Gateway-WS.html#method_handleBinaryVoiceMessage" class="headerlink"><i class="fas fa-link"></i></a>
@@ -2271,7 +2651,7 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">364</span>
+    <span class="phpdocumentor-element-found-in__line">365</span>
 
     </aside>
 
@@ -2316,7 +2696,7 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">546</span>
+    <span class="phpdocumentor-element-found-in__line">550</span>
 
     </aside>
 
@@ -2361,7 +2741,7 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">562</span>
+    <span class="phpdocumentor-element-found-in__line">566</span>
 
     </aside>
 
@@ -2911,7 +3291,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">586</span>
+    <span class="phpdocumentor-element-found-in__line">588</span>
 
     </aside>
 
@@ -2956,7 +3336,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">511</span>
+    <span class="phpdocumentor-element-found-in__line">515</span>
 
     </aside>
 
@@ -3046,7 +3426,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">393</span>
+    <span class="phpdocumentor-element-found-in__line">394</span>
 
     </aside>
 
@@ -3099,7 +3479,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">799</span>
+    <span class="phpdocumentor-element-found-in__line">869</span>
 
     </aside>
 
@@ -3134,7 +3514,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">529</span>
+    <span class="phpdocumentor-element-found-in__line">533</span>
 
     </aside>
 
@@ -3179,7 +3559,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">432</span>
+    <span class="phpdocumentor-element-found-in__line">436</span>
 
     </aside>
 
@@ -3224,7 +3604,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">481</span>
+    <span class="phpdocumentor-element-found-in__line">485</span>
 
     </aside>
 
@@ -3271,7 +3651,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">610</span>
+    <span class="phpdocumentor-element-found-in__line">624</span>
 
     </aside>
 
@@ -3305,97 +3685,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
                     <article
         class="phpdocumentor-element
             -method
-            -private
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_extractProtocolVersion">
-        extractProtocolVersion()
-        <a href="classes/Discord-Voice-Gateway-WS.html#method_extractProtocolVersion" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">617</span>
-
-    </aside>
-
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">extractProtocolVersion</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$data</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$data</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">int</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -private
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_getCoordinator">
-        getCoordinator()
-        <a href="classes/Discord-Voice-Gateway-WS.html#method_getCoordinator" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">352</span>
-
-    </aside>
-
-        <p class="phpdocumentor-summary">Returns the GatewayCoordinator, creating it lazily if needed.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">getCoordinator</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Discord-Voice-Dave-GatewayCoordinator.html"><abbr title="\Discord\Voice\Dave\GatewayCoordinator">GatewayCoordinator</abbr></a></span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-        <section class="phpdocumentor-description"><p>Lazy initialisation allows tests that bypass the constructor to still
-exercise DAVE methods without explicitly injecting the coordinator.</p>
-</section>
-
-    
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><a href="classes/Discord-Voice-Dave-GatewayCoordinator.html"><abbr title="\Discord\Voice\Dave\GatewayCoordinator">GatewayCoordinator</abbr></a></span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -private
+            -protected
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_initializeDaveRuntimeState">
@@ -3406,14 +3696,14 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">629</span>
+    <span class="phpdocumentor-element-found-in__line">643</span>
 
     </aside>
 
         <p class="phpdocumentor-summary">Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::initializeDaveRuntimeState()}.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
+    <span class="phpdocumentor-signature__visibility">protected</span>
                     <span class="phpdocumentor-signature__name">initializeDaveRuntimeState</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$protocolVersion</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$resetState</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
 
     <div class="phpdocumentor-label-line">
@@ -3451,7 +3741,194 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
                     <article
         class="phpdocumentor-element
             -method
-            -private
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_logReceivedPart">
+        logReceivedPart()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_logReceivedPart" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">612</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Builds the voice Part for an informational opcode and logs it at debug level.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">logReceivedPart</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="class-string<\Discord\Parts\Part>">Part></abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$class</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Discord\WebSockets\Payload">Payload</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$data</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$name</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$class</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="class-string<\Discord\Parts\Part>">Part></abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The Part the payload data hydrates.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$data</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Discord\WebSockets\Payload">Payload</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The received payload.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$name</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The packet name used in the log message.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_logReceivedPart_tags">
+        Tags
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_logReceivedPart_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_markLoginFrameSent">
+        markLoginFrameSent()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_markLoginFrameSent" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">841</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Records that identify or resume went out, on this socket and on the voice client.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">markLoginFrameSent</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_markLoginFrameSent_tags">
+        Tags
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_markLoginFrameSent_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_payloadDataForLog">
+        payloadDataForLog()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_payloadDataForLog" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">759</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The payload&#039;s `d` as plain arrays, for log context.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">payloadDataForLog</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Discord\WebSockets\Payload">Payload</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$data</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$data</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Discord\WebSockets\Payload">Payload</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_payloadDataForLog_tags">
+        Tags
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_payloadDataForLog_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_recordGatewaySequence">
@@ -3462,14 +3939,14 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">641</span>
+    <span class="phpdocumentor-element-found-in__line">655</span>
 
     </aside>
 
         <p class="phpdocumentor-summary">Records the last gateway sequence in the DAVE state and mirrors it into `$this-&gt;data[&#039;seq&#039;]` for resume.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
+    <span class="phpdocumentor-signature__visibility">protected</span>
                     <span class="phpdocumentor-signature__name">recordGatewaySequence</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sequence</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
@@ -3496,7 +3973,7 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
                     <article
         class="phpdocumentor-element
             -method
-            -private
+            -protected
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_resolveDaveGroupId">
@@ -3507,14 +3984,14 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">657</span>
+    <span class="phpdocumentor-element-found-in__line">671</span>
 
     </aside>
 
         <p class="phpdocumentor-summary">The MLS group id for this connection: the channel id, falling back to the guild id.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
+    <span class="phpdocumentor-signature__visibility">protected</span>
                     <span class="phpdocumentor-signature__name">resolveDaveGroupId</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int|string|null</span></code>
 
     <div class="phpdocumentor-label-line">
@@ -3535,7 +4012,7 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
                     <article
         class="phpdocumentor-element
             -method
-            -private
+            -protected
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_resolveDaveProtocolVersion">
@@ -3546,14 +4023,14 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">623</span>
+    <span class="phpdocumentor-element-found-in__line">637</span>
 
     </aside>
 
         <p class="phpdocumentor-summary">Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::resolveDaveProtocolVersion()}.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
+    <span class="phpdocumentor-signature__visibility">protected</span>
                     <span class="phpdocumentor-signature__name">resolveDaveProtocolVersion</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$protocolVersion</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
 
     <div class="phpdocumentor-label-line">
@@ -3584,7 +4061,7 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
                     <article
         class="phpdocumentor-element
             -method
-            -private
+            -protected
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_sendDaveKeyPackage">
@@ -3595,14 +4072,14 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">635</span>
+    <span class="phpdocumentor-element-found-in__line">649</span>
 
     </aside>
 
         <p class="phpdocumentor-summary">Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::sendDaveKeyPackage()}.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
+    <span class="phpdocumentor-signature__visibility">protected</span>
                     <span class="phpdocumentor-signature__name">sendDaveKeyPackage</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
@@ -3615,6 +4092,70 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
         
     
     
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_withSeqAck">
+        withSeqAck()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_withSeqAck" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">857</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Adds the last received gateway sequence as `seq_ack`, which heartbeats and
+resumes carry from voice gateway v8.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">withSeqAck</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$data</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string, mixed&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$data</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_withSeqAck_tags">
+        Tags
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_withSeqAck_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string, mixed&gt;</span>
+            </section>
+
 </article>
             </section>
 
@@ -3639,6 +4180,7 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
                 <li>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#constant_MAX_DAVE_PROTOCOL_VERSION">MAX_DAVE_PROTOCOL_VERSION</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#constant_OP_MEDIA_SINK_WANTS">OP_MEDIA_SINK_WANTS</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#constant_VOICE_OP_HANDLERS">VOICE_OP_HANDLERS</a></li>
                                             </ul>
                 </li>
@@ -3650,6 +4192,7 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_mode">$mode</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_ssrc">$ssrc</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_vc">$vc</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_coordinator">$coordinator</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_daveState">$daveState</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_discord">$discord</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_hbInterval">$hbInterval</a></li>
@@ -3658,11 +4201,10 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_maxDaveProtocolVersion">$maxDaveProtocolVersion</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_rawKey">$rawKey</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_secretKey">$secretKey</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_sentLoginFrame">$sentLoginFrame</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_socket">$socket</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_udpfac">$udpfac</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_version">$version</a></li>
-                                                    <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_coordinator">$coordinator</a></li>
-                                                    <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_sentLoginFrame">$sentLoginFrame</a></li>
                                             </ul>
                 </li>
             
@@ -3674,7 +4216,9 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_closeConnection">closeConnection()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_getDaveProtocolVersion">getDaveProtocolVersion()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_getDaveState">getDaveState()</a></li>
-                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_getLogger">getLogger()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getDiscord">getDiscord()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLogger">getLogger()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLoop">getLoop()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_getMaxDaveProtocolVersion">getMaxDaveProtocolVersion()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_getVoiceClient">getVoiceClient()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleAny">handleAny()</a></li>
@@ -3687,6 +4231,10 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_send">send()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_sendDaveBinary">sendDaveBinary()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_sendHeartbeat">sendHeartbeat()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_cancelHeartbeats">cancelHeartbeats()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_canResume">canResume()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_extractProtocolVersion">extractProtocolVersion()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_getCoordinator">getCoordinator()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleBinaryVoiceMessage">handleBinaryVoiceMessage()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleClientConnect">handleClientConnect()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleClientDisconnect">handleClientDisconnect()</a></li>
@@ -3710,13 +4258,15 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleSessionDescription">handleSessionDescription()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleSpeaking">handleSpeaking()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleUndocumented">handleUndocumented()</a></li>
-                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_extractProtocolVersion">extractProtocolVersion()</a></li>
-                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_getCoordinator">getCoordinator()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_initializeDaveRuntimeState">initializeDaveRuntimeState()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_logReceivedPart">logReceivedPart()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_markLoginFrameSent">markLoginFrameSent()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_payloadDataForLog">payloadDataForLog()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_recordGatewaySequence">recordGatewaySequence()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_resolveDaveGroupId">resolveDaveGroupId()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_resolveDaveProtocolVersion">resolveDaveProtocolVersion()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_sendDaveKeyPackage">sendDaveKeyPackage()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_withSeqAck">withSeqAck()</a></li>
                                     </ul>
             </li>
                     </ul>

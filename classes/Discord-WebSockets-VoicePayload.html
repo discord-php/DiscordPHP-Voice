@@ -253,6 +253,14 @@ already overriding <code class="prettyprint">fromArray()</code> with <code class
 </dt>
 <dd>Sets the voice token merged into `d.token` when the payload is serialised.</dd>
 
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-WebSockets-VoicePayload.html#method_updateVoiceState">updateVoiceState()</a>
+    <span>
+                                &nbsp;: self    </span>
+</dt>
+<dd>Builds the main gateway Update Voice State payload (opcode 4) that joins,
+moves or leaves a voice channel, or changes self mute and deafen.</dd>
+
     </dl>
 
 
@@ -407,7 +415,7 @@ already overriding <code class="prettyprint">fromArray()</code> with <code class
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/WebSockets/VoicePayload.php"><a href="files/src-discord-websockets-voicepayload.html"><abbr title="src/Discord/WebSockets/VoicePayload.php">VoicePayload.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">104</span>
+    <span class="phpdocumentor-element-found-in__line">127</span>
 
     </aside>
 
@@ -456,7 +464,7 @@ already overriding <code class="prettyprint">fromArray()</code> with <code class
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/WebSockets/VoicePayload.php"><a href="files/src-discord-websockets-voicepayload.html"><abbr title="src/Discord/WebSockets/VoicePayload.php">VoicePayload.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">78</span>
+    <span class="phpdocumentor-element-found-in__line">101</span>
 
     </aside>
 
@@ -495,7 +503,7 @@ already overriding <code class="prettyprint">fromArray()</code> with <code class
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/WebSockets/VoicePayload.php"><a href="files/src-discord-websockets-voicepayload.html"><abbr title="src/Discord/WebSockets/VoicePayload.php">VoicePayload.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">88</span>
+    <span class="phpdocumentor-element-found-in__line">111</span>
 
     </aside>
 
@@ -637,7 +645,7 @@ already overriding <code class="prettyprint">fromArray()</code> with <code class
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/WebSockets/VoicePayload.php"><a href="files/src-discord-websockets-voicepayload.html"><abbr title="src/Discord/WebSockets/VoicePayload.php">VoicePayload.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">70</span>
+    <span class="phpdocumentor-element-found-in__line">93</span>
 
     </aside>
 
@@ -669,6 +677,105 @@ already overriding <code class="prettyprint">fromArray()</code> with <code class
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
         <span class="phpdocumentor-signature__response_type">$this</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_updateVoiceState">
+        updateVoiceState()
+        <a href="classes/Discord-WebSockets-VoicePayload.html#method_updateVoiceState" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/WebSockets/VoicePayload.php"><a href="files/src-discord-websockets-voicepayload.html"><abbr title="src/Discord/WebSockets/VoicePayload.php">VoicePayload.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">78</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Builds the main gateway Update Voice State payload (opcode 4) that joins,
+moves or leaves a voice channel, or changes self mute and deafen.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">updateVoiceState</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string|int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$guildId</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string|int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$channelId</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$mute</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$deaf</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">self</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$guildId</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The guild the voice connection is in.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$channelId</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|int|null</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The channel to join, or null to leave.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$mute</span>
+                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Whether the bot is self-muted.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$deaf</span>
+                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Whether the bot is self-deafened.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_updateVoiceState_tags">
+        Tags
+        <a href="classes/Discord-WebSockets-VoicePayload.html#method_updateVoiceState_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">link</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                        <a class="phpdocumentor-tag-link" href="https://discord.com/developers/docs/events/gateway-events#update-voice-state"> https://discord.com/developers/docs/events/gateway-events#update-voice-state </a>
+                                    </dd>
+                                <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">self</span>
             </section>
 
 </article>
@@ -707,6 +814,7 @@ already overriding <code class="prettyprint">fromArray()</code> with <code class
                                             <li class=""><a href="classes/Discord-WebSockets-VoicePayload.html#method_jsonSerialize">jsonSerialize()</a></li>
                                             <li class=""><a href="classes/Discord-WebSockets-VoicePayload.html#method_new">new()</a></li>
                                             <li class=""><a href="classes/Discord-WebSockets-VoicePayload.html#method_setToken">setToken()</a></li>
+                                            <li class=""><a href="classes/Discord-WebSockets-VoicePayload.html#method_updateVoiceState">updateVoiceState()</a></li>
                                     </ul>
             </li>
                     </ul>

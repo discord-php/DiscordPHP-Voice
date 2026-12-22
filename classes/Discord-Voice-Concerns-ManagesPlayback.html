@@ -119,7 +119,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">41</span>
+    <span class="phpdocumentor-element-found-in__line">43</span>
 
     </aside>
 
@@ -273,11 +273,34 @@ volume, bitrate, pause/stop/reset).</p>
 <dd>Reads Ogg Opus packets and sends them to the voice server.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_rejectUnlessPlayable">rejectUnlessPlayable()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>|null    </span>
+</dt>
+<dd>Returns a rejected promise when playback cannot start: the client is not
+ready yet, or audio is already playing. Returns null when it can start.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_reset">reset()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
 <dd>Resets the voice client.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_scheduleFirstFrame">scheduleFirstFrame()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Starts the playback clock and sends the first frame after half a second,
+which gives the buffer time to fill.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_toReadableStream">toReadableStream()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\Stream\ReadableStreamInterface">ReadableStreamInterface</abbr>|null    </span>
+</dt>
+<dd>Turns what the play* methods accept into a ReactPHP readable stream.</dd>
 
     </dl>
 
@@ -308,7 +331,7 @@ volume, bitrate, pause/stop/reset).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">620</span>
+    <span class="phpdocumentor-element-found-in__line">600</span>
 
     </aside>
 
@@ -349,7 +372,7 @@ volume, bitrate, pause/stop/reset).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">564</span>
+    <span class="phpdocumentor-element-found-in__line">544</span>
 
     </aside>
 
@@ -398,7 +421,7 @@ volume, bitrate, pause/stop/reset).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">341</span>
+    <span class="phpdocumentor-element-found-in__line">276</span>
 
     </aside>
 
@@ -471,7 +494,7 @@ volume, bitrate, pause/stop/reset).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">58</span>
+    <span class="phpdocumentor-element-found-in__line">60</span>
 
     </aside>
 
@@ -553,7 +576,7 @@ because ffmpeg cannot auto-detect the format — use <abbr title="\Discord\Voice
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">217</span>
+    <span class="phpdocumentor-element-found-in__line">180</span>
 
     </aside>
 
@@ -621,7 +644,7 @@ because ffmpeg cannot auto-detect the format — use <abbr title="\Discord\Voice
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">189</span>
+    <span class="phpdocumentor-element-found-in__line">158</span>
 
     </aside>
 
@@ -716,7 +739,7 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">136</span>
+    <span class="phpdocumentor-element-found-in__line">119</span>
 
     </aside>
 
@@ -805,7 +828,7 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">544</span>
+    <span class="phpdocumentor-element-found-in__line">524</span>
 
     </aside>
 
@@ -870,7 +893,7 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">502</span>
+    <span class="phpdocumentor-element-found-in__line">482</span>
 
     </aside>
 
@@ -935,7 +958,7 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">472</span>
+    <span class="phpdocumentor-element-found-in__line">452</span>
 
     </aside>
 
@@ -996,7 +1019,7 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">523</span>
+    <span class="phpdocumentor-element-found-in__line">503</span>
 
     </aside>
 
@@ -1061,7 +1084,7 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">602</span>
+    <span class="phpdocumentor-element-found-in__line">582</span>
 
     </aside>
 
@@ -1110,7 +1133,7 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">583</span>
+    <span class="phpdocumentor-element-found-in__line">563</span>
 
     </aside>
 
@@ -1159,7 +1182,7 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">422</span>
+    <span class="phpdocumentor-element-found-in__line">329</span>
 
     </aside>
 
@@ -1206,7 +1229,7 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">289</span>
+    <span class="phpdocumentor-element-found-in__line">224</span>
 
     </aside>
 
@@ -1263,6 +1286,86 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
             -protected
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_rejectUnlessPlayable">
+        rejectUnlessPlayable()
+        <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_rejectUnlessPlayable" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">369</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Returns a rejected promise when playback cannot start: the client is not
+ready yet, or audio is already playing. Returns null when it can start.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">rejectUnlessPlayable</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$notReadyMessage</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$alreadyPlayingMessage</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>|null</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Each play method passes the message it has always used, so a bot that
+compares exception messages keeps working. Both exceptions extend
+\RuntimeException, so existing <code class="prettyprint">catch (\RuntimeException)</code> and
+<code class="prettyprint">catch (\Exception)</code> blocks still catch them.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$notReadyMessage</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Message when the client is not ready, or null for the exception's default.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$alreadyPlayingMessage</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Message when audio is already playing, or null for the exception's default.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_rejectUnlessPlayable_tags">
+        Tags
+        <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_rejectUnlessPlayable_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>|null</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_reset">
         reset()
         <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_reset" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1271,7 +1374,7 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">451</span>
+    <span class="phpdocumentor-element-found-in__line">431</span>
 
     </aside>
 
@@ -1291,6 +1394,137 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
         
     
     
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_scheduleFirstFrame">
+        scheduleFirstFrame()
+        <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_scheduleFirstFrame" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">422</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Starts the playback clock and sends the first frame after half a second,
+which gives the buffer time to fill.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">scheduleFirstFrame</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">callable&nbsp;</span><span class="phpdocumentor-signature__argument__name">$readFrame</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$readFrame</span>
+                : <span class="phpdocumentor-argument-list__argument__type">callable</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Reads and sends the first frame, then schedules the next.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_scheduleFirstFrame_tags">
+        Tags
+        <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_scheduleFirstFrame_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_toReadableStream">
+        toReadableStream()
+        <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_toReadableStream" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">393</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Turns what the play* methods accept into a ReactPHP readable stream.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">toReadableStream</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$stream</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Stream\ReadableStreamInterface">ReadableStreamInterface</abbr>|null</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>A child process is read from its stdout, and its stderr is re-emitted on
+this client as <code class="prettyprint">stderr</code> events. A PHP stream resource is wrapped. Returns
+null for anything else.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$stream</span>
+                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>A stream resource, ReactPHP process or ReactPHP readable stream.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_toReadableStream_tags">
+        Tags
+        <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_toReadableStream_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\Stream\ReadableStreamInterface">ReadableStreamInterface</abbr>|null</span>
+            </section>
+
 </article>
             </section>
 
@@ -1327,7 +1561,10 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_unpause">unpause()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_readDCAOpus">readDCAOpus()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_readOggOpus">readOggOpus()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_rejectUnlessPlayable">rejectUnlessPlayable()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_reset">reset()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_scheduleFirstFrame">scheduleFirstFrame()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_toReadableStream">toReadableStream()</a></li>
                                     </ul>
             </li>
                     </ul>

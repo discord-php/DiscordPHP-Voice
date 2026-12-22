@@ -128,8 +128,6 @@
 
 <div class="phpdocumentor-label-line">
 
-    <div class="phpdocumentor-label phpdocumentor-label--success"><span>Final</span><span>Yes</span></div>
-
 
 </div>
 
@@ -178,17 +176,17 @@
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -protected">
-    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#constant_RESULT_SUCCESS">RESULT_SUCCESS</a>
-    <span>
-        &nbsp;: mixed&nbsp;= 0                            </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Discord-Voice-Dave-Runtime.html#constant_FFI_TYPEDEF_PRELUDE">FFI_TYPEDEF_PRELUDE</a>
     <span>
         &nbsp;: mixed&nbsp;= &lt;&lt;&lt;&#039;CDEF&#039; typedef unsigned char uint8_t; typede...                            </span>
 </dt>
 <dd>Platform-specific typedefs prepended to FFI definitions.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -protected">
+    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#constant_RESULT_SUCCESS">RESULT_SUCCESS</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 0                            </span>
+</dt>
 
     </dl>
 
@@ -266,6 +264,12 @@
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#property_lastDestroyError">$lastDestroyError</a>
+    <span>
+                        &nbsp;: string|null            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/Discord-Voice-Dave-Runtime.html#property_lastLoadError">$lastLoadError</a>
     <span>
                         &nbsp;: string|null            </span>
@@ -295,10 +299,23 @@
                         &nbsp;: null|callable(Array, string, array&lt;string|int, mixed&gt;): bool            </span>
 </dt>
 
-            <dt class="phpdocumentor-table-of-contents__entry -property -private">
-    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#property_lastDestroyError">$lastDestroyError</a>
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#property_recognizedUsers">$recognizedUsers</a>
     <span>
-                        &nbsp;: string|null            </span>
+                        &nbsp;: <abbr title="\WeakMap">WeakMap</abbr>&lt;<a href="classes/Discord-Voice-Dave-SessionHandle.html"><abbr title="\Discord\Voice\Dave\SessionHandle">SessionHandle</abbr></a>, array&lt;int, string&gt;&gt;|null            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#property_retiredFfi">$retiredFfi</a>
+    <span>
+                        &nbsp;: array&lt;int, <abbr title="\FFI">FFI</abbr>&gt;            </span>
+</dt>
+<dd>Bindings that {@see reset()} let go of, kept so the library stays loaded.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#property_statefulRecognizedUsers">$statefulRecognizedUsers</a>
+    <span>
+                        &nbsp;: bool            </span>
 </dt>
 
     </dl>
@@ -524,6 +541,27 @@
 <dd>Invokes libdave function `$method` on the FFI binding with `$arguments` (an indirection that keeps static analysers happy about the dynamic call).</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#method_deriveHeaderPath">deriveHeaderPath()</a>
+    <span>
+                                &nbsp;: string|null    </span>
+</dt>
+<dd>Derives the dave.h header path from a resolved library path.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#method_ffi">ffi()</a>
+    <span>
+                                &nbsp;: <abbr title="\FFI">FFI</abbr>|null    </span>
+</dt>
+<dd>The loaded {@see \FFI} binding (loading it on first call), or null when libdave is unavailable.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#method_isAbsolutePath">isAbsolutePath()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Whether `$path` is absolute (leading `/`, or a `C:\` / `C:/` drive prefix on Windows).</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Dave-Runtime.html#method_load">load()</a>
     <span>
                                 &nbsp;: void    </span>
@@ -550,47 +588,33 @@ discovering the library under `.cache/libdave/` or `DISCORDPHP_DAVE_LIBRARY`.</d
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#method_takeOutputBytes">takeOutputBytes()</a>
-    <span>
-                                &nbsp;: string|null    </span>
-</dt>
-<dd>Reads `$length` bytes from a libdave-allocated output buffer and frees it. Returns null when the buffer pointer is null.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -private">
-    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#method_deriveHeaderPath">deriveHeaderPath()</a>
-    <span>
-                                &nbsp;: string|null    </span>
-</dt>
-<dd>Derives the dave.h header path from a resolved library path.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -private">
-    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#method_ffi">ffi()</a>
-    <span>
-                                &nbsp;: <abbr title="\FFI">FFI</abbr>|null    </span>
-</dt>
-<dd>The loaded {@see \FFI} binding (loading it on first call), or null when libdave is unavailable.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -private">
-    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#method_isAbsolutePath">isAbsolutePath()</a>
-    <span>
-                                &nbsp;: bool    </span>
-</dt>
-<dd>Whether `$path` is absolute (leading `/`, or a `C:\` / `C:/` drive prefix on Windows).</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/Discord-Voice-Dave-Runtime.html#method_resolveDefaultLibraryPath">resolveDefaultLibraryPath()</a>
     <span>
                                 &nbsp;: string    </span>
 </dt>
 <dd>Resolves the default library path by probing known locations.</dd>
 
-            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Dave-Runtime.html#method_resolveDefinitions">resolveDefinitions()</a>
     <span>
                                 &nbsp;: string    </span>
 </dt>
 <dd>Resolves FFI C definitions from the dave.h header file co-located with
 the resolved library. Throws if the header cannot be found or parsed.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#method_synchronizeRecognizedUsers">synchronizeRecognizedUsers()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Synchronizes the current signaling roster before any MLS operation (libdave 1.3+).</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Dave-Runtime.html#method_takeOutputBytes">takeOutputBytes()</a>
+    <span>
+                                &nbsp;: string|null    </span>
+</dt>
+<dd>Reads `$length` bytes from a libdave-allocated output buffer and frees it. Returns null when the buffer pointer is null.</dd>
 
     </dl>
 
@@ -664,6 +688,46 @@ the resolved library. Throws if the header cannot be found or parsed.</dd>
         
     </article>
                     <article class="phpdocumentor-element -constant -protected ">
+    <h4 class="phpdocumentor-element__name" id="constant_FFI_TYPEDEF_PRELUDE">
+        FFI_TYPEDEF_PRELUDE
+        <a href="classes/Discord-Voice-Dave-Runtime.html#constant_FFI_TYPEDEF_PRELUDE" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">27</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Platform-specific typedefs prepended to FFI definitions.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">FFI_TYPEDEF_PRELUDE</span>
+    = <span class="phpdocumentor-signature__default-value">&lt;&lt;&lt;&#039;CDEF&#039;
+typedef unsigned char uint8_t;
+typedef unsigned short uint16_t;
+typedef unsigned int uint32_t;
+typedef unsigned long size_t;
+typedef unsigned long long uint64_t;
+typedef _Bool bool;
+CDEF</span>
+</code>
+
+
+        <section class="phpdocumentor-description"><p>PHP FFI::cdef() does not process C headers, so we provide these explicitly.</p>
+</section>
+
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -protected ">
     <h4 class="phpdocumentor-element__name" id="constant_RESULT_SUCCESS">
         RESULT_SUCCESS
         <a href="classes/Discord-Voice-Dave-Runtime.html#constant_RESULT_SUCCESS" class="headerlink"><i class="fas fa-link"></i></a>
@@ -688,46 +752,6 @@ the resolved library. Throws if the header cannot be found or parsed.</dd>
 
 
     
-    
-    
-
-        
-    </article>
-                    <article class="phpdocumentor-element -constant -private ">
-    <h4 class="phpdocumentor-element__name" id="constant_FFI_TYPEDEF_PRELUDE">
-        FFI_TYPEDEF_PRELUDE
-        <a href="classes/Discord-Voice-Dave-Runtime.html#constant_FFI_TYPEDEF_PRELUDE" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">27</span>
-
-    </aside>
-
-        <p class="phpdocumentor-summary">Platform-specific typedefs prepended to FFI definitions.</p>
-
-    
-    <code class="phpdocumentor-signature phpdocumentor-code ">
-    <span class="phpdocumentor-signature__visibility">private</span>
-        <span class="phpdocumentor-signature__type">mixed</span>
-    <span class="phpdocumentor-signature__name">FFI_TYPEDEF_PRELUDE</span>
-    = <span class="phpdocumentor-signature__default-value">&lt;&lt;&lt;&#039;CDEF&#039;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
-typedef unsigned long size_t;
-typedef unsigned long long uint64_t;
-typedef _Bool bool;
-CDEF</span>
-</code>
-
-
-        <section class="phpdocumentor-description"><p>PHP FFI::cdef() does not process C headers, so we provide these explicitly.</p>
-</section>
-
     
     
 
@@ -759,7 +783,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">109</span>
+    <span class="phpdocumentor-element-found-in__line">124</span>
 
     </aside>
 
@@ -796,7 +820,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">87</span>
+    <span class="phpdocumentor-element-found-in__line">102</span>
 
     </aside>
 
@@ -833,7 +857,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">77</span>
+    <span class="phpdocumentor-element-found-in__line">92</span>
 
     </aside>
 
@@ -870,7 +894,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">102</span>
+    <span class="phpdocumentor-element-found-in__line">117</span>
 
     </aside>
 
@@ -907,7 +931,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">97</span>
+    <span class="phpdocumentor-element-found-in__line">112</span>
 
     </aside>
 
@@ -944,7 +968,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">107</span>
+    <span class="phpdocumentor-element-found-in__line">122</span>
 
     </aside>
 
@@ -1018,7 +1042,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">57</span>
+    <span class="phpdocumentor-element-found-in__line">72</span>
 
     </aside>
 
@@ -1055,7 +1079,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">52</span>
+    <span class="phpdocumentor-element-found-in__line">67</span>
 
     </aside>
 
@@ -1092,7 +1116,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">82</span>
+    <span class="phpdocumentor-element-found-in__line">97</span>
 
     </aside>
 
@@ -1129,7 +1153,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">92</span>
+    <span class="phpdocumentor-element-found-in__line">107</span>
 
     </aside>
 
@@ -1139,6 +1163,43 @@ CDEF</span>
         <span class="phpdocumentor-signature__visibility">protected</span>
         <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">null|callable(<a href="classes/Discord-Voice-Dave-SessionHandle.html"><abbr title="\Discord\Voice\Dave\SessionHandle">SessionHandle</abbr></a>, string): Array</span>
     <span class="phpdocumentor-signature__name">$keyRatchetCallback</span>
+     = <span class="phpdocumentor-signature__default-value">null</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+            -static                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="property_lastDestroyError">
+        $lastDestroyError
+        <a href="classes/Discord-Voice-Dave-Runtime.html#property_lastDestroyError" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">62</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">string|null</span>
+    <span class="phpdocumentor-signature__name">$lastDestroyError</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
     
@@ -1166,7 +1227,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">45</span>
+    <span class="phpdocumentor-element-found-in__line">60</span>
 
     </aside>
 
@@ -1240,7 +1301,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">62</span>
+    <span class="phpdocumentor-element-found-in__line">77</span>
 
     </aside>
 
@@ -1277,7 +1338,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">67</span>
+    <span class="phpdocumentor-element-found-in__line">82</span>
 
     </aside>
 
@@ -1314,7 +1375,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">72</span>
+    <span class="phpdocumentor-element-found-in__line">87</span>
 
     </aside>
 
@@ -1338,12 +1399,12 @@ CDEF</span>
         class="
             phpdocumentor-element
             -property
-            -private
+            -protected
             -static                                                        "
 >
-    <h4 class="phpdocumentor-element__name" id="property_lastDestroyError">
-        $lastDestroyError
-        <a href="classes/Discord-Voice-Dave-Runtime.html#property_lastDestroyError" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="property_recognizedUsers">
+        $recognizedUsers
+        <a href="classes/Discord-Voice-Dave-Runtime.html#property_recognizedUsers" class="headerlink"><i class="fas fa-link"></i></a>
 
         <span class="phpdocumentor-element__modifiers">
                                             </span>
@@ -1351,17 +1412,95 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">47</span>
+    <span class="phpdocumentor-element-found-in__line">48</span>
 
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
-        <span class="phpdocumentor-signature__visibility">private</span>
-        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">string|null</span>
-    <span class="phpdocumentor-signature__name">$lastDestroyError</span>
+        <span class="phpdocumentor-signature__visibility">protected</span>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type"><abbr title="\WeakMap">WeakMap</abbr>&lt;<a href="classes/Discord-Voice-Dave-SessionHandle.html"><abbr title="\Discord\Voice\Dave\SessionHandle">SessionHandle</abbr></a>, array&lt;int, string&gt;&gt;|null</span>
+    <span class="phpdocumentor-signature__name">$recognizedUsers</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+            -static                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="property_retiredFfi">
+        $retiredFfi
+        <a href="classes/Discord-Voice-Dave-Runtime.html#property_retiredFfi" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">58</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Bindings that {@see reset()} let go of, kept so the library stays loaded.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">array&lt;int, <abbr title="\FFI">FFI</abbr>&gt;</span>
+    <span class="phpdocumentor-signature__name">$retiredFfi</span>
+     = <span class="phpdocumentor-signature__default-value">[]</span></code>
+
+        <section class="phpdocumentor-description"><p>Releasing the last FFI binding unloads libdave. A native handle that outlives a reset
+would then be freed through a fresh copy of the library, which crashes the process.</p>
+</section>
+
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+            -static                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="property_statefulRecognizedUsers">
+        $statefulRecognizedUsers
+        <a href="classes/Discord-Voice-Dave-Runtime.html#property_statefulRecognizedUsers" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">45</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">bool</span>
+    <span class="phpdocumentor-signature__name">$statefulRecognizedUsers</span>
+     = <span class="phpdocumentor-signature__default-value">false</span></code>
 
     
     
@@ -1393,7 +1532,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">260</span>
+    <span class="phpdocumentor-element-found-in__line">281</span>
 
     </aside>
 
@@ -1449,7 +1588,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">403</span>
+    <span class="phpdocumentor-element-found-in__line">424</span>
 
     </aside>
 
@@ -1511,7 +1650,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">189</span>
+    <span class="phpdocumentor-element-found-in__line">210</span>
 
     </aside>
 
@@ -1639,7 +1778,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">727</span>
+    <span class="phpdocumentor-element-found-in__line">779</span>
 
     </aside>
 
@@ -1695,7 +1834,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">704</span>
+    <span class="phpdocumentor-element-found-in__line">756</span>
 
     </aside>
 
@@ -1751,7 +1890,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">630</span>
+    <span class="phpdocumentor-element-found-in__line">682</span>
 
     </aside>
 
@@ -1807,7 +1946,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">611</span>
+    <span class="phpdocumentor-element-found-in__line">663</span>
 
     </aside>
 
@@ -1863,7 +2002,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">588</span>
+    <span class="phpdocumentor-element-found-in__line">640</span>
 
     </aside>
 
@@ -1902,7 +2041,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">569</span>
+    <span class="phpdocumentor-element-found-in__line">621</span>
 
     </aside>
 
@@ -1941,7 +2080,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">280</span>
+    <span class="phpdocumentor-element-found-in__line">301</span>
 
     </aside>
 
@@ -1990,7 +2129,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">240</span>
+    <span class="phpdocumentor-element-found-in__line">261</span>
 
     </aside>
 
@@ -2046,7 +2185,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">750</span>
+    <span class="phpdocumentor-element-found-in__line">802</span>
 
     </aside>
 
@@ -2102,7 +2241,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">806</span>
+    <span class="phpdocumentor-element-found-in__line">858</span>
 
     </aside>
 
@@ -2154,7 +2293,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">220</span>
+    <span class="phpdocumentor-element-found-in__line">241</span>
 
     </aside>
 
@@ -2210,7 +2349,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">649</span>
+    <span class="phpdocumentor-element-found-in__line">701</span>
 
     </aside>
 
@@ -2280,7 +2419,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">546</span>
+    <span class="phpdocumentor-element-found-in__line">598</span>
 
     </aside>
 
@@ -2336,7 +2475,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">148</span>
+    <span class="phpdocumentor-element-found-in__line">163</span>
 
     </aside>
 
@@ -2375,7 +2514,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">142</span>
+    <span class="phpdocumentor-element-found-in__line">157</span>
 
     </aside>
 
@@ -2414,7 +2553,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">521</span>
+    <span class="phpdocumentor-element-found-in__line">573</span>
 
     </aside>
 
@@ -2463,7 +2602,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">360</span>
+    <span class="phpdocumentor-element-found-in__line">381</span>
 
     </aside>
 
@@ -2512,7 +2651,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">303</span>
+    <span class="phpdocumentor-element-found-in__line">324</span>
 
     </aside>
 
@@ -2582,7 +2721,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">112</span>
+    <span class="phpdocumentor-element-found-in__line">127</span>
 
     </aside>
 
@@ -2621,7 +2760,7 @@ CDEF</span>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">963</span>
+    <span class="phpdocumentor-element-found-in__line">1016</span>
 
     </aside>
 
@@ -2673,7 +2812,7 @@ macro expansion, extern &quot;C&quot; blocks, and C doc comments.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">124</span>
+    <span class="phpdocumentor-element-found-in__line">139</span>
 
     </aside>
 
@@ -2712,7 +2851,7 @@ macro expansion, extern &quot;C&quot; blocks, and C doc comments.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">439</span>
+    <span class="phpdocumentor-element-found-in__line">463</span>
 
     </aside>
 
@@ -2720,7 +2859,7 @@ macro expansion, extern &quot;C&quot; blocks, and C doc comments.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">processCommit</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Discord-Voice-Dave-SessionHandle.html"><abbr title="\Discord\Voice\Dave\SessionHandle">SessionHandle</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$session</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$commit</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;|null</span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">processCommit</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Discord-Voice-Dave-SessionHandle.html"><abbr title="\Discord\Voice\Dave\SessionHandle">SessionHandle</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$session</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$commit</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;int, string&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$recognizedUserIds</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;|null</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2741,6 +2880,15 @@ macro expansion, extern &quot;C&quot; blocks, and C doc comments.</p>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$recognizedUserIds</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, string&gt;|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Current signaling roster, required by production callers for libdave 1.3 validation.</p>
+</section>
+
             </dd>
             </dl>
 
@@ -2768,7 +2916,7 @@ macro expansion, extern &quot;C&quot; blocks, and C doc comments.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">479</span>
+    <span class="phpdocumentor-element-found-in__line">506</span>
 
     </aside>
 
@@ -2830,7 +2978,7 @@ macro expansion, extern &quot;C&quot; blocks, and C doc comments.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">154</span>
+    <span class="phpdocumentor-element-found-in__line">169</span>
 
     </aside>
 
@@ -2865,7 +3013,7 @@ macro expansion, extern &quot;C&quot; blocks, and C doc comments.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">322</span>
+    <span class="phpdocumentor-element-found-in__line">343</span>
 
     </aside>
 
@@ -2914,7 +3062,7 @@ macro expansion, extern &quot;C&quot; blocks, and C doc comments.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">377</span>
+    <span class="phpdocumentor-element-found-in__line">398</span>
 
     </aside>
 
@@ -2970,7 +3118,7 @@ macro expansion, extern &quot;C&quot; blocks, and C doc comments.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">341</span>
+    <span class="phpdocumentor-element-found-in__line">362</span>
 
     </aside>
 
@@ -3026,7 +3174,7 @@ macro expansion, extern &quot;C&quot; blocks, and C doc comments.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1117</span>
+    <span class="phpdocumentor-element-found-in__line">1173</span>
 
     </aside>
 
@@ -3077,6 +3225,148 @@ macro expansion, extern &quot;C&quot; blocks, and C doc comments.</p>
             -protected
                                     -static                    "
 >
+    <h4 class="phpdocumentor-element__name" id="method_deriveHeaderPath">
+        deriveHeaderPath()
+        <a href="classes/Discord-Voice-Dave-Runtime.html#method_deriveHeaderPath" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">997</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Derives the dave.h header path from a resolved library path.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">deriveHeaderPath</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$libraryPath</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string|null</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Expected layout:
+Linux/macOS: {root}/.cache/libdave/lib/libdave.{so|dylib}
+Windows:     {root}/.cache/libdave/bin/libdave.dll
+Header:        {root}/.cache/libdave/include/dave/dave.h</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$libraryPath</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string|null</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_ffi">
+        ffi()
+        <a href="classes/Discord-Voice-Dave-Runtime.html#method_ffi" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1091</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The loaded {@see \FFI} binding (loading it on first call), or null when libdave is unavailable.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">ffi</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\FFI">FFI</abbr>|null</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\FFI">FFI</abbr>|null</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_isAbsolutePath">
+        isAbsolutePath()
+        <a href="classes/Discord-Voice-Dave-Runtime.html#method_isAbsolutePath" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">956</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Whether `$path` is absolute (leading `/`, or a `C:\` / `C:/` drive prefix on Windows).</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">isAbsolutePath</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$path</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$path</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                    -static                    "
+>
     <h4 class="phpdocumentor-element__name" id="method_load">
         load()
         <a href="classes/Discord-Voice-Dave-Runtime.html#method_load" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3085,7 +3375,7 @@ macro expansion, extern &quot;C&quot; blocks, and C doc comments.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">825</span>
+    <span class="phpdocumentor-element-found-in__line">877</span>
 
     </aside>
 
@@ -3123,7 +3413,7 @@ discovering the library under `.cache/libdave/` or `DISCORDPHP_DAVE_LIBRARY`.</p
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1045</span>
+    <span class="phpdocumentor-element-found-in__line">1101</span>
 
     </aside>
 
@@ -3171,7 +3461,7 @@ discovering the library under `.cache/libdave/` or `DISCORDPHP_DAVE_LIBRARY`.</p
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1091</span>
+    <span class="phpdocumentor-element-found-in__line">1147</span>
 
     </aside>
 
@@ -3209,7 +3499,7 @@ discovering the library under `.cache/libdave/` or `DISCORDPHP_DAVE_LIBRARY`.</p
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1064</span>
+    <span class="phpdocumentor-element-found-in__line">1120</span>
 
     </aside>
 
@@ -3249,204 +3539,6 @@ discovering the library under `.cache/libdave/` or `DISCORDPHP_DAVE_LIBRARY`.</p
             -protected
                                     -static                    "
 >
-    <h4 class="phpdocumentor-element__name" id="method_takeOutputBytes">
-        takeOutputBytes()
-        <a href="classes/Discord-Voice-Dave-Runtime.html#method_takeOutputBytes" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">1102</span>
-
-    </aside>
-
-        <p class="phpdocumentor-summary">Reads `$length` bytes from a libdave-allocated output buffer and frees it. Returns null when the buffer pointer is null.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">takeOutputBytes</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$buffer</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$length</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string|null</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$buffer</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$length</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">string|null</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -private
-                                    -static                    "
->
-    <h4 class="phpdocumentor-element__name" id="method_deriveHeaderPath">
-        deriveHeaderPath()
-        <a href="classes/Discord-Voice-Dave-Runtime.html#method_deriveHeaderPath" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">944</span>
-
-    </aside>
-
-        <p class="phpdocumentor-summary">Derives the dave.h header path from a resolved library path.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">deriveHeaderPath</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$libraryPath</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string|null</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-        <section class="phpdocumentor-description"><p>Expected layout:
-Linux/macOS: {root}/.cache/libdave/lib/libdave.{so|dylib}
-Windows:     {root}/.cache/libdave/bin/libdave.dll
-Header:        {root}/.cache/libdave/include/dave/dave.h</p>
-</section>
-
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$libraryPath</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">string|null</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -private
-                                    -static                    "
->
-    <h4 class="phpdocumentor-element__name" id="method_ffi">
-        ffi()
-        <a href="classes/Discord-Voice-Dave-Runtime.html#method_ffi" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">1035</span>
-
-    </aside>
-
-        <p class="phpdocumentor-summary">The loaded {@see \FFI} binding (loading it on first call), or null when libdave is unavailable.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">ffi</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\FFI">FFI</abbr>|null</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-    
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\FFI">FFI</abbr>|null</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -private
-                                    -static                    "
->
-    <h4 class="phpdocumentor-element__name" id="method_isAbsolutePath">
-        isAbsolutePath()
-        <a href="classes/Discord-Voice-Dave-Runtime.html#method_isAbsolutePath" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">903</span>
-
-    </aside>
-
-        <p class="phpdocumentor-summary">Whether `$path` is absolute (leading `/`, or a `C:\` / `C:/` drive prefix on Windows).</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">isAbsolutePath</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$path</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$path</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">bool</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -private
-                                    -static                    "
->
     <h4 class="phpdocumentor-element__name" id="method_resolveDefaultLibraryPath">
         resolveDefaultLibraryPath()
         <a href="classes/Discord-Voice-Dave-Runtime.html#method_resolveDefaultLibraryPath" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3455,14 +3547,14 @@ Header:        {root}/.cache/libdave/include/dave/dave.h</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">876</span>
+    <span class="phpdocumentor-element-found-in__line">929</span>
 
     </aside>
 
         <p class="phpdocumentor-summary">Resolves the default library path by probing known locations.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
+    <span class="phpdocumentor-signature__visibility">protected</span>
             <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">resolveDefaultLibraryPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     <div class="phpdocumentor-label-line">
@@ -3505,7 +3597,7 @@ Header:        {root}/.cache/libdave/include/dave/dave.h</p>
                     <article
         class="phpdocumentor-element
             -method
-            -private
+            -protected
                                     -static                    "
 >
     <h4 class="phpdocumentor-element__name" id="method_resolveDefinitions">
@@ -3516,7 +3608,7 @@ Header:        {root}/.cache/libdave/include/dave/dave.h</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">914</span>
+    <span class="phpdocumentor-element-found-in__line">967</span>
 
     </aside>
 
@@ -3524,7 +3616,7 @@ Header:        {root}/.cache/libdave/include/dave/dave.h</p>
 the resolved library. Throws if the header cannot be found or parsed.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
+    <span class="phpdocumentor-signature__visibility">protected</span>
             <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">resolveDefinitions</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$libraryPath</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     <div class="phpdocumentor-label-line">
@@ -3552,6 +3644,121 @@ the resolved library. Throws if the header cannot be found or parsed.</p>
             </section>
 
 </article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_synchronizeRecognizedUsers">
+        synchronizeRecognizedUsers()
+        <a href="classes/Discord-Voice-Dave-Runtime.html#method_synchronizeRecognizedUsers" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">553</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Synchronizes the current signaling roster before any MLS operation (libdave 1.3+).</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">synchronizeRecognizedUsers</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\FFI">FFI</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$ffi</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Discord-Voice-Dave-SessionHandle.html"><abbr title="\Discord\Voice\Dave\SessionHandle">SessionHandle</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$session</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;int, string&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$userIds</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$ffi</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\FFI">FFI</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$session</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Discord-Voice-Dave-SessionHandle.html"><abbr title="\Discord\Voice\Dave\SessionHandle">SessionHandle</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$userIds</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, string&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_takeOutputBytes">
+        takeOutputBytes()
+        <a href="classes/Discord-Voice-Dave-Runtime.html#method_takeOutputBytes" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Dave/Runtime.php"><a href="files/src-discord-voice-dave-runtime.html"><abbr title="src/Discord/Voice/Dave/Runtime.php">Runtime.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1158</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Reads `$length` bytes from a libdave-allocated output buffer and frees it. Returns null when the buffer pointer is null.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">takeOutputBytes</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$buffer</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$length</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string|null</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$buffer</span>
+                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$length</span>
+                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string|null</span>
+            </section>
+
+</article>
             </section>
 
         
@@ -3576,8 +3783,8 @@ the resolved library. Throws if the header cannot be found or parsed.</p>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#constant_CODEC_OPUS">CODEC_OPUS</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#constant_MEDIA_TYPE_AUDIO">MEDIA_TYPE_AUDIO</a></li>
-                                                    <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#constant_RESULT_SUCCESS">RESULT_SUCCESS</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#constant_FFI_TYPEDEF_PRELUDE">FFI_TYPEDEF_PRELUDE</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#constant_RESULT_SUCCESS">RESULT_SUCCESS</a></li>
                                             </ul>
                 </li>
             
@@ -3595,12 +3802,15 @@ the resolved library. Throws if the header cannot be found or parsed.</p>
                                                     <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_frameEncryptor">$frameEncryptor</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_keyPackageCallback">$keyPackageCallback</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_keyRatchetCallback">$keyRatchetCallback</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_lastDestroyError">$lastDestroyError</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_lastLoadError">$lastLoadError</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_loaded">$loaded</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_mlsCommitWelcomeBuilder">$mlsCommitWelcomeBuilder</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_processCommitCallback">$processCommitCallback</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_processWelcomeCallback">$processWelcomeCallback</a></li>
-                                                    <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_lastDestroyError">$lastDestroyError</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_recognizedUsers">$recognizedUsers</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_retiredFfi">$retiredFfi</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#property_statefulRecognizedUsers">$statefulRecognizedUsers</a></li>
                                             </ul>
                 </li>
             
@@ -3638,16 +3848,17 @@ the resolved library. Throws if the header cannot be found or parsed.</p>
                                             <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_setExternalSender">setExternalSender()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_setSessionProtocolVersion">setSessionProtocolVersion()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_call">call()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_deriveHeaderPath">deriveHeaderPath()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_ffi">ffi()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_isAbsolutePath">isAbsolutePath()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_load">load()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_makeBytePointer">makeBytePointer()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_makeOutputByteBuffer">makeOutputByteBuffer()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_makeStringPointerArray">makeStringPointerArray()</a></li>
-                                            <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_takeOutputBytes">takeOutputBytes()</a></li>
-                                            <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_deriveHeaderPath">deriveHeaderPath()</a></li>
-                                            <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_ffi">ffi()</a></li>
-                                            <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_isAbsolutePath">isAbsolutePath()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_resolveDefaultLibraryPath">resolveDefaultLibraryPath()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_resolveDefinitions">resolveDefinitions()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_synchronizeRecognizedUsers">synchronizeRecognizedUsers()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Dave-Runtime.html#method_takeOutputBytes">takeOutputBytes()</a></li>
                                     </ul>
             </li>
                     </ul>

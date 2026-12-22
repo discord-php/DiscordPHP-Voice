@@ -208,6 +208,20 @@
 </dt>
 <dd>Transmission of context audio for video, no speaking indicator.</dd>
 
+            <dt class="phpdocumentor-table-of-contents__entry -constant -protected">
+    <a class="" href="classes/Discord-Voice-VoiceClient.html#constant_ALLOWED_URL_SCHEMES">ALLOWED_URL_SCHEMES</a>
+    <span>
+        &nbsp;: mixed&nbsp;= [&#039;https&#039;]                            </span>
+</dt>
+<dd>Allowed URL schemes for playFile().</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -protected">
+    <a class="" href="classes/Discord-Voice-VoiceClient.html#constant_MAX_DECODERS">MAX_DECODERS</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 25                            </span>
+</dt>
+<dd>Maximum number of concurrent voice decoders to prevent resource exhaustion.</dd>
+
     </dl>
 
 
@@ -482,6 +496,13 @@
 decoder so inter-frame codec state is never shared or reset between users.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-VoiceClient.html#property_mediaCrypto">$mediaCrypto</a>
+    <span>
+                        &nbsp;: <a href="classes/Discord-Voice-Dave-MediaCryptoService.html"><abbr title="\Discord\Voice\Dave\MediaCryptoService">MediaCryptoService</abbr></a>|null            </span>
+</dt>
+<dd>DAVE media-layer crypto service (lazy-initialized on first use).</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/Discord-Voice-VoiceClient.html#property_recordingFormat">$recordingFormat</a>
     <span>
                         &nbsp;: <a href="classes/Discord-Voice-Recording-RecordingFormat.html"><abbr title="\Discord\Voice\Recording\RecordingFormat">RecordingFormat</abbr></a>|null            </span>
@@ -633,6 +654,27 @@ with RecordingFormat::WAV and an output path callback).</dd>
 <dd>The current playback volume expressed in decibels.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getDiscord">getDiscord()</a>
+    <span>
+                                &nbsp;: <abbr title="\Discord\Discord">Discord</abbr>    </span>
+</dt>
+<dd>The DiscordPHP client this object works for.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLogger">getLogger()</a>
+    <span>
+                                &nbsp;: <abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>    </span>
+</dt>
+<dd>The PSR-3 logger of the DiscordPHP client.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLoop">getLoop()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\EventLoop\LoopInterface">LoopInterface</abbr>    </span>
+</dt>
+<dd>The ReactPHP event loop of the DiscordPHP client.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_getReceiveStream">getReceiveStream()</a>
     <span>
                                 &nbsp;: <a href="classes/Discord-Voice-ReceiveStream.html"><abbr title="\Discord\Voice\ReceiveStream">ReceiveStream</abbr></a>|null    </span>
@@ -766,6 +808,13 @@ with RecordingFormat::WAV and an output path callback).</dd>
 <dd>Sets the Opus decoder.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_setMediaSinkWants">setMediaSinkWants()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Chooses whose voice data the voice server sends this client (Media Sink Wants).</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Discord-Voice-VoiceClient.html#method_setMuteDeaf">setMuteDeaf()</a>
     <span>
                                 &nbsp;: void    </span>
@@ -822,11 +871,26 @@ with RecordingFormat::WAV and an output path callback).</dd>
 <dd>Unpauses the current sound.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_checkMediaSinkWant">checkMediaSinkWant()</a>
+    <span>
+                                &nbsp;: int    </span>
+</dt>
+<dd>Checks a Media Sink Wants value is from 0 to 100.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_createDecoder">createDecoder()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
 <dd>Creates and initializes a decoder process for the given stream session.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-VoiceClient.html#method_getMediaCrypto">getMediaCrypto()</a>
+    <span>
+                                &nbsp;: <a href="classes/Discord-Voice-Dave-MediaCryptoService.html"><abbr title="\Discord\Voice\Dave\MediaCryptoService">MediaCryptoService</abbr></a>    </span>
+</dt>
+<dd>The DAVE media-layer crypto service, created on first use from the voice
+gateway&#039;s DAVE state. Callers must check that `$this-&gt;udp-&gt;ws` is set.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-VoiceClient.html#method_mainSend">mainSend()</a>
@@ -843,6 +907,14 @@ with RecordingFormat::WAV and an output path callback).</dd>
 <dd>Monitor a process for exit and trigger callbacks when it exits.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-VoiceClient.html#method_normalizeEndpoint">normalizeEndpoint()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Strips the default `:80` / `:443` port from a voice server endpoint, which
+the voice gateway URL must not carry.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_readDCAOpus">readDCAOpus()</a>
     <span>
                                 &nbsp;: void    </span>
@@ -857,6 +929,14 @@ with RecordingFormat::WAV and an output path callback).</dd>
 <dd>Reads Ogg Opus packets and sends them to the voice server.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_rejectUnlessPlayable">rejectUnlessPlayable()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>|null    </span>
+</dt>
+<dd>Returns a rejected promise when playback cannot start: the client is not
+ready yet, or audio is already playing. Returns null when it can start.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_removeDecoder">removeDecoder()</a>
     <span>
                                 &nbsp;: void    </span>
@@ -869,6 +949,28 @@ with RecordingFormat::WAV and an output path callback).</dd>
                                 &nbsp;: void    </span>
 </dt>
 <dd>Resets the voice client.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-VoiceClient.html#method_resolveDaveRemoteUserId">resolveDaveRemoteUserId()</a>
+    <span>
+                                &nbsp;: string|null    </span>
+</dt>
+<dd>Maps `$packet`&#039;s SSRC to a known remote user id, or null when the SSRC is not yet mapped.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_scheduleFirstFrame">scheduleFirstFrame()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Starts the playback clock and sends the first frame after half a second,
+which gives the buffer time to fill.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_toReadableStream">toReadableStream()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\Stream\ReadableStreamInterface">ReadableStreamInterface</abbr>|null    </span>
+</dt>
+<dd>Turns what the play* methods accept into a ReactPHP readable stream.</dd>
 
     </dl>
 
@@ -891,7 +993,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">64</span>
+    <span class="phpdocumentor-element-found-in__line">65</span>
 
     </aside>
 
@@ -922,7 +1024,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">62</span>
+    <span class="phpdocumentor-element-found-in__line">63</span>
 
     </aside>
 
@@ -953,7 +1055,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">68</span>
+    <span class="phpdocumentor-element-found-in__line">69</span>
 
     </aside>
 
@@ -984,7 +1086,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">66</span>
+    <span class="phpdocumentor-element-found-in__line">67</span>
 
     </aside>
 
@@ -996,6 +1098,68 @@ with RecordingFormat::WAV and an output path callback).</dd>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">SOUNDSHARE</span>
     = <span class="phpdocumentor-signature__default-value">1 &lt;&lt; 1</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -protected ">
+    <h4 class="phpdocumentor-element__name" id="constant_ALLOWED_URL_SCHEMES">
+        ALLOWED_URL_SCHEMES
+        <a href="classes/Discord-Voice-VoiceClient.html#constant_ALLOWED_URL_SCHEMES" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">74</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Allowed URL schemes for playFile().</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">ALLOWED_URL_SCHEMES</span>
+    = <span class="phpdocumentor-signature__default-value">[&#039;https&#039;]</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -protected ">
+    <h4 class="phpdocumentor-element__name" id="constant_MAX_DECODERS">
+        MAX_DECODERS
+        <a href="classes/Discord-Voice-VoiceClient.html#constant_MAX_DECODERS" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">79</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Maximum number of concurrent voice decoders to prevent resource exhaustion.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">MAX_DECODERS</span>
+    = <span class="phpdocumentor-signature__default-value">25</span>
 </code>
 
 
@@ -1031,7 +1195,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">293</span>
+    <span class="phpdocumentor-element-found-in__line">294</span>
 
     </aside>
 
@@ -1071,7 +1235,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">410</span>
+    <span class="phpdocumentor-element-found-in__line">411</span>
 
     </aside>
 
@@ -1108,7 +1272,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">300</span>
+    <span class="phpdocumentor-element-found-in__line">301</span>
 
     </aside>
 
@@ -1146,7 +1310,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">412</span>
+    <span class="phpdocumentor-element-found-in__line">413</span>
 
     </aside>
 
@@ -1183,7 +1347,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">413</span>
+    <span class="phpdocumentor-element-found-in__line">414</span>
 
     </aside>
 
@@ -1220,7 +1384,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">409</span>
+    <span class="phpdocumentor-element-found-in__line">410</span>
 
     </aside>
 
@@ -1257,7 +1421,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">279</span>
+    <span class="phpdocumentor-element-found-in__line">280</span>
 
     </aside>
 
@@ -1295,7 +1459,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">121</span>
+    <span class="phpdocumentor-element-found-in__line">122</span>
 
     </aside>
 
@@ -1335,7 +1499,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">198</span>
+    <span class="phpdocumentor-element-found-in__line">199</span>
 
     </aside>
 
@@ -1375,7 +1539,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">135</span>
+    <span class="phpdocumentor-element-found-in__line">136</span>
 
     </aside>
 
@@ -1415,7 +1579,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">128</span>
+    <span class="phpdocumentor-element-found-in__line">129</span>
 
     </aside>
 
@@ -1455,7 +1619,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">416</span>
+    <span class="phpdocumentor-element-found-in__line">417</span>
 
     </aside>
 
@@ -1492,7 +1656,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">305</span>
+    <span class="phpdocumentor-element-found-in__line">306</span>
 
     </aside>
 
@@ -1529,7 +1693,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">414</span>
+    <span class="phpdocumentor-element-found-in__line">415</span>
 
     </aside>
 
@@ -1566,7 +1730,7 @@ with RecordingFormat::WAV and an output path callback).</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">158</span>
+    <span class="phpdocumentor-element-found-in__line">159</span>
 
     </aside>
 
@@ -1607,7 +1771,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">106</span>
+    <span class="phpdocumentor-element-found-in__line">107</span>
 
     </aside>
 
@@ -1647,7 +1811,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">177</span>
+    <span class="phpdocumentor-element-found-in__line">178</span>
 
     </aside>
 
@@ -1685,7 +1849,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">286</span>
+    <span class="phpdocumentor-element-found-in__line">287</span>
 
     </aside>
 
@@ -1725,7 +1889,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">85</span>
+    <span class="phpdocumentor-element-found-in__line">86</span>
 
     </aside>
 
@@ -1765,7 +1929,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">235</span>
+    <span class="phpdocumentor-element-found-in__line">236</span>
 
     </aside>
 
@@ -1805,7 +1969,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">228</span>
+    <span class="phpdocumentor-element-found-in__line">229</span>
 
     </aside>
 
@@ -1852,7 +2016,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">265</span>
+    <span class="phpdocumentor-element-found-in__line">266</span>
 
     </aside>
 
@@ -1892,7 +2056,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">184</span>
+    <span class="phpdocumentor-element-found-in__line">185</span>
 
     </aside>
 
@@ -1932,7 +2096,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">149</span>
+    <span class="phpdocumentor-element-found-in__line">150</span>
 
     </aside>
 
@@ -1972,7 +2136,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">170</span>
+    <span class="phpdocumentor-element-found-in__line">171</span>
 
     </aside>
 
@@ -2009,7 +2173,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">142</span>
+    <span class="phpdocumentor-element-found-in__line">143</span>
 
     </aside>
 
@@ -2049,7 +2213,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">191</span>
+    <span class="phpdocumentor-element-found-in__line">192</span>
 
     </aside>
 
@@ -2089,7 +2253,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">319</span>
+    <span class="phpdocumentor-element-found-in__line">320</span>
 
     </aside>
 
@@ -2127,7 +2291,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">165</span>
+    <span class="phpdocumentor-element-found-in__line">166</span>
 
     </aside>
 
@@ -2167,7 +2331,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">99</span>
+    <span class="phpdocumentor-element-found-in__line">100</span>
 
     </aside>
 
@@ -2205,7 +2369,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">272</span>
+    <span class="phpdocumentor-element-found-in__line">273</span>
 
     </aside>
 
@@ -2245,7 +2409,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">312</span>
+    <span class="phpdocumentor-element-found-in__line">313</span>
 
     </aside>
 
@@ -2285,7 +2449,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">411</span>
+    <span class="phpdocumentor-element-found-in__line">412</span>
 
     </aside>
 
@@ -2322,7 +2486,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">219</span>
+    <span class="phpdocumentor-element-found-in__line">220</span>
 
     </aside>
 
@@ -2362,7 +2526,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">92</span>
+    <span class="phpdocumentor-element-found-in__line">93</span>
 
     </aside>
 
@@ -2402,7 +2566,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">251</span>
+    <span class="phpdocumentor-element-found-in__line">252</span>
 
     </aside>
 
@@ -2444,7 +2608,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">258</span>
+    <span class="phpdocumentor-element-found-in__line">259</span>
 
     </aside>
 
@@ -2484,7 +2648,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">415</span>
+    <span class="phpdocumentor-element-found-in__line">416</span>
 
     </aside>
 
@@ -2521,7 +2685,7 @@ a sequence rollover (~21 min at 50 pkt/s).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">114</span>
+    <span class="phpdocumentor-element-found-in__line">115</span>
 
     </aside>
 
@@ -2550,6 +2714,44 @@ decoder so inter-frame codec state is never shared or reset between users.</p>
             -protected
                                                                     "
 >
+    <h4 class="phpdocumentor-element__name" id="property_mediaCrypto">
+        $mediaCrypto
+        <a href="classes/Discord-Voice-VoiceClient.html#property_mediaCrypto" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">376</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">DAVE media-layer crypto service (lazy-initialized on first use).</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type"><a href="classes/Discord-Voice-Dave-MediaCryptoService.html"><abbr title="\Discord\Voice\Dave\MediaCryptoService">MediaCryptoService</abbr></a>|null</span>
+    <span class="phpdocumentor-signature__name">$mediaCrypto</span>
+     = <span class="phpdocumentor-signature__default-value">null</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
     <h4 class="phpdocumentor-element__name" id="property_recordingFormat">
         $recordingFormat
         <a href="classes/Discord-Voice-VoiceClient.html#property_recordingFormat" class="headerlink"><i class="fas fa-link"></i></a>
@@ -2560,7 +2762,7 @@ decoder so inter-frame codec state is never shared or reset between users.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">362</span>
+    <span class="phpdocumentor-element-found-in__line">363</span>
 
     </aside>
 
@@ -2598,7 +2800,7 @@ decoder so inter-frame codec state is never shared or reset between users.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">370</span>
+    <span class="phpdocumentor-element-found-in__line">371</span>
 
     </aside>
 
@@ -2637,7 +2839,7 @@ set when record() is called with a non-null $outputPath.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">357</span>
+    <span class="phpdocumentor-element-found-in__line">358</span>
 
     </aside>
 
@@ -2676,7 +2878,7 @@ is called with RecordingFormat::PCM and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">349</span>
+    <span class="phpdocumentor-element-found-in__line">350</span>
 
     </aside>
 
@@ -2715,7 +2917,7 @@ is called with RecordingFormat::OGG and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">341</span>
+    <span class="phpdocumentor-element-found-in__line">342</span>
 
     </aside>
 
@@ -2754,7 +2956,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">417</span>
+    <span class="phpdocumentor-element-found-in__line">418</span>
 
     </aside>
 
@@ -2791,7 +2993,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">333</span>
+    <span class="phpdocumentor-element-found-in__line">334</span>
 
     </aside>
 
@@ -2829,7 +3031,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">326</span>
+    <span class="phpdocumentor-element-found-in__line">327</span>
 
     </aside>
 
@@ -2869,7 +3071,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">205</span>
+    <span class="phpdocumentor-element-found-in__line">206</span>
 
     </aside>
 
@@ -2909,7 +3111,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">212</span>
+    <span class="phpdocumentor-element-found-in__line">213</span>
 
     </aside>
 
@@ -2947,7 +3149,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">242</span>
+    <span class="phpdocumentor-element-found-in__line">243</span>
 
     </aside>
 
@@ -2992,7 +3194,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">408</span>
+    <span class="phpdocumentor-element-found-in__line">409</span>
 
     </aside>
 
@@ -3118,7 +3320,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">382</span>
+    <span class="phpdocumentor-element-found-in__line">383</span>
 
     </aside>
 
@@ -3163,7 +3365,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">761</span>
+    <span class="phpdocumentor-element-found-in__line">760</span>
 
     </aside>
 
@@ -3202,7 +3404,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">466</span>
+    <span class="phpdocumentor-element-found-in__line">467</span>
 
     </aside>
 
@@ -3258,7 +3460,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">582</span>
+    <span class="phpdocumentor-element-found-in__line">567</span>
 
     </aside>
 
@@ -3307,7 +3509,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">708</span>
+    <span class="phpdocumentor-element-found-in__line">691</span>
 
     </aside>
 
@@ -3363,7 +3565,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">526</span>
+    <span class="phpdocumentor-element-found-in__line">519</span>
 
     </aside>
 
@@ -3402,7 +3604,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">694</span>
+    <span class="phpdocumentor-element-found-in__line">679</span>
 
     </aside>
 
@@ -3451,7 +3653,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">620</span>
+    <span class="phpdocumentor-element-found-in__line">600</span>
 
     </aside>
 
@@ -3484,6 +3686,123 @@ with RecordingFormat::WAV and an output path callback).</p>
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_getDiscord">
+        getDiscord()
+        <a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getDiscord" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/InteractsWithDiscord.php"><a href="files/src-discord-voice-concerns-interactswithdiscord.html"><abbr title="src/Discord/Voice/Concerns/InteractsWithDiscord.php">InteractsWithDiscord.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">38</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The DiscordPHP client this object works for.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">getDiscord</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Discord\Discord">Discord</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\Discord\Discord">Discord</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getLogger">
+        getLogger()
+        <a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLogger" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/InteractsWithDiscord.php"><a href="files/src-discord-voice-concerns-interactswithdiscord.html"><abbr title="src/Discord/Voice/Concerns/InteractsWithDiscord.php">InteractsWithDiscord.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">46</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The PSR-3 logger of the DiscordPHP client.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">getLogger</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getLoop">
+        getLoop()
+        <a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLoop" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/InteractsWithDiscord.php"><a href="files/src-discord-voice-concerns-interactswithdiscord.html"><abbr title="src/Discord/Voice/Concerns/InteractsWithDiscord.php">InteractsWithDiscord.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">54</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The ReactPHP event loop of the DiscordPHP client.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">getLoop</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\EventLoop\LoopInterface">LoopInterface</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\EventLoop\LoopInterface">LoopInterface</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_getReceiveStream">
         getReceiveStream()
         <a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_getReceiveStream" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3492,7 +3811,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">101</span>
+    <span class="phpdocumentor-element-found-in__line">103</span>
 
     </aside>
 
@@ -3543,7 +3862,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">89</span>
+    <span class="phpdocumentor-element-found-in__line">91</span>
 
     </aside>
 
@@ -3601,7 +3920,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">138</span>
+    <span class="phpdocumentor-element-found-in__line">199</span>
 
     </aside>
 
@@ -3648,7 +3967,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">668</span>
+    <span class="phpdocumentor-element-found-in__line">653</span>
 
     </aside>
 
@@ -3695,7 +4014,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">648</span>
+    <span class="phpdocumentor-element-found-in__line">633</span>
 
     </aside>
 
@@ -3758,7 +4077,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">732</span>
+    <span class="phpdocumentor-element-found-in__line">731</span>
 
     </aside>
 
@@ -3801,7 +4120,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">44</span>
+    <span class="phpdocumentor-element-found-in__line">46</span>
 
     </aside>
 
@@ -3856,7 +4175,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">751</span>
+    <span class="phpdocumentor-element-found-in__line">750</span>
 
     </aside>
 
@@ -3895,7 +4214,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">564</span>
+    <span class="phpdocumentor-element-found-in__line">544</span>
 
     </aside>
 
@@ -3944,7 +4263,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">341</span>
+    <span class="phpdocumentor-element-found-in__line">276</span>
 
     </aside>
 
@@ -4017,7 +4336,7 @@ with RecordingFormat::WAV and an output path callback).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">58</span>
+    <span class="phpdocumentor-element-found-in__line">60</span>
 
     </aside>
 
@@ -4099,7 +4418,7 @@ because ffmpeg cannot auto-detect the format — use <abbr title="\Discord\Voice
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">217</span>
+    <span class="phpdocumentor-element-found-in__line">180</span>
 
     </aside>
 
@@ -4167,7 +4486,7 @@ because ffmpeg cannot auto-detect the format — use <abbr title="\Discord\Voice
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">189</span>
+    <span class="phpdocumentor-element-found-in__line">158</span>
 
     </aside>
 
@@ -4262,7 +4581,7 @@ as raw signed 16-bit little-endian PCM (e.g. recordings produced by
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">136</span>
+    <span class="phpdocumentor-element-found-in__line">119</span>
 
     </aside>
 
@@ -4444,7 +4763,7 @@ Required for WAV and OGG formats. Optional for PCM
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">544</span>
+    <span class="phpdocumentor-element-found-in__line">524</span>
 
     </aside>
 
@@ -4509,7 +4828,7 @@ Required for WAV and OGG formats. Optional for PCM
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">502</span>
+    <span class="phpdocumentor-element-found-in__line">482</span>
 
     </aside>
 
@@ -4574,7 +4893,7 @@ Required for WAV and OGG formats. Optional for PCM
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">805</span>
+    <span class="phpdocumentor-element-found-in__line">804</span>
 
     </aside>
 
@@ -4624,7 +4943,7 @@ Required for WAV and OGG formats. Optional for PCM
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">824</span>
+    <span class="phpdocumentor-element-found-in__line">823</span>
 
     </aside>
 
@@ -4663,6 +4982,105 @@ Required for WAV and OGG formats. Optional for PCM
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_setMediaSinkWants">
+        setMediaSinkWants()
+        <a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_setMediaSinkWants" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">157</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Chooses whose voice data the voice server sends this client (Media Sink Wants).</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">setMediaSinkWants</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$wants</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$any</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">100</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Maps the SSRC of other users to a value from 0 to 100: 0 means their packets are not sent,
+100 means they are. Values in between only lower video quality and do nothing for audio.
+<code class="prettyprint">$any</code> applies to every SSRC not in <code class="prettyprint">$wants</code>. Each call replaces the previous one, so pass
+every SSRC you want a value for. A user's SSRC comes from their speaking events
+(<abbr title="\Discord\Voice\Concerns\getReceiveStream()">getReceiveStream()</abbr>, the <code class="prettyprint">speaking</code> event).</p>
+<p>For example, <code class="prettyprint">setMediaSinkWants([2 =&gt; 0])</code> stops receiving SSRC 2, and
+<code class="prettyprint">setMediaSinkWants([2 =&gt; 100], 0)</code> receives only SSRC 2. <code class="prettyprint">setMediaSinkWants()</code> receives everyone again.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$wants</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, int&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>SSRC =&gt; value from 0 to 100.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$any</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">100</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The value for every other SSRC, from 0 to 100.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_setMediaSinkWants_tags">
+        Tags
+        <a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_setMediaSinkWants_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">link</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                        <a class="phpdocumentor-tag-link" href="https://docs.discord.com/developers/topics/voice-connections#media-sink-wants"> https://docs.discord.com/developers/topics/voice-connections#media-sink-wants </a>
+                                    </dd>
+                                <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
+                                                                                        <section class="phpdocumentor-description"><p>The voice client is not ready.</p>
+</section>
+
+                                    </dd>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><abbr title="\InvalidArgumentException">InvalidArgumentException</abbr></span>
+                                                                                        <section class="phpdocumentor-description"><p>A key is not an SSRC or a value is outside 0 to 100.</p>
+</section>
+
+                                    </dd>
+                                <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_setMuteDeaf">
         setMuteDeaf()
         <a href="classes/Discord-Voice-VoiceClient.html#method_setMuteDeaf" class="headerlink"><i class="fas fa-link"></i></a>
@@ -4671,7 +5089,7 @@ Required for WAV and OGG formats. Optional for PCM
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">551</span>
+    <span class="phpdocumentor-element-found-in__line">544</span>
 
     </aside>
 
@@ -4741,7 +5159,7 @@ Required for WAV and OGG formats. Optional for PCM
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">472</span>
+    <span class="phpdocumentor-element-found-in__line">452</span>
 
     </aside>
 
@@ -4802,7 +5220,7 @@ Required for WAV and OGG formats. Optional for PCM
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">523</span>
+    <span class="phpdocumentor-element-found-in__line">503</span>
 
     </aside>
 
@@ -4867,7 +5285,7 @@ Required for WAV and OGG formats. Optional for PCM
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">447</span>
+    <span class="phpdocumentor-element-found-in__line">448</span>
 
     </aside>
 
@@ -4906,7 +5324,7 @@ Required for WAV and OGG formats. Optional for PCM
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">602</span>
+    <span class="phpdocumentor-element-found-in__line">582</span>
 
     </aside>
 
@@ -5009,7 +5427,7 @@ and clears all receive-stream, decoder and speaking state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">495</span>
+    <span class="phpdocumentor-element-found-in__line">496</span>
 
     </aside>
 
@@ -5074,7 +5492,7 @@ and clears all receive-stream, decoder and speaking state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">583</span>
+    <span class="phpdocumentor-element-found-in__line">563</span>
 
     </aside>
 
@@ -5115,6 +5533,69 @@ and clears all receive-stream, decoder and speaking state.</p>
             -protected
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_checkMediaSinkWant">
+        checkMediaSinkWant()
+        <a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_checkMediaSinkWant" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">185</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Checks a Media Sink Wants value is from 0 to 100.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">checkMediaSinkWant</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$value</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$value</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_checkMediaSinkWant_tags">
+        Tags
+        <a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_checkMediaSinkWant_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><abbr title="\InvalidArgumentException">InvalidArgumentException</abbr></span>
+                                                                                    
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_createDecoder">
         createDecoder()
         <a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_createDecoder" class="headerlink"><i class="fas fa-link"></i></a>
@@ -5123,7 +5604,7 @@ and clears all receive-stream, decoder and speaking state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">274</span>
+    <span class="phpdocumentor-element-found-in__line">335</span>
 
     </aside>
 
@@ -5162,6 +5643,46 @@ and clears all receive-stream, decoder and speaking state.</p>
             -protected
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_getMediaCrypto">
+        getMediaCrypto()
+        <a href="classes/Discord-Voice-VoiceClient.html#method_getMediaCrypto" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">706</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The DAVE media-layer crypto service, created on first use from the voice
+gateway&#039;s DAVE state. Callers must check that `$this-&gt;udp-&gt;ws` is set.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">getMediaCrypto</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/Discord-Voice-Dave-MediaCryptoService.html"><abbr title="\Discord\Voice\Dave\MediaCryptoService">MediaCryptoService</abbr></a></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/Discord-Voice-Dave-MediaCryptoService.html"><abbr title="\Discord\Voice\Dave\MediaCryptoService">MediaCryptoService</abbr></a></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_mainSend">
         mainSend()
         <a href="classes/Discord-Voice-VoiceClient.html#method_mainSend" class="headerlink"><i class="fas fa-link"></i></a>
@@ -5170,7 +5691,7 @@ and clears all receive-stream, decoder and speaking state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">538</span>
+    <span class="phpdocumentor-element-found-in__line">531</span>
 
     </aside>
 
@@ -5217,7 +5738,7 @@ and clears all receive-stream, decoder and speaking state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">317</span>
+    <span class="phpdocumentor-element-found-in__line">378</span>
 
     </aside>
 
@@ -5263,6 +5784,56 @@ and clears all receive-stream, decoder and speaking state.</p>
         class="phpdocumentor-element
             -method
             -protected
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_normalizeEndpoint">
+        normalizeEndpoint()
+        <a href="classes/Discord-Voice-VoiceClient.html#method_normalizeEndpoint" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">715</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Strips the default `:80` / `:443` port from a voice server endpoint, which
+the voice gateway URL must not carry.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">normalizeEndpoint</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$endpoint</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$endpoint</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_readDCAOpus">
@@ -5273,7 +5844,7 @@ and clears all receive-stream, decoder and speaking state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">422</span>
+    <span class="phpdocumentor-element-found-in__line">329</span>
 
     </aside>
 
@@ -5320,7 +5891,7 @@ and clears all receive-stream, decoder and speaking state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">289</span>
+    <span class="phpdocumentor-element-found-in__line">224</span>
 
     </aside>
 
@@ -5377,6 +5948,86 @@ and clears all receive-stream, decoder and speaking state.</p>
             -protected
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_rejectUnlessPlayable">
+        rejectUnlessPlayable()
+        <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_rejectUnlessPlayable" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">369</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Returns a rejected promise when playback cannot start: the client is not
+ready yet, or audio is already playing. Returns null when it can start.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">rejectUnlessPlayable</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$notReadyMessage</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$alreadyPlayingMessage</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>|null</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Each play method passes the message it has always used, so a bot that
+compares exception messages keeps working. Both exceptions extend
+\RuntimeException, so existing <code class="prettyprint">catch (\RuntimeException)</code> and
+<code class="prettyprint">catch (\Exception)</code> blocks still catch them.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$notReadyMessage</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Message when the client is not ready, or null for the exception's default.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$alreadyPlayingMessage</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Message when audio is already playing, or null for the exception's default.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_rejectUnlessPlayable_tags">
+        Tags
+        <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_rejectUnlessPlayable_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>|null</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_removeDecoder">
         removeDecoder()
         <a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_removeDecoder" class="headerlink"><i class="fas fa-link"></i></a>
@@ -5385,7 +6036,7 @@ and clears all receive-stream, decoder and speaking state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">60</span>
+    <span class="phpdocumentor-element-found-in__line">62</span>
 
     </aside>
 
@@ -5433,7 +6084,7 @@ Expected to have a property 'ssrc'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">451</span>
+    <span class="phpdocumentor-element-found-in__line">431</span>
 
     </aside>
 
@@ -5453,6 +6104,186 @@ Expected to have a property 'ssrc'.</p>
         
     
     
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_resolveDaveRemoteUserId">
+        resolveDaveRemoteUserId()
+        <a href="classes/Discord-Voice-VoiceClient.html#method_resolveDaveRemoteUserId" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/VoiceClient.php"><a href="files/src-discord-voice-voiceclient.html"><abbr title="src/Discord/Voice/VoiceClient.php">VoiceClient.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">721</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Maps `$packet`&#039;s SSRC to a known remote user id, or null when the SSRC is not yet mapped.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">resolveDaveRemoteUserId</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Discord-Voice-Rtp-Packet.html"><abbr title="\Discord\Voice\Rtp\Packet">Packet</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$packet</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string|null</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$packet</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Discord-Voice-Rtp-Packet.html"><abbr title="\Discord\Voice\Rtp\Packet">Packet</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string|null</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_scheduleFirstFrame">
+        scheduleFirstFrame()
+        <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_scheduleFirstFrame" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">422</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Starts the playback clock and sends the first frame after half a second,
+which gives the buffer time to fill.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">scheduleFirstFrame</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">callable&nbsp;</span><span class="phpdocumentor-signature__argument__name">$readFrame</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$readFrame</span>
+                : <span class="phpdocumentor-argument-list__argument__type">callable</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Reads and sends the first frame, then schedules the next.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_scheduleFirstFrame_tags">
+        Tags
+        <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_scheduleFirstFrame_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_toReadableStream">
+        toReadableStream()
+        <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_toReadableStream" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesPlayback.php"><a href="files/src-discord-voice-concerns-managesplayback.html"><abbr title="src/Discord/Voice/Concerns/ManagesPlayback.php">ManagesPlayback.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">393</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Turns what the play* methods accept into a ReactPHP readable stream.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">toReadableStream</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$stream</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Stream\ReadableStreamInterface">ReadableStreamInterface</abbr>|null</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>A child process is read from its stdout, and its stderr is re-emitted on
+this client as <code class="prettyprint">stderr</code> events. A PHP stream resource is wrapped. Returns
+null for anything else.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$stream</span>
+                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>A stream resource, ReactPHP process or ReactPHP readable stream.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_toReadableStream_tags">
+        Tags
+        <a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_toReadableStream_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\Stream\ReadableStreamInterface">ReadableStreamInterface</abbr>|null</span>
+            </section>
+
 </article>
             </section>
 
@@ -5480,6 +6311,8 @@ Expected to have a property 'ssrc'.</p>
                                                     <li class=""><a href="classes/Discord-Voice-VoiceClient.html#constant_NOT_SPEAKING">NOT_SPEAKING</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-VoiceClient.html#constant_PRIORITY_SPEAKER">PRIORITY_SPEAKER</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-VoiceClient.html#constant_SOUNDSHARE">SOUNDSHARE</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-VoiceClient.html#constant_ALLOWED_URL_SCHEMES">ALLOWED_URL_SCHEMES</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-VoiceClient.html#constant_MAX_DECODERS">MAX_DECODERS</a></li>
                                             </ul>
                 </li>
             
@@ -5525,6 +6358,7 @@ Expected to have a property 'ssrc'.</p>
                                                     <li class=""><a href="classes/Discord-Voice-VoiceClient.html#property_bitrate">$bitrate</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-VoiceClient.html#property_deferred">$deferred</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-VoiceClient.html#property_ffiDecoders">$ffiDecoders</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-VoiceClient.html#property_mediaCrypto">$mediaCrypto</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-VoiceClient.html#property_recordingFormat">$recordingFormat</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-VoiceClient.html#property_recordingOutputPath">$recordingOutputPath</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-VoiceClient.html#property_recordingPcmHandles">$recordingPcmHandles</a></li>
@@ -5551,6 +6385,9 @@ Expected to have a property 'ssrc'.</p>
                                             <li class=""><a href="classes/Discord-Voice-VoiceClient.html#method_disconnect">disconnect()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-VoiceClient.html#method_encryptDaveFrame">encryptDaveFrame()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_getDbVolume">getDbVolume()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getDiscord">getDiscord()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLogger">getLogger()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-InteractsWithDiscord.html#method_getLoop">getLoop()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_getReceiveStream">getReceiveStream()</a></li>
                                             <li class="-deprecated"><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_getRecieveStream">getRecieveStream()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_handleAudioData">handleAudioData()</a></li>
@@ -5570,6 +6407,7 @@ Expected to have a property 'ssrc'.</p>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_setBitrate">setBitrate()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-VoiceClient.html#method_setData">setData()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-VoiceClient.html#method_setDecoder">setDecoder()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_setMediaSinkWants">setMediaSinkWants()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-VoiceClient.html#method_setMuteDeaf">setMuteDeaf()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_setSpeaking">setSpeaking()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_setVolume">setVolume()</a></li>
@@ -5578,13 +6416,20 @@ Expected to have a property 'ssrc'.</p>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesRecording.html#method_stopRecording">stopRecording()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-VoiceClient.html#method_switchChannel">switchChannel()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_unpause">unpause()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_checkMediaSinkWant">checkMediaSinkWant()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_createDecoder">createDecoder()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-VoiceClient.html#method_getMediaCrypto">getMediaCrypto()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-VoiceClient.html#method_mainSend">mainSend()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_monitorProcessExit">monitorProcessExit()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-VoiceClient.html#method_normalizeEndpoint">normalizeEndpoint()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_readDCAOpus">readDCAOpus()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_readOggOpus">readOggOpus()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_rejectUnlessPlayable">rejectUnlessPlayable()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_removeDecoder">removeDecoder()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_reset">reset()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-VoiceClient.html#method_resolveDaveRemoteUserId">resolveDaveRemoteUserId()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_scheduleFirstFrame">scheduleFirstFrame()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-ManagesPlayback.html#method_toReadableStream">toReadableStream()</a></li>
                                     </ul>
             </li>
                     </ul>

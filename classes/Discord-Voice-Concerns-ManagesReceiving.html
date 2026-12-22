@@ -119,7 +119,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">35</span>
+    <span class="phpdocumentor-element-found-in__line">37</span>
 
     </aside>
 
@@ -196,6 +196,20 @@ bookkeeping, per-user decoder processes and receive streams, and the
 </dt>
 <dd>Checks if the user is speaking.</dd>
 
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_setMediaSinkWants">setMediaSinkWants()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Chooses whose voice data the voice server sends this client (Media Sink Wants).</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_checkMediaSinkWant">checkMediaSinkWant()</a>
+    <span>
+                                &nbsp;: int    </span>
+</dt>
+<dd>Checks a Media Sink Wants value is from 0 to 100.</dd>
+
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_createDecoder">createDecoder()</a>
     <span>
@@ -246,7 +260,7 @@ bookkeeping, per-user decoder processes and receive streams, and the
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">101</span>
+    <span class="phpdocumentor-element-found-in__line">103</span>
 
     </aside>
 
@@ -297,7 +311,7 @@ bookkeeping, per-user decoder processes and receive streams, and the
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">89</span>
+    <span class="phpdocumentor-element-found-in__line">91</span>
 
     </aside>
 
@@ -355,7 +369,7 @@ bookkeeping, per-user decoder processes and receive streams, and the
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">138</span>
+    <span class="phpdocumentor-element-found-in__line">199</span>
 
     </aside>
 
@@ -402,7 +416,7 @@ bookkeeping, per-user decoder processes and receive streams, and the
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">44</span>
+    <span class="phpdocumentor-element-found-in__line">46</span>
 
     </aside>
 
@@ -446,6 +460,168 @@ bookkeeping, per-user decoder processes and receive streams, and the
                     <article
         class="phpdocumentor-element
             -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_setMediaSinkWants">
+        setMediaSinkWants()
+        <a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_setMediaSinkWants" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">157</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Chooses whose voice data the voice server sends this client (Media Sink Wants).</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">setMediaSinkWants</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$wants</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$any</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">100</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Maps the SSRC of other users to a value from 0 to 100: 0 means their packets are not sent,
+100 means they are. Values in between only lower video quality and do nothing for audio.
+<code class="prettyprint">$any</code> applies to every SSRC not in <code class="prettyprint">$wants</code>. Each call replaces the previous one, so pass
+every SSRC you want a value for. A user's SSRC comes from their speaking events
+(<abbr title="\Discord\Voice\Concerns\getReceiveStream()">getReceiveStream()</abbr>, the <code class="prettyprint">speaking</code> event).</p>
+<p>For example, <code class="prettyprint">setMediaSinkWants([2 =&gt; 0])</code> stops receiving SSRC 2, and
+<code class="prettyprint">setMediaSinkWants([2 =&gt; 100], 0)</code> receives only SSRC 2. <code class="prettyprint">setMediaSinkWants()</code> receives everyone again.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$wants</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, int&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>SSRC =&gt; value from 0 to 100.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$any</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">100</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The value for every other SSRC, from 0 to 100.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_setMediaSinkWants_tags">
+        Tags
+        <a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_setMediaSinkWants_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">link</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                        <a class="phpdocumentor-tag-link" href="https://docs.discord.com/developers/topics/voice-connections#media-sink-wants"> https://docs.discord.com/developers/topics/voice-connections#media-sink-wants </a>
+                                    </dd>
+                                <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
+                                                                                        <section class="phpdocumentor-description"><p>The voice client is not ready.</p>
+</section>
+
+                                    </dd>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><abbr title="\InvalidArgumentException">InvalidArgumentException</abbr></span>
+                                                                                        <section class="phpdocumentor-description"><p>A key is not an SSRC or a value is outside 0 to 100.</p>
+</section>
+
+                                    </dd>
+                                <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">8.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_checkMediaSinkWant">
+        checkMediaSinkWant()
+        <a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_checkMediaSinkWant" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">185</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Checks a Media Sink Wants value is from 0 to 100.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">checkMediaSinkWant</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$value</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$value</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_checkMediaSinkWant_tags">
+        Tags
+        <a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_checkMediaSinkWant_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><abbr title="\InvalidArgumentException">InvalidArgumentException</abbr></span>
+                                                                                    
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
             -protected
                                                         "
 >
@@ -457,7 +633,7 @@ bookkeeping, per-user decoder processes and receive streams, and the
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">274</span>
+    <span class="phpdocumentor-element-found-in__line">335</span>
 
     </aside>
 
@@ -504,7 +680,7 @@ bookkeeping, per-user decoder processes and receive streams, and the
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">317</span>
+    <span class="phpdocumentor-element-found-in__line">378</span>
 
     </aside>
 
@@ -560,7 +736,7 @@ bookkeeping, per-user decoder processes and receive streams, and the
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Concerns/ManagesReceiving.php"><a href="files/src-discord-voice-concerns-managesreceiving.html"><abbr title="src/Discord/Voice/Concerns/ManagesReceiving.php">ManagesReceiving.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">60</span>
+    <span class="phpdocumentor-element-found-in__line">62</span>
 
     </aside>
 
@@ -618,6 +794,8 @@ Expected to have a property 'ssrc'.</p>
                                             <li class="-deprecated"><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_getRecieveStream">getRecieveStream()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_handleAudioData">handleAudioData()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_isSpeaking">isSpeaking()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_setMediaSinkWants">setMediaSinkWants()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_checkMediaSinkWant">checkMediaSinkWant()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_createDecoder">createDecoder()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_monitorProcessExit">monitorProcessExit()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Concerns-ManagesReceiving.html#method_removeDecoder">removeDecoder()</a></li>
