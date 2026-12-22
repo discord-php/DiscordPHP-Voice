@@ -98,6 +98,7 @@ it('tells a new session that it is still speaking', function (): void {
 it('hears the same people when it records again', function (): void {
     $vc = makeVcForCallChangesTest();
     addCallChangesTestSpeaker($vc, 'someone', 11);
+    $vc->setDecoder(makeCallChangesTestDecoder());
     $heard = 0;
     $vc->on('raw', function () use (&$heard): void {
         ++$heard;
@@ -135,12 +136,7 @@ it('still hears speakers past the decoder process limit', function (): void {
     unset($vc->voiceDecoders[26], $vc->receiveStreams[26]);
 
     $vc->record();
-    $vc->setDecoder(new class implements OpusDecoderInterface {
-        public function decode($data, int $channels = 2, int $audioRate = 48000): string
-        {
-            return 'pcm';
-        }
-    });
+    $vc->setDecoder(makeCallChangesTestDecoder());
     $heard = [];
     $vc->on('channel-pcm', function (string $pcm) use (&$heard): void {
         $heard[] = $pcm;
@@ -279,6 +275,17 @@ function connectCallChangesTestVoice(VoiceClient $vc): WS
     $vc->udp->ws = $ws;
 
     return $ws;
+}
+
+/** Stands in for libopus, which may or may not be installed. */
+function makeCallChangesTestDecoder(): OpusDecoderInterface
+{
+    return new class implements OpusDecoderInterface {
+        public function decode($data, int $channels = 2, int $audioRate = 48000): string
+        {
+            return 'pcm';
+        }
+    };
 }
 
 function makeCallChangesTestPacket(int $ssrc): Packet
