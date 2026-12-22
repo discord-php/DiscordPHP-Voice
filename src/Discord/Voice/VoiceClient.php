@@ -387,6 +387,11 @@ class VoiceClient
     protected ?Process $playbackProcess = null;
 
     /**
+     * Settles the promise that the current track's play method returned.
+     */
+    protected ?Deferred $playback = null;
+
+    /**
      * The listeners {@see boot()} registered last, by event.
      *
      * @var array<string, \Closure>
@@ -617,7 +622,10 @@ class VoiceClient
             throw new \RuntimeException('Voice Client is not connected.');
         }
 
+        $settleTrack = null;
+
         if ($this->speaking) {
+            $settleTrack = $this->detachTrack();
             $this->stop();
             $this->setSpeaking(self::NOT_SPEAKING);
         }
@@ -668,6 +676,11 @@ class VoiceClient
         $this->streamTime = 0;
         $this->speakingStatus = Collection::for(Speaking::class, 'ssrc');
         $this->ssrcToUserId = [];
+
+        // Only now, so that a bot which plays its next track here is told the client is not ready.
+        if ($settleTrack !== null) {
+            $settleTrack();
+        }
 
         $this->emit('close');
     }

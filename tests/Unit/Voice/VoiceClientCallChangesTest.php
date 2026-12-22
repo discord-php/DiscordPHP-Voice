@@ -20,6 +20,7 @@ use Discord\Helpers\Collection;
 use Discord\Parts\Channel\Channel;
 use Discord\Voice\Client;
 use Discord\Voice\Dave\State;
+use Discord\Voice\Exceptions\ClientNotReadyException;
 use Discord\Voice\Gateway\WS;
 use Discord\Voice\Processes\OpusDecoderInterface;
 use Discord\Voice\ReceiveStream;
@@ -164,6 +165,27 @@ it('sends five frames of silence each time it stops', function (): void {
     }
 });
 
+it('settles the track once the client is closed, when no other can start', function (): void {
+    $vc = makeVcForCallChangesTest();
+    connectCallChangesTestVoice($vc);
+    $vc->ws = $this->createMock(\Ratchet\Client\WebSocket::class);
+    $vc->udp->closed = true; // so that close() has no channel to leave
+    $refused = null;
+
+    $vc->playOggStream(new ThroughStream())->then(function () use ($vc, &$refused): void {
+        $vc->playOggStream(new ThroughStream())->then(null, function (\Throwable $e) use (&$refused): void {
+            $refused = $e;
+        });
+    });
+    // The header has been read, so nothing is waiting on the buffer: only the frame timer is left.
+    $vc->buffer = null;
+
+    $vc->close();
+
+    expect($refused)->toBeInstanceOf(ClientNotReadyException::class)
+        ->and($vc->speaking)->toBe(VoiceClient::NOT_SPEAKING);
+});
+
 it('keeps the RTP timestamp in range over a pause', function (): void {
     $vc = makeVcForCallChangesTest();
     connectCallChangesTestVoice($vc);
@@ -270,6 +292,11 @@ function connectCallChangesTestVoice(VoiceClient $vc): WS
         public function close(): void
         {
             $this->closed = true;
+        }
+
+        public function isClosed(): bool
+        {
+            return $this->closed;
         }
     };
     $vc->udp->ws = $ws;
