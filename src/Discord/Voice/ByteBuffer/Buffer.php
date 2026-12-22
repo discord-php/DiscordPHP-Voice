@@ -133,7 +133,7 @@ class Buffer extends AbstractBuffer implements \ArrayAccess
             [, $h, $l] = unpack('v*', $encoded);
             $result = $h + $l * 0x010000;
         } else {
-            [, $result] = unpack($format?->value ?? $format, $encoded);
+            [, $result] = unpack($format instanceof FormatPackEnum ? $format->value : $format, $encoded);
         }
 
         return $result;
