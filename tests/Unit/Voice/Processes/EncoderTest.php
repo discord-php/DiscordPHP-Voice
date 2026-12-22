@@ -184,6 +184,25 @@ it('instantiates OpusFfi when libopus is available, otherwise skips', function (
         ->and($instance)->toBeInstanceOf(OpusDecoderInterface::class);
 });
 
+it('frees the native buffers OpusFfi uses for each decoded frame', function (): void {
+    if (! OpusFfi::isAvailable()) {
+        $this->markTestSkipped('Requires FFI and libopus.so.0.');
+    }
+
+    $decoder = new OpusFfi();
+    $silence = "\xf8\xff\xfe";
+
+    // 20 ms of 48 kHz 16-bit stereo. The first call also creates the decoder.
+    expect(strlen($decoder->decode($silence)))->toBe(3840);
+
+    $before = memory_get_usage();
+    for ($i = 0; $i < 500; $i++) {
+        $decoder->decode($silence);
+    }
+
+    expect(memory_get_usage() - $before)->toBeLessThan(100_000);
+});
+
 it('returns the configured Ffmpeg executable path when present on PATH', function (): void {
     if (! is_dir(ENCODER_FIXTURE_BINARIES)) {
         $this->markTestSkipped('Fixture binaries directory missing.');
