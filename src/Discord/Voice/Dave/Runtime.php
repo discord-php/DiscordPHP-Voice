@@ -1106,7 +1106,7 @@ CDEF;
             return [null, $length, null];
         }
 
-        $buffer = $ffi->new("uint8_t[{$length}]", false);
+        $buffer = $ffi->new("uint8_t[{$length}]");
         FFI::memcpy($buffer, $bytes, $length);
 
         return [FFI::addr($buffer[0]), $length, $buffer];
@@ -1124,7 +1124,7 @@ CDEF;
             return [null, []];
         }
 
-        $pointers = $ffi->new('char*['.count($strings).']', false);
+        $pointers = $ffi->new('char*['.count($strings).']');
         $buffers = [];
 
         foreach (array_values($strings) as $index => $string) {
@@ -1132,7 +1132,7 @@ CDEF;
             // terminator separately ($buffer[len] = "\0") makes PHPStan on PHP 8.3 infer
             // $buffer as array<int, string> and reject the FFI::cast() below.
             $nullTerminated = $string."\0";
-            $buffer = $ffi->new('char['.strlen($nullTerminated).']', false);
+            $buffer = $ffi->new('char['.strlen($nullTerminated).']');
             FFI::memcpy($buffer, $nullTerminated, strlen($nullTerminated));
             $buffers[] = $buffer;
             $pointers[$index] = $ffi->cast('char*', $buffer);

@@ -101,7 +101,7 @@ class OpusFfi implements OpusDecoderInterface
             return '';
         }
 
-        $dataBuffer = $this->ffi->new("const unsigned char[$dataLength]", false);
+        $dataBuffer = $this->ffi->new("const unsigned char[$dataLength]");
         FFI::memcpy($dataBuffer, $data, $dataLength);
 
         $frames = $this->opus_packet_get_nb_frames($dataBuffer, $dataLength);
@@ -125,7 +125,7 @@ class OpusFfi implements OpusDecoderInterface
 
         // Buffer sized for exactly frameSize * channels int16 samples.
         $bufferSize = $frameSize * $channels;
-        $pcm = $this->ffi->new("opus_int16[{$bufferSize}]", false);
+        $pcm = $this->ffi->new("opus_int16[{$bufferSize}]");
 
         $ret = $this->opus_decode($decoder, $dataBuffer, $dataLength, $pcm, $frameSize, 0);
 

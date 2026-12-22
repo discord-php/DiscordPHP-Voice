@@ -204,6 +204,27 @@ it('isAvailable returns false and does not throw when library files are absent',
     $this->assertFalse(Runtime::isAvailable());
 });
 
+it('frees the native buffer it copies each media frame into', function () use (&$originalDaveLibraryPath): void {
+    requireNativeDaveRuntime($originalDaveLibraryPath);
+
+    $encryptor = Runtime::createEncryptor();
+    $decryptor = Runtime::createDecryptor();
+    Runtime::configureEncryptorPassthrough($encryptor, true);
+    Runtime::configureDecryptorPassthrough($decryptor, true);
+    $frame = random_bytes(320);
+
+    $this->assertSame($frame, Runtime::encryptWithEncryptor($encryptor, $frame, 1));
+    $this->assertSame($frame, Runtime::decryptWithDecryptor($decryptor, $frame));
+
+    $before = memory_get_usage();
+    for ($i = 0; $i < 1000; $i++) {
+        Runtime::encryptWithEncryptor($encryptor, $frame, 1);
+        Runtime::decryptWithDecryptor($decryptor, $frame);
+    }
+
+    $this->assertLessThan(100_000, memory_get_usage() - $before);
+});
+
 function makeStubSessionHandle(): SessionHandle
 {
     $session = (new \ReflectionClass(SessionHandle::class))->newInstanceWithoutConstructor();
