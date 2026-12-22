@@ -15,10 +15,8 @@ declare(strict_types=1);
 
 namespace Discord\Voice\Concerns;
 
-use Discord\Helpers\Collection;
 use Discord\Voice\Processes\OpusFfi;
 use Discord\Voice\Recording\RecordingFormat;
-use Discord\Voice\Speaking;
 
 /**
  * Recording concern of {@see \Discord\Voice\VoiceClient}: {@see record()} /
