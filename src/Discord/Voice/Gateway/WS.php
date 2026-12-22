@@ -568,6 +568,7 @@ class WS implements GatewayCoordinatorHost
         $this->getLogger()->debug('received client disconnected packet', ['data' => $data]);
         $this->daveState->removeRecognizedUser($data->d['user_id']);
         unset($this->vc->clientsConnected[$data->d['user_id']]);
+        $this->vc->forgetUser((string) $data->d['user_id']);
     }
 
     /**
