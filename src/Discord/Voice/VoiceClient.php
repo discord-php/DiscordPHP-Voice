@@ -17,6 +17,7 @@ namespace Discord\Voice;
 
 use Discord\Discord;
 use Discord\Voice\Dave\MediaCryptoService;
+use Discord\Voice\Dave\State as DaveState;
 use Discord\Voice\Concerns\InteractsWithDiscord;
 use Discord\Voice\Concerns\ManagesPlayback;
 use Discord\Voice\Concerns\ManagesReceiving;
@@ -376,6 +377,23 @@ class VoiceClient
     protected ?MediaCryptoService $mediaCrypto = null;
 
     /**
+     * The DAVE state {@see $mediaCrypto} was made for.
+     */
+    protected ?DaveState $mediaCryptoState = null;
+
+    /**
+     * The ffmpeg process this client started for the current track.
+     */
+    protected ?Process $playbackProcess = null;
+
+    /**
+     * The listeners {@see boot()} registered last, by event.
+     *
+     * @var array<string, \Closure>
+     */
+    protected array $bootListeners = [];
+
+    /**
      * Allows read-only access to selected protected properties from outside the class.
      *
      * @return mixed
@@ -705,7 +723,15 @@ class VoiceClient
      */
     protected function getMediaCrypto(): MediaCryptoService
     {
-        return $this->mediaCrypto ??= new MediaCryptoService($this->udp->ws->getDaveState(), $this->getLogger());
+        $state = $this->udp->ws->getDaveState();
+
+        // Each voice gateway connection has its own DAVE state, and closes it when it ends.
+        if ($this->mediaCrypto === null || $this->mediaCryptoState !== $state) {
+            $this->mediaCrypto = new MediaCryptoService($state, $this->getLogger());
+            $this->mediaCryptoState = $state;
+        }
+
+        return $this->mediaCrypto;
     }
 
     /**
@@ -759,38 +785,50 @@ class VoiceClient
      */
     public function boot(): bool
     {
-        return $this->once('ready', function () {
-            $this->getLogger()->info('voice client is ready');
-            if ($this->manager !== null &&
-                isset($this->manager->clients[$this->channel->guild_id]) &&
-                $this->manager->clients[$this->channel->guild_id] !== $this) {
-                $this->manager->clients[$this->channel->guild_id]->disconnect();
-            }
+        // Reconnecting boots again. Replace the listeners that have not fired instead of adding more.
+        foreach ($this->bootListeners as $event => $listener) {
+            $this->removeListener($event, $listener);
+        }
 
-            if ($this->manager !== null) {
-                $this->manager->clients[$this->channel->guild_id] = $this;
-            }
+        $this->bootListeners = [
+            'ready' => function () {
+                $this->getLogger()->info('voice client is ready');
+                if ($this->manager !== null &&
+                    isset($this->manager->clients[$this->channel->guild_id]) &&
+                    $this->manager->clients[$this->channel->guild_id] !== $this) {
+                    $this->manager->clients[$this->channel->guild_id]->disconnect();
+                }
 
-            $this->setBitrate($this->channel->bitrate);
+                if ($this->manager !== null) {
+                    $this->manager->clients[$this->channel->guild_id] = $this;
+                }
 
-            $this->getLogger()->info('set voice client bitrate', ['bitrate' => $this->channel->bitrate]);
-            $this->deferred->resolve($this);
-        })
-        ->once('error', function ($e) {
-            $this->getLogger()->error('error initializing voice client', ['e' => $e->getMessage()]);
-            if ($this->manager !== null) {
-                unset($this->manager->clients[$this->channel->guild_id]);
-            }
-            $this->deferred->reject($e);
-        })
-        ->once('close', function () {
-            $this->getLogger()->warning('voice client closed');
-            if ($this->manager !== null) {
-                unset($this->manager->clients[$this->channel->guild_id]);
-            }
-            $this->deferred->reject(new \RuntimeException('Voice client closed.'));
-        })
-        ->start();
+                $this->setBitrate($this->channel->bitrate);
+
+                $this->getLogger()->info('set voice client bitrate', ['bitrate' => $this->channel->bitrate]);
+                $this->deferred->resolve($this);
+            },
+            'error' => function ($e) {
+                $this->getLogger()->error('error initializing voice client', ['e' => $e->getMessage()]);
+                if ($this->manager !== null) {
+                    unset($this->manager->clients[$this->channel->guild_id]);
+                }
+                $this->deferred->reject($e);
+            },
+            'close' => function () {
+                $this->getLogger()->warning('voice client closed');
+                if ($this->manager !== null) {
+                    unset($this->manager->clients[$this->channel->guild_id]);
+                }
+                $this->deferred->reject(new \RuntimeException('Voice client closed.'));
+            },
+        ];
+
+        foreach ($this->bootListeners as $event => $listener) {
+            $this->once($event, $listener);
+        }
+
+        return $this->start();
     }
 
     /**

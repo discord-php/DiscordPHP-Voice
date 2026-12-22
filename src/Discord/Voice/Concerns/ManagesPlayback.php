@@ -100,6 +100,7 @@ trait ManagesPlayback
 
         $process = Ffmpeg::encode($file, volume: $this->getDbVolume());
         $process->start();
+        $this->playbackProcess = $process;
 
         return $this->playOggStream($process);
     }
@@ -134,6 +135,7 @@ trait ManagesPlayback
             '-ar', $audioRate,
         ]);
         $process->start();
+        $this->playbackProcess = $process;
         $stream->pipe($process->stdin);
 
         return $this->playOggStream($process);
@@ -188,9 +190,10 @@ trait ManagesPlayback
         }
 
         $deferred = new Deferred();
-        $this->buffer = new RealBuffer();
-        $stream->on('data', fn ($d) => $this->buffer->write($d));
-        $stream->on('end', fn () => $this->buffer->end());
+        // Bound to this track's own buffer, so a source that outlives stop() cannot write into the next track.
+        $buffer = $this->buffer = new RealBuffer();
+        $stream->on('data', fn ($d) => $buffer->write($d));
+        $stream->on('end', fn () => $buffer->end());
 
         /** @var OggStream */
         $ogg = null;
@@ -284,8 +287,8 @@ trait ManagesPlayback
         }
 
         $deferred = new Deferred();
-        $this->buffer = new RealBuffer($this->getLoop());
-        $stream->on('data', fn ($d) => $this->buffer->write($d));
+        $buffer = $this->buffer = new RealBuffer($this->getLoop());
+        $stream->on('data', fn ($d) => $buffer->write($d));
 
         $this->setSpeaking(self::MICROPHONE);
 
@@ -426,10 +429,33 @@ trait ManagesPlayback
     }
 
     /**
+     * Stops the ffmpeg process started by {@see playFile()} or {@see playRawStream()}, if any.
+     *
+     * A process the caller passed to {@see playOggStream()} is theirs to stop.
+     */
+    protected function stopPlaybackProcess(): void
+    {
+        $process = $this->playbackProcess;
+        $this->playbackProcess = null;
+
+        if ($process === null || ! $process->isRunning()) {
+            return;
+        }
+
+        // Process runs through a shell on Linux, which may be what terminate() reaches. Losing
+        // its pipes ends ffmpeg either way. stderr stays open for any last message.
+        $process->stdin?->close();
+        $process->stdout?->close();
+        $process->terminate();
+    }
+
+    /**
      * Resets the voice client.
      */
     protected function reset(): void
     {
+        $this->stopPlaybackProcess();
+
         if ($this->readOpusTimer) {
             $this->getLoop()->cancelTimer($this->readOpusTimer);
             $this->readOpusTimer = null;

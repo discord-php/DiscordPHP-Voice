@@ -61,6 +61,8 @@ trait ManagesReceiving
      */
     protected function removeDecoder($ss): void
     {
+        unset($this->ffiDecoders[$ss->ssrc]);
+
         $decoder = $this->voiceDecoders[$ss->ssrc] ?? null;
 
         if (null === $decoder) {
@@ -68,7 +70,7 @@ trait ManagesReceiving
         }
 
         if ($decoder->isRunning()) {
-            $decoder->terminate(SIGTERM);
+            $decoder->terminate();
         }
         $decoder->close();
         unset(
@@ -77,6 +79,44 @@ trait ManagesReceiving
             $this->receiveStreams[$ss->ssrc],
             $this->ssrcToUserId[$ss->ssrc]
         );
+    }
+
+    /**
+     * Forgets a user who left the voice channel: their speaking status, SSRC mapping, decoders and receive stream.
+     *
+     * The receive stream is closed once their decoder has written out what it still holds. A user this client is
+     * recording to a file keeps their stream until {@see stopRecording()}, so the file can carry on if they come
+     * back with the same SSRC.
+     *
+     * @internal Called by the voice gateway when a user disconnects.
+     */
+    public function forgetUser(string $userId): void
+    {
+        if (isset($this->users)) {
+            unset($this->users[$userId]);
+        }
+
+        foreach (array_keys($this->ssrcToUserId, $userId, true) as $ssrc) {
+            $decoder = $this->voiceDecoders[$ssrc] ?? null;
+            unset($this->ssrcToUserId[$ssrc], $this->ffiDecoders[$ssrc], $this->voiceDecoders[$ssrc]);
+
+            $stream = null;
+            if (! isset($this->recordingWriters[$ssrc]) && ! isset($this->recordingProcesses[$ssrc]) && ! isset($this->recordingPcmHandles[$ssrc])) {
+                $stream = $this->receiveStreams[$ssrc] ?? null;
+                unset($this->receiveStreams[$ssrc]);
+            }
+
+            if ($decoder?->stdout?->isReadable()) {
+                $decoder->stdout->on('close', static fn () => $stream?->close());
+            } else {
+                $stream?->close();
+            }
+
+            // Ending its input lets ffmpeg write out what it has and exit by itself.
+            $decoder?->stdin?->end();
+        }
+
+        unset($this->speakingStatus[$userId]);
     }
 
     /**
@@ -230,7 +270,7 @@ trait ManagesReceiving
         if (null === $decoder) {
             // make a decoder
             if (! isset($this->receiveStreams[$ss->ssrc])) {
-                $this->receiveStreams[$ss->ssrc] = new ReceiveStream();
+                $this->receiveStreams[$ss->ssrc] = new ReceiveStream(keepData: false);
 
                 $this->receiveStreams[$ss->ssrc]->on('pcm', fn ($d) => $this->emit('channel-pcm', [$d, $this]));
 
@@ -343,13 +383,16 @@ trait ManagesReceiving
         $decoder = Ffmpeg::decode((string) $ss->ssrc);
         $decoder->start();
 
-        $decoder->stdout->on('data', function ($data) use ($ss) {
+        // Held here too: the last output can arrive after the user left and their stream was dropped.
+        $stream = $this->receiveStreams[$ss->ssrc] ?? null;
+
+        $decoder->stdout->on('data', function ($data) use ($ss, $stream) {
             if (empty($data)) {
                 return; // no data to process, should be ignored
             }
 
             // Emit the decoded opus data
-            $this->receiveStreams[$ss->ssrc]->writeOpus($data);
+            ($this->receiveStreams[$ss->ssrc] ?? $stream)?->writeOpus($data);
         });
 
         $decoder->stderr->on('data', function ($data) use ($ss) {
@@ -393,6 +436,10 @@ trait ManagesReceiving
 
                 // Clean up the timer
                 $this->getLoop()->cancelTimer($this->monitorProcessTimer);
+
+                if (($this->voiceDecoders[$ss->ssrc] ?? null) !== $process) {
+                    return; // the decoder was removed on purpose
+                }
 
                 // If exit code indicates an error, emit event and recreate decoder
                 if ($exitCode > 0) {

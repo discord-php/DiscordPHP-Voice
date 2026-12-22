@@ -77,11 +77,20 @@ class RecieveStream implements DuplexStreamInterface
     protected $opusPauseBuffer = [];
 
     /**
-     * Constructs a stream.
+     * Whether everything written is kept in `$pcmData` and `$opusData`.
      */
-    public function __construct()
+    protected bool $keepData = true;
+
+    /**
+     * Constructs a stream.
+     *
+     * @param bool $keepData Whether to keep everything written in `$pcmData` and `$opusData`. The voice client turns
+     *                       this off for the streams it creates: at 48 kHz stereo that is about 11.5 MB of PCM per
+     *                       speaker per minute, and nothing reads it back.
+     */
+    public function __construct(bool $keepData = true)
     {
-        // empty for now
+        $this->keepData = $keepData;
     }
 
     /**
@@ -103,7 +112,9 @@ class RecieveStream implements DuplexStreamInterface
             return;
         }
 
-        $this->pcmData .= $pcm;
+        if ($this->keepData) {
+            $this->pcmData .= $pcm;
+        }
 
         $this->emit('pcm', [$pcm]);
     }
@@ -127,7 +138,9 @@ class RecieveStream implements DuplexStreamInterface
             return;
         }
 
-        $this->opusData .= $opus;
+        if ($this->keepData) {
+            $this->opusData .= $opus;
+        }
 
         $this->emit('opus', [$opus]);
     }
