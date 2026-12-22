@@ -60,6 +60,13 @@ class Manager
     protected array $serverListeners = [];
 
     /**
+     * Listeners for a voice server change once connected, keyed by guild ID.
+     *
+     * @var array<string, \Closure>
+     */
+    protected array $serverChangeListeners = [];
+
+    /**
      * @param Discord               $discord
      * @param array<string, Client> $clients
      *
@@ -192,6 +199,29 @@ class Manager
             $this->discord->removeListener(Event::VOICE_STATE_UPDATE, $this->stateListeners[$guildId]);
             unset($this->stateListeners[$guildId]);
         }
+
+        if (isset($this->serverChangeListeners[$guildId])) {
+            $this->discord->removeListener(Event::VOICE_SERVER_UPDATE, $this->serverChangeListeners[$guildId]);
+            unset($this->serverChangeListeners[$guildId]);
+        }
+    }
+
+    /**
+     * Follows the connected client to another voice server when Discord moves the call.
+     */
+    protected function listenForServerChange(string|int $guildId): void
+    {
+        if (isset($this->serverChangeListeners[$guildId])) {
+            return;
+        }
+
+        $this->serverChangeListeners[$guildId] = function (VoiceServerUpdate $state) use ($guildId): void {
+            if ((string) $state->guild_id === (string) $guildId) {
+                $this->getClient($guildId)?->handleVoiceServerChange(['token' => $state->token, 'endpoint' => $state->endpoint]);
+            }
+        };
+
+        $this->discord->on(Event::VOICE_SERVER_UPDATE, $this->serverChangeListeners[$guildId]);
     }
 
     /**
@@ -213,6 +243,21 @@ class Manager
         $client = $this->getClient($channel);
         if (! $client) {
             return; // We might have left the voice channel already.
+        }
+
+        $attributes = $state->getRawAttributes();
+        if (array_key_exists('channel_id', $attributes) && $attributes['channel_id'] === null) {
+            // Someone disconnected the bot. Until it is ready this is an earlier call's news, not this one's.
+            if ($client->ready) {
+                $client->close();
+            }
+
+            return;
+        }
+
+        // Someone may have moved the bot. The channel identifies the call's encryption group, and muting names it too.
+        if (isset($client->channel, $state->channel_id) && (string) $client->channel->id !== (string) $state->channel_id) {
+            $client->channel = $this->discord->getChannel($state->channel_id) ?? $client->channel;
         }
 
         $client->setData([
@@ -254,6 +299,7 @@ class Manager
             $this->getLogger()->info('voice manager is ready');
             $this->discord->voice->clients[$channel->guild_id] = $client;
             $this->removeServerListener($channel->guild_id);
+            $this->listenForServerChange($channel->guild_id);
             $deferred->resolve($client);
         });
         $client->once('error', function ($e) use ($deferred, $channel) {

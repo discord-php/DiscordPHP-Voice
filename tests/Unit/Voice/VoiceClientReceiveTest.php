@@ -73,7 +73,7 @@ it('stopRecording() clears recording state', function (): void {
     expect($shouldRecord->getValue($vc))->toBeFalse()
         ->and($vc->voiceDecoders)->toBe([])
         ->and($vc->receiveStreams)->toBe([])
-        ->and($ssrcMap->getValue($vc))->toBe([]);
+        ->and($ssrcMap->getValue($vc))->toBe([123 => 'user-1'], 'Discord will not repeat who is on which SSRC');
 });
 
 it('handleAudioData() ignores packets when not recording', function (): void {

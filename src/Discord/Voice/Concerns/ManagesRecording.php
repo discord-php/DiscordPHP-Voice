@@ -15,10 +15,8 @@ declare(strict_types=1);
 
 namespace Discord\Voice\Concerns;
 
-use Discord\Helpers\Collection;
 use Discord\Voice\Processes\OpusFfi;
 use Discord\Voice\Recording\RecordingFormat;
-use Discord\Voice\Speaking;
 
 /**
  * Recording concern of {@see \Discord\Voice\VoiceClient}: {@see record()} /
@@ -80,7 +78,8 @@ trait ManagesRecording
      * Stops an in-progress recording started by {@see record()}.
      *
      * Finalises every per-user writer, closes recording processes and PCM handles,
-     * and clears all receive-stream, decoder and speaking state.
+     * and clears all receive-stream and decoder state. Who is speaking on which SSRC is kept, because Discord
+     * does not say it again: a later {@see record()} needs it to hear them. A track that is playing carries on.
      *
      * @throws \RuntimeException if no recording is in progress.
      */
@@ -117,8 +116,6 @@ trait ManagesRecording
         $this->recordingFormat = null;
         $this->recordingOutputPath = null;
 
-        $this->reset();
-
         foreach ($this->voiceDecoders as $decoder) {
             $decoder->close();
         }
@@ -126,7 +123,5 @@ trait ManagesRecording
         $this->voiceDecoders = [];
         $this->ffiDecoders = [];
         $this->receiveStreams = [];
-        $this->speakingStatus = Collection::for(Speaking::class, 'ssrc');
-        $this->ssrcToUserId = [];
     }
 }

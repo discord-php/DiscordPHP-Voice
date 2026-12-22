@@ -394,6 +394,39 @@ class VoiceClient
     protected array $bootListeners = [];
 
     /**
+     * The voice gateway connection in use. Older ones that are still closing check it before they act on the client.
+     *
+     * @internal
+     */
+    public ?WS $gateway = null;
+
+    /**
+     * The closed voice gateway connection whose session the next one resumes.
+     *
+     * @internal
+     */
+    public ?WS $resumeFrom = null;
+
+    /**
+     * Whether the next voice gateway connection has no session to resume and must identify.
+     *
+     * @internal
+     */
+    public bool $identifyAfresh = false;
+
+    /**
+     * The token and endpoint {@see setData()} last booted with.
+     *
+     * @var array{string, string}|null
+     */
+    protected ?array $bootedWith = null;
+
+    /**
+     * When the current track was paused.
+     */
+    protected ?float $pausedAt = null;
+
+    /**
      * Allows read-only access to selected protected properties from outside the class.
      *
      * @return mixed
@@ -469,7 +502,9 @@ class VoiceClient
             return false;
         }
 
-        WS::make($this, $this->discord, $this->data);
+        $previous = $this->gateway;
+        $this->gateway = WS::make($this, $this->discord, $this->data);
+        $previous?->retire();
 
         return true;
     }
@@ -569,12 +604,6 @@ class VoiceClient
         $this->deaf = $deaf;
 
         $this->mainSend(VoicePayload::updateVoiceState($this->channel->guild_id, $this->channel->id, $mute, $deaf));
-
-        $this->udp->removeListener('message', [$this, 'handleAudioData']);
-
-        if (! $deaf) {
-            $this->udp->on('message', [$this, 'handleAudioData']);
-        }
     }
 
     /**
@@ -620,6 +649,8 @@ class VoiceClient
         }
 
         $this->userClose = true;
+        $this->resumeFrom = null;
+        $this->bootedWith = null;
         $this->ws->close();
         $this->udp->close();
 
@@ -664,31 +695,35 @@ class VoiceClient
     }
 
     /**
-     * Handles a voice server change.
+     * Handles a voice server change: leaves the old voice server and identifies with the new one.
      *
-     * @param array $data New voice server information.
+     * The bot stays in the channel, and a track that is playing carries on once the new server is ready.
+     *
+     * @param array $data New voice server information. A null `endpoint` means the old server is gone and Discord
+     *                    has yet to pick another, which it announces with a further change.
      */
     public function handleVoiceServerChange(array $data = []): void
     {
-        $this->getLogger()->debug('voice server has changed, dynamically changing servers in the background', ['data' => $data]);
+        $this->data = array_merge($this->data, $data);
+        $this->getLogger()->debug('voice server has changed, dynamically changing servers in the background', ['endpoint' => $this->data['endpoint'] ?? null]);
+
         $this->reconnecting = true;
         $this->sentLoginFrame = false;
-        $this->pause();
+        $this->identifyAfresh = true;
+        $this->resumeFrom = null;
+        if ($this->gateway !== null) {
+            $this->gateway->retire();
+        } elseif (isset($this->ws)) {
+            $this->ws->close();
+        }
 
-        $this->close();
+        if (! isset($this->data['token'], $this->data['endpoint'])) {
+            return;
+        }
 
-        $this->on('resumed', function () {
-            $this->getLogger()->debug('voice client resumed');
-            $this->unpause();
-            $this->speaking = self::NOT_SPEAKING;
-            $this->setSpeaking(self::MICROPHONE);
-        });
-
-        $data = array_merge($this->data, $data);
-        $this->data['token'] = $data['token']; // set the token if it changed
-        $this->endpoint = static::normalizeEndpoint($data['endpoint']);
-
-        WS::make($this, $this->discord, $data);
+        $this->endpoint = static::normalizeEndpoint($this->data['endpoint']);
+        $this->bootedWith = [$this->data['token'], $this->data['endpoint']];
+        $this->boot();
     }
 
     /**
@@ -835,6 +870,9 @@ class VoiceClient
      * Merges gateway connection data into this client and boots it once
      * `token`, `endpoint`, `session` and `dnsConfig` are all present.
      *
+     * It boots again only for another `token` or `endpoint`: the bot's voice state also changes when it is
+     * muted, deafened or moved, which must not open a second connection.
+     *
      * @param array<string, mixed> $data
      *
      * @return $this
@@ -847,7 +885,12 @@ class VoiceClient
             $this->endpoint = static::normalizeEndpoint($this->data['endpoint']);
             $this->dnsConfig = $this->data['dnsConfig'];
             $this->data['user_id'] ??= $this->discord->id;
-            $this->boot();
+
+            $connection = [$this->data['token'], $this->data['endpoint']];
+            if ($this->bootedWith !== $connection) {
+                $this->bootedWith = $connection;
+                $this->boot();
+            }
         }
 
         return $this;

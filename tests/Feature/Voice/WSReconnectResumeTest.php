@@ -19,9 +19,11 @@ use Discord\Discord;
 use Discord\Parts\Channel\Channel;
 use Discord\Voice\Client;
 use Discord\Voice\Gateway\WS;
+use Discord\Voice\Rtp\UDP;
 use Discord\Voice\Dave\Runtime;
 use Discord\Voice\Dave\State;
 use Discord\WebSockets\Op;
+use Discord\WebSockets\Payload;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use Ratchet\Client\WebSocket;
@@ -103,6 +105,7 @@ it('reconnect after non-critical close sends Resume opcode 7 with seq_ack', func
     $sentLoginFrameProp = new \ReflectionProperty(WS::class, 'sentLoginFrame');
     $sentLoginFrameProp->setAccessible(true);
     $sentLoginFrameProp->setValue($ws, true);
+    giveMediaSessionForCloseTest($ws);
 
     // Close with a resumable code; schedules vc->boot() via a mocked timer.
     $ws->handleClose(Op::CLOSE_VOICE_SERVER_CRASH, 'server crash');
@@ -151,6 +154,125 @@ it('handleResume sends op 7 with seq_ack regardless of voice_sessions state', fu
     $decoded = json_decode($sentPayloads[0], true, flags: JSON_THROW_ON_ERROR);
     expect($decoded['op'])->toBe(Op::VOICE_RESUME);
     expect($decoded['d']['seq_ack'])->toBe(99);
+});
+
+// ── The connection that resumes ────────────────────────────────────────────
+
+it('carries on with the closed connection\'s UDP client, key, mode and DAVE state', function (): void {
+    $old = makeWsForCloseTest($this);
+    $udp = giveMediaSessionForCloseTest($old);
+    $old->mode = 'aead_xchacha20_poly1305_rtpsize';
+    invokeCloseTestWsMethod($old, 'recordGatewaySequence', [7]);
+    $vc = $old->vc;
+    $vc->gateway = $old;
+
+    $old->handleClose(Op::CLOSE_VOICE_SERVER_CRASH, 'server crash');
+    expect($udp->isClosed())->toBeFalse('the media session outlives the socket');
+
+    $sent = [];
+    $new = reconnectForCloseTest($this, $vc, $sent);
+    $new->handleSendingOfLoginFrame();
+    $old->retire();
+
+    expect(json_decode($sent[0], true)['op'])->toBe(Op::VOICE_RESUME)
+        ->and(json_decode($sent[0], true)['d']['seq_ack'])->toBe(7)
+        ->and($udp->isClosed())->toBeFalse('giving the old connection up must not close what the new one uses')
+        ->and($udp->ws)->toBe($new)
+        ->and($new->getSecretKey())->toBe($old->getSecretKey())
+        ->and($new->mode)->toBe($old->mode)
+        ->and($new->getDaveState())->toBe($old->getDaveState());
+
+    (new \ReflectionProperty(WS::class, 'discord'))->setValue($new, new class($new) extends Discord {
+        public function __construct(WS $ws)
+        {
+            $this->logger = new NullLogger();
+        }
+
+        public function factory(string $class, $data = [], bool $created = false)
+        {
+            return (object) [];
+        }
+    });
+    invokeCloseTestWsMethod($new, 'handleResumed', [new Payload(Op::VOICE_RESUMED, null)]);
+
+    expect($vc->reconnecting)->toBeFalse()
+        ->and($vc->resumeFrom)->toBeNull();
+});
+
+it('identifies afresh when a resume fails', function (): void {
+    $old = makeWsForCloseTest($this);
+    $udp = giveMediaSessionForCloseTest($old);
+    $vc = $old->vc;
+    $vc->gateway = $old;
+    $old->handleClose(Op::CLOSE_VOICE_SERVER_CRASH, 'server crash');
+
+    $sent = [];
+    $resuming = reconnectForCloseTest($this, $vc, $sent);
+    $resuming->handleSendingOfLoginFrame();
+    $resuming->handleClose(1006, 'gone again');
+
+    expect($udp->isClosed())->toBeTrue()
+        ->and($vc->resumeFrom)->toBeNull();
+
+    $sent = [];
+    reconnectForCloseTest($this, $vc, $sent)->handleSendingOfLoginFrame();
+    expect(json_decode($sent[0], true)['op'])->toBe(Op::VOICE_IDENTIFY);
+});
+
+it('leaves the client alone when an older connection closes', function (): void {
+    $old = makeWsForCloseTest($this);
+    $vc = $old->vc;
+    $sent = [];
+    $new = reconnectForCloseTest($this, $vc, $sent);
+    $udp = giveMediaSessionForCloseTest($new);
+    $vc->clientsConnected = ['someone' => true];
+
+    $old->handleClose(Op::CLOSE_INVALID_SESSION, 'moved');
+
+    expect($udp->isClosed())->toBeFalse()
+        ->and($vc->clientsConnected)->toHaveKey('someone');
+});
+
+it('waits for another voice server instead of reconnecting when Discord ends the call', function (int $code): void {
+    $ws = makeWsForCloseTest($this, discord: $discord);
+    $udp = giveMediaSessionForCloseTest($ws);
+    $timers = [];
+    $loop = $this->getMockBuilder(LoopInterface::class)->getMock();
+    $loop->method('addTimer')->willReturnCallback(function (float $interval, callable $callback) use (&$timers): TimerInterface {
+        $timers[] = [$interval, $callback];
+
+        return $this->getMockBuilder(TimerInterface::class)->getMock();
+    });
+    (new \ReflectionProperty(Discord::class, 'loop'))->setValue($discord, $loop);
+    $vc = $this->getMockBuilder(Client::class)->disableOriginalConstructor()->onlyMethods(['emit', 'boot', 'close'])->getMock();
+    $vc->channel = $ws->vc->channel;
+    $vc->udp = $udp;
+    $vc->ready = true;
+    $vc->gateway = $ws;
+    $ws->vc = $vc;
+    $vc->expects($this->never())->method('boot');
+    $vc->expects($this->once())->method('close');
+
+    $ws->handleClose($code, 'disconnected');
+    expect($udp->isClosed())->toBeTrue()
+        ->and($timers)->toHaveCount(1)
+        ->and($timers[0][0])->toBeGreaterThan(2.0);
+    $timers[0][1]();
+
+    // Once a server change has replaced the connection, the wait is over.
+    $vc->gateway = makeWsForCloseTest($this);
+    $timers[0][1]();
+})->with([Op::CLOSE_VOICE_DISCONNECTED, 4021, 4022]);
+
+it('does not send audio before the new session has a key', function (): void {
+    $ws = makeWsForCloseTest($this);
+    $udp = giveMediaSessionForCloseTest($ws);
+    $ws->vc->ready = true;
+    (new \ReflectionProperty(WS::class, 'secretKey'))->setValue($ws, null);
+
+    $udp->sendBuffer('an opus frame');
+
+    expect($udp->sent)->toBeEmpty();
 });
 
 // ── Helpers ────────────────────────────────────────────────────────────────
@@ -245,6 +367,55 @@ function makeWsForCloseTest(
 
     $ws->vc = $voiceClient;
     $discord = $discordInstance;
+
+    return $ws;
+}
+
+/** Gives the connection the key and open UDP client it has once connected, which is what a resume carries on with. */
+function giveMediaSessionForCloseTest(WS $ws): UDP
+{
+    $ws->vc->udp = new class extends UDP {
+        public bool $open = true;
+
+        /** @var string[] */
+        public array $sent = [];
+
+        public function __construct()
+        {
+        }
+
+        public function send($data, $remoteAddress = null)
+        {
+            $this->sent[] = $data;
+        }
+
+        public function isClosed(): bool
+        {
+            return ! $this->open;
+        }
+
+        public function close(): void
+        {
+            $this->open = false;
+        }
+    };
+    $ws->vc->udp->ws = $ws;
+    (new \ReflectionProperty(WS::class, 'secretKey'))->setValue($ws, str_repeat('k', 32));
+
+    return $ws->vc->udp;
+}
+
+/**
+ * The connection a reconnect opens for the same client, which becomes the current one.
+ *
+ * @param array<string> $sentPayloads
+ */
+function reconnectForCloseTest(TestCase $test, Client $vc, array &$sentPayloads): WS
+{
+    $ws = makeWsForCloseTest($test, sentPayloads: $sentPayloads);
+    $ws->vc = $vc;
+    $vc->reconnecting = true;
+    $vc->gateway = $ws;
 
     return $ws;
 }
