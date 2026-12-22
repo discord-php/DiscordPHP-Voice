@@ -288,7 +288,8 @@ class UDP extends Socket
         // instead of walking `$this->ws->vc` on every field access below.
         $vc = $this->ws->vc;
 
-        if (! $vc->ready) {
+        // While a reconnect negotiates a new session there is no key to encrypt with yet.
+        if (! $vc->ready || $this->ws->getSecretKey() === null) {
             return;
         }
 

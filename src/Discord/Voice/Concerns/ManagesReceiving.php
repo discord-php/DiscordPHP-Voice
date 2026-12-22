@@ -257,7 +257,7 @@ trait ManagesReceiving
         $this->emit('raw', [$message, $this]);
 
         $ss = $this->speakingStatus->get('ssrc', $voicePacket->getSSRC());
-        /** @var Process */
+        /** @var Process|null */
         $decoder = $this->voiceDecoders[$voicePacket->getSSRC()] ?? null;
 
         if (null === $ss) {
@@ -267,7 +267,8 @@ trait ManagesReceiving
             return;
         }
 
-        if (null === $decoder) {
+        // Past the limit there are no more decoder processes, but the speaker is still heard through FFI.
+        if (null === $decoder && (! isset($this->receiveStreams[$ss->ssrc]) || count($this->voiceDecoders) < self::MAX_DECODERS)) {
             // make a decoder
             if (! isset($this->receiveStreams[$ss->ssrc])) {
                 $this->receiveStreams[$ss->ssrc] = new ReceiveStream(keepData: false);
@@ -319,11 +320,11 @@ trait ManagesReceiving
             }
 
             $this->createDecoder($ss);
-            /** @var Process */
+            /** @var Process|null */
             $decoder = $this->voiceDecoders[$ss->ssrc] ?? null;
         }
 
-        if ($decoder->stdin->isWritable() === false) {
+        if ($decoder?->stdin->isWritable() === false) {
             $this->getLogger()->warning('Decoder stdin is not writable.', ['ssrc' => $ss->ssrc]);
 
             return; // decoder stdin is not writable, cannot write audio data.
@@ -360,7 +361,7 @@ trait ManagesReceiving
             $this->receiveStreams[$ss->ssrc]->writePCM($data);
 
             // Also feed PCM to the OGG encoder process for channel-opus.
-            $decoder->stdin->write($data);
+            $decoder?->stdin->write($data);
         } else {
             // No FFI Opus decoder — pass raw Opus frames for channel-opus only.
             $this->receiveStreams[$ss->ssrc]->writeOpus($voicePacket->decryptedAudio);

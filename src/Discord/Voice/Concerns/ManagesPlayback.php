@@ -245,7 +245,7 @@ trait ManagesPlayback
         $ogg->getPacket()->then(function ($packet) use (&$loops, &$ogg, $deferred, $targetTime) {
             // EOF for Ogg stream.
             if (null === $packet) {
-                $this->reset();
+                $this->endTrack();
                 $deferred->resolve(null);
 
                 return;
@@ -260,7 +260,7 @@ trait ManagesPlayback
                 $this->readOggOpus($deferred, $ogg, $loops);
             });
         }, function () use ($deferred) {
-            $this->reset();
+            $this->endTrack();
             $deferred->resolve(null);
         });
     }
@@ -350,7 +350,7 @@ trait ManagesPlayback
 
             $this->readOpusTimer = $this->getLoop()->addTimer(($this->frameSize - 1) / 1000, fn () => $this->readDCAOpus($deferred));
         }, function () use ($deferred) {
-            $this->reset();
+            $this->endTrack();
             $deferred->resolve(null);
         });
     }
@@ -450,6 +450,20 @@ trait ManagesPlayback
     }
 
     /**
+     * Ends the current track: five frames of silence so listeners' clients do not blur its last sound, then a reset.
+     *
+     * @link https://docs.discord.com/developers/topics/voice-connections#voice-data-interpolation
+     */
+    protected function endTrack(): void
+    {
+        if ($this->speaking) {
+            $this->udp->insertSilence();
+        }
+
+        $this->reset();
+    }
+
+    /**
      * Resets the voice client.
      */
     protected function reset(): void
@@ -465,7 +479,27 @@ trait ManagesPlayback
         $this->streamTime = 0;
         $this->startTime = 0;
         $this->paused = false;
+        $this->pausedAt = null;
         $this->silenceRemaining = 5;
+
+        if (isset($this->udp)) {
+            $this->udp->silenceRemaining = 5;
+        }
+    }
+
+    /**
+     * Tells a new voice gateway connection that this client is speaking, if it is.
+     *
+     * Discord drops audio from a connection that has not said so.
+     *
+     * @internal Called by the voice gateway once a reconnect has a new session.
+     */
+    public function resendSpeaking(): void
+    {
+        if ($speaking = $this->speaking) {
+            $this->speaking = self::NOT_SPEAKING;
+            $this->setSpeaking($speaking);
+        }
     }
 
     /**
@@ -578,6 +612,7 @@ trait ManagesPlayback
         }
 
         $this->paused = true;
+        $this->pausedAt = microtime(true);
         $this->udp->refreshSilenceFrames();
     }
 
@@ -597,7 +632,11 @@ trait ManagesPlayback
         }
 
         $this->paused = false;
-        $this->timestamp = (int) round(microtime(true) * 1000);
+
+        // The RTP clock runs at 48 kHz and keeps going while nothing is sent.
+        $milliseconds = $this->pausedAt === null ? 0 : (int) round((microtime(true) - $this->pausedAt) * 1000);
+        $this->timestamp = ($this->timestamp + max($milliseconds, $this->frameSize) * 48) % 2 ** 32;
+        $this->pausedAt = null;
     }
 
     /**
@@ -611,11 +650,11 @@ trait ManagesPlayback
             throw new \RuntimeException('Audio must be playing to stop it.');
         }
 
-        if (isset($this->buffer)) {
-            $this->buffer->end();
-        }
-        $this->udp->insertSilence();
-        $this->reset();
+        $buffer = $this->buffer ?? null;
+        $this->endTrack();
+
+        // Last, because this settles the track's promise, and whoever waits for it may play the next one.
+        $buffer?->end();
     }
 
     /**

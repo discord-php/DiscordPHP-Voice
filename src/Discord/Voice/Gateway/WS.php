@@ -59,6 +59,19 @@ use React\Promise\PromiseInterface;
  */
 class WS implements GatewayCoordinatorHost
 {
+    /**
+     * The close codes with which Discord takes the client out of the call, and says not to reconnect: disconnected,
+     * rate limited and call terminated.
+     *
+     * @link https://docs.discord.com/developers/topics/opcodes-and-status-codes#voice-voice-close-event-codes
+     */
+    protected const CALL_ENDED_CLOSE_CODES = [4014, 4021, 4022];
+
+    /**
+     * Seconds to wait for another voice server after one of {@see CALL_ENDED_CLOSE_CODES}.
+     */
+    protected const VOICE_SERVER_CHANGE_TIMEOUT = 10;
+
     use HandlesDaveOpcodes;
     use InteractsWithDiscord;
 
@@ -137,12 +150,12 @@ class WS implements GatewayCoordinatorHost
     /**
      * The secret key used for encrypting voice.
      */
-    protected ?string $secretKey;
+    protected ?string $secretKey = null;
 
     /**
      * The raw secret key.
      */
-    protected ?array $rawKey;
+    protected ?array $rawKey = null;
 
     /**
      * The SSRC identifier for the voice connection client.
@@ -187,6 +200,21 @@ class WS implements GatewayCoordinatorHost
     protected ?GatewayCoordinator $coordinator = null;
 
     /**
+     * Whether this connection has closed or been given up.
+     */
+    protected bool $closed = false;
+
+    /**
+     * Whether a newer connection resumed this one's session and now owns its UDP connection and DAVE session.
+     */
+    protected bool $handedOver = false;
+
+    /**
+     * Whether this connection was given up for good, so it must not reconnect.
+     */
+    protected bool $retired = false;
+
+    /**
      * The WebSocket connection for the voice client.
      *
      * This is used to send and receive messages over the WebSocket connection.
@@ -223,6 +251,15 @@ class WS implements GatewayCoordinatorHost
             fn (WebSocket $ws) => $this->handleConnection($ws),
             function (\Throwable $e): void {
                 $this->getLogger()->error('Failed to connect to voice gateway: {error}', ['error' => $e->getMessage()]);
+
+                if ($this->isSuperseded()) {
+                    return;
+                }
+
+                // Nothing will resume the closed connection's session now.
+                $this->vc->resumeFrom?->closeMediaSession();
+                $this->vc->resumeFrom = null;
+                $this->vc->identifyAfresh = true;
                 $this->vc->emit('error', [$e]);
             }
         );
@@ -247,6 +284,12 @@ class WS implements GatewayCoordinatorHost
      */
     public function handleConnection(WebSocket $ws): void
     {
+        if ($this->closed || $this->isSuperseded()) {
+            $ws->close();
+
+            return;
+        }
+
         $this->getLogger()->debug('connected to voice websocket');
 
         $this->udpfac = new SocketFactory(ws: $this);
@@ -413,6 +456,12 @@ class WS implements GatewayCoordinatorHost
 
         /** @var PromiseInterface */
         $this->udpfac->createClient("{$ready->ip}:".$ready->port)->then(function (UDP $client) use ($ready, $ssrc): void {
+            if ($this->closed) {
+                $client->close();
+
+                return;
+            }
+
             $this->vc->udp = $client;
             $client->handleSsrcSending()
                 ->handleHeartbeat()
@@ -467,12 +516,13 @@ class WS implements GatewayCoordinatorHost
             $this->vc->emit('ready', [$this->vc]);
         } else {
             $this->vc->reconnecting = false;
+            $this->vc->identifyAfresh = false;
             $this->vc->emit('resumed', [$this->vc]);
-            # TODO: check if this can fix the reconnect issue
-            //$this->vc->emit('ready', [$this->vc]);
+            $this->vc->resendSpeaking();
         }
 
-        if (! $this->vc->deaf && $this->secretKey) {
+        // Registered while deafened too, since the client may be undeafened later: it drops audio until then.
+        if ($this->secretKey && isset($this->vc->udp)) {
             $this->vc->udp->handleMessages($this->secretKey);
         }
     }
@@ -539,6 +589,12 @@ class WS implements GatewayCoordinatorHost
         $rawVersion = $this->extractProtocolVersion(is_array($data->d) ? $data->d : []);
         if ($rawVersion > 0) {
             $this->daveState->setProtocolVersion($this->resolveDaveProtocolVersion($rawVersion));
+        }
+
+        if ($this->vc->reconnecting) {
+            $this->vc->reconnecting = false;
+            $this->vc->resumeFrom = null;
+            $this->vc->emit('resumed', [$this->vc]);
         }
     }
 
@@ -712,30 +768,53 @@ class WS implements GatewayCoordinatorHost
         $this->getLogger()->warning('voice websocket closed', ['op' => $op, 'reason' => $reason]);
         $this->vc->emit('ws-close', [$op, $reason, $this]);
 
+        if ($this->closed || $this->isSuperseded()) {
+            $this->retire();
+
+            return;
+        }
+
+        $this->closed = true;
         $this->vc->clientsConnected = [];
 
         $this->cancelHeartbeats();
 
-        // Close UDP socket.
-        if (isset($this->vc->udp)) {
-            $this->getLogger()->warning('closing UDP client');
-            $this->vc->udp->close();
+        $critical = in_array($op, Op::getCriticalVoiceCloseCodes()) || $this->vc->userClose;
+        $callEnded = in_array($op, self::CALL_ENDED_CLOSE_CODES, true);
+
+        // Resuming carries on with the same UDP connection, keys and DAVE session, so they stay open for the next
+        // connection. One that closes before it was resumed has failed to: the next identifies afresh.
+        if (! $critical && ! $callEnded && $this->hasMediaSession() && ! ($this->vc->reconnecting && $this->vc->resumeFrom !== null)) {
+            $this->vc->resumeFrom = $this;
+            $this->vc->identifyAfresh = false;
+        } else {
+            $this->vc->resumeFrom = null;
+            $this->vc->identifyAfresh = true;
+            $this->closeMediaSession();
         }
 
-        $this->daveState->close();
         $this->socket->close();
 
         // Don't reconnect on a critical opcode or if closed by user.
-        if (in_array($op, Op::getCriticalVoiceCloseCodes()) || $this?->vc->userClose) {
+        if ($critical) {
             $this->getLogger()->warning('received critical opcode - not reconnecting', ['op' => $op, 'reason' => $reason]);
             VoiceSessions::invalidate($this->discord, $this->vc->channel->guild_id);
             if ($op === Op::CLOSE_INVALID_SESSION) {
                 $this->getLogger()->debug('sessions', ['voice_sessions' => $this->discord->voice_sessions]);
             }
-            // prevent race conditions
-            if ($this->vc->ready) {
-                $this->vc->close();
-            }
+            $this->giveUp();
+
+            return;
+        }
+
+        if ($callEnded) {
+            // Discord closes the old connection like this when it moves the call too, and says where to next.
+            $this->getLogger()->warning('disconnected from the call, waiting for another voice server', ['op' => $op, 'reason' => $reason]);
+            $this->getLoop()->addTimer(self::VOICE_SERVER_CHANGE_TIMEOUT, function (): void {
+                if (! $this->vc->userClose && ! $this->retired && ! $this->isSuperseded()) {
+                    $this->giveUp();
+                }
+            });
 
             return;
         }
@@ -744,12 +823,101 @@ class WS implements GatewayCoordinatorHost
 
         // Retry connect after 2 seconds
         $this->getLoop()->addTimer(2, function (): void {
+            // The client was closed, or moved to another voice server, in the meantime.
+            if ($this->vc->userClose || $this->retired || $this->isSuperseded()) {
+                return;
+            }
+
             $this->vc->reconnecting = true;
             $this->vc->sentLoginFrame = false;
             $this->sentLoginFrame = false;
 
             $this->vc->boot();
         });
+    }
+
+    /**
+     * Closes the client, which has no connection left.
+     */
+    protected function giveUp(): void
+    {
+        // prevent race conditions
+        if ($this->vc->ready) {
+            $this->vc->close();
+        } elseif (! $this->vc->userClose) {
+            // Refused before it was ever ready: whoever is waiting to join has to hear about it.
+            $this->vc->emit('close');
+        }
+    }
+
+    /**
+     * Gives up this connection for good, without reconnecting, along with its UDP connection and DAVE session.
+     *
+     * @internal
+     */
+    public function retire(): void
+    {
+        $this->retired = true;
+
+        if (isset($this->heartbeat)) {
+            $this->getLoop()->cancelTimer($this->heartbeat);
+            $this->heartbeat = null;
+        }
+
+        // Once a newer connection has taken the session over, it is no longer this one's to close.
+        if ($this->vc->resumeFrom !== $this && ! $this->handedOver) {
+            $this->closeMediaSession();
+        }
+
+        if (! $this->closed) {
+            $this->closed = true;
+
+            if (isset($this->socket)) {
+                $this->socket->close();
+            }
+        }
+    }
+
+    /**
+     * Whether the client has moved on to a newer voice gateway connection.
+     */
+    protected function isSuperseded(): bool
+    {
+        return $this->vc->gateway !== null && $this->vc->gateway !== $this;
+    }
+
+    /**
+     * Whether this connection got as far as a session with a key and a UDP connection, which can be resumed.
+     */
+    protected function hasMediaSession(): bool
+    {
+        return $this->secretKey !== null && isset($this->vc->udp->ws) && $this->vc->udp->ws === $this && ! $this->vc->udp->isClosed();
+    }
+
+    /**
+     * Closes the UDP connection, if it is this connection's, and the DAVE session.
+     */
+    protected function closeMediaSession(): void
+    {
+        if (isset($this->vc->udp) && (! isset($this->vc->udp->ws) || $this->vc->udp->ws === $this || ! $this->isSuperseded())) {
+            $this->getLogger()->debug('closing UDP client');
+            $this->vc->udp->close();
+        }
+
+        $this->daveState->close();
+    }
+
+    /**
+     * Takes over the UDP connection, keys and DAVE session of the closed connection being resumed.
+     */
+    protected function takeOverMediaSession(WS $previous): void
+    {
+        $this->daveState = $previous->daveState;
+        $this->secretKey = $previous->secretKey;
+        $this->rawKey = $previous->rawKey;
+        $this->mode = $previous->mode;
+        $this->vc->udp->ws = $this;
+        $previous->handedOver = true;
     }
 
     /**
@@ -796,6 +964,10 @@ class WS implements GatewayCoordinatorHost
 
         // Only a reconnect may resume; initial connects already have the VOICE_STATE_UPDATE session id.
         if ($this->canResume()) {
+            if ($this->vc->resumeFrom !== null && $this->vc->resumeFrom !== $this) {
+                $this->takeOverMediaSession($this->vc->resumeFrom);
+            }
+
             $this->handleResume();
             $this->markLoginFrameSent();
 
@@ -823,13 +995,15 @@ class WS implements GatewayCoordinatorHost
 
     /**
      * Whether this connection should resume rather than identify: only a
-     * reconnect that still has its token and a voice session id may resume.
+     * reconnect that still has its token, a voice session id and the media
+     * session of the connection that closed may resume.
      *
      * @since 8.4.0
      */
     protected function canResume(): bool
     {
         return $this->vc->reconnecting
+            && ! $this->vc->identifyAfresh
             && isset($this->data['token'])
             && null !== VoiceSessions::sessionId($this->discord, $this->vc->channel->guild_id);
     }

@@ -20,6 +20,7 @@ use Discord\Parts\Channel\Channel;
 use Discord\Parts\Part;
 use Discord\Parts\Permissions\RolePermission;
 use Discord\Parts\WebSockets\VoiceServerUpdate;
+use Discord\Parts\WebSockets\VoiceStateUpdate;
 use Discord\Voice\Client;
 use Discord\Voice\Dave\Runtime;
 use Discord\Voice\Manager;
@@ -292,6 +293,72 @@ it('Manager joinChannel uses its own client when none is passed', function (): v
 
     expect($rejected)->toBeNull('promise must not reject on ready');
     expect($resolved)->toBe($client, 'promise must resolve with the VoiceClient');
+});
+
+// ---------------------------------------------------------------------------
+// Test 6 – Once connected, a further VOICE_SERVER_UPDATE is Discord moving the
+//          call to another voice server, and the client has to follow it.
+// ---------------------------------------------------------------------------
+it('Manager passes a later voice server change to the connected client', function (): void {
+    Runtime::configureCallbacks(availabilityOverride: true);
+
+    $sent = [];
+    $discord = makeDiscordForLifecycleTest($this, $sent);
+    $channel = makeChannelForLifecycleTest($this, 'guild-lc6');
+    $manager = new Manager($discord);
+    $discord->voice = $manager;
+    $manager->joinChannel($channel);
+
+    $client = $this->getMockBuilder(Client::class)
+        ->setConstructorArgs([$discord, $channel, null, [], false, false, null, $manager, false])
+        ->onlyMethods(['handleVoiceServerChange'])
+        ->getMock();
+    $client->expects($this->once())
+        ->method('handleVoiceServerChange')
+        ->with(['token' => 'another', 'endpoint' => 'two.discord.gg']);
+    $manager->clients['guild-lc6'] = $client;
+
+    $discord->emit(Event::VOICE_SERVER_UPDATE, [makeVoiceServerUpdateForLifecycleTest('guild-lc6', 'tok', 'one.discord.gg'), $discord]);
+    $client->emit('ready', [$client]);
+
+    $discord->emit(Event::VOICE_SERVER_UPDATE, [makeVoiceServerUpdateForLifecycleTest('other-guild', 'x', 'x.discord.gg'), $discord]);
+    $discord->emit(Event::VOICE_SERVER_UPDATE, [makeVoiceServerUpdateForLifecycleTest('guild-lc6', 'another', 'two.discord.gg'), $discord]);
+
+    $client->emit('close');
+    $discord->emit(Event::VOICE_SERVER_UPDATE, [makeVoiceServerUpdateForLifecycleTest('guild-lc6', 'late', 'three.discord.gg'), $discord]);
+});
+
+// ---------------------------------------------------------------------------
+// Test 7 – A voice state without a channel means someone disconnected the bot.
+// ---------------------------------------------------------------------------
+it('Manager closes the client when the bot is disconnected from the channel', function (): void {
+    Runtime::configureCallbacks(availabilityOverride: true);
+
+    $sent = [];
+    $discord = makeDiscordForLifecycleTest($this, $sent);
+    (new \ReflectionProperty(Discord::class, 'client'))->setValue($discord, new class('bot') {
+        public function __construct(public string $id)
+        {
+        }
+    });
+    $channel = makeChannelForLifecycleTest($this, 'guild-lc7');
+    $manager = new Manager($discord);
+    $discord->voice = $manager;
+
+    $client = $this->getMockBuilder(Client::class)
+        ->setConstructorArgs([$discord, $channel, null, [], false, false, null, $manager, false])
+        ->onlyMethods(['close', 'setData'])
+        ->getMock();
+    $client->expects($this->once())->method('close');
+    $client->expects($this->never())->method('setData');
+    $manager->clients['guild-lc7'] = $client;
+
+    $left = (new \ReflectionClass(VoiceStateUpdate::class))->newInstanceWithoutConstructor();
+    (new \ReflectionProperty(Part::class, 'attributes'))->setValue($left, ['guild_id' => 'guild-lc7', 'user_id' => 'bot', 'channel_id' => null, 'session_id' => 's']);
+
+    $manager->stateUpdate($left, $channel); // Joining: this is about an earlier call
+    $client->ready = true;
+    $manager->stateUpdate($left, $channel);
 });
 
 // ---------------------------------------------------------------------------
