@@ -310,7 +310,7 @@ it('Manager passes a later voice server change to the connected client', functio
     $manager->joinChannel($channel);
 
     $client = $this->getMockBuilder(Client::class)
-        ->setConstructorArgs([$discord, $channel, null, [], false, false, null, $manager, false])
+        ->setConstructorArgs([$discord, $channel, null, [], false, false, null, &$manager, false])
         ->onlyMethods(['handleVoiceServerChange'])
         ->getMock();
     $client->expects($this->once())
@@ -346,7 +346,7 @@ it('Manager closes the client when the bot is disconnected from the channel', fu
     $discord->voice = $manager;
 
     $client = $this->getMockBuilder(Client::class)
-        ->setConstructorArgs([$discord, $channel, null, [], false, false, null, $manager, false])
+        ->setConstructorArgs([$discord, $channel, null, [], false, false, null, &$manager, false])
         ->onlyMethods(['close', 'setData'])
         ->getMock();
     $client->expects($this->once())->method('close');
