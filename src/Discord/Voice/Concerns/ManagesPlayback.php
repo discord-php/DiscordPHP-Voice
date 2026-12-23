@@ -189,7 +189,7 @@ trait ManagesPlayback
             return reject(new \InvalidArgumentException('The stream passed to playOggStream was not an instance of resource, ReactPHP Process, ReactPHP Readable Stream'));
         }
 
-        $deferred = new Deferred();
+        $deferred = $this->playback = new Deferred();
         // Bound to this track's own buffer, so a source that outlives stop() cannot write into the next track.
         $buffer = $this->buffer = new RealBuffer();
         $stream->on('data', fn ($d) => $buffer->write($d));
@@ -286,7 +286,7 @@ trait ManagesPlayback
             return reject(new \Exception('The stream passed to playDCAStream was not an instance of resource, ReactPHP Process, ReactPHP Readable Stream'));
         }
 
-        $deferred = new Deferred();
+        $deferred = $this->playback = new Deferred();
         $buffer = $this->buffer = new RealBuffer($this->getLoop());
         $stream->on('data', fn ($d) => $buffer->write($d));
 
@@ -650,11 +650,30 @@ trait ManagesPlayback
             throw new \RuntimeException('Audio must be playing to stop it.');
         }
 
-        $buffer = $this->buffer ?? null;
+        $settle = $this->detachTrack();
         $this->endTrack();
 
-        // Last, because this settles the track's promise, and whoever waits for it may play the next one.
-        $buffer?->end();
+        // Last, because whoever waits for the track's promise may play the next one.
+        $settle();
+    }
+
+    /**
+     * Lets go of the current track. Calling what this returns settles the track's promise.
+     *
+     * Ending the buffer does that only while a packet is being read. Between two packets, and in the half
+     * second before the first one, nothing is left to do it once the frame timer is cancelled.
+     */
+    protected function detachTrack(): \Closure
+    {
+        $buffer = $this->buffer ?? null;
+        $playback = $this->playback;
+        $this->buffer = null;
+        $this->playback = null;
+
+        return static function () use ($buffer, $playback): void {
+            $buffer?->end();
+            $playback?->resolve(null);
+        };
     }
 
     /**

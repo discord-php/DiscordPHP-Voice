@@ -188,6 +188,30 @@ it('leaves a process the caller passed in running', function (): void {
         ->and($process->stdout->isReadable())->toBeTrue();
 });
 
+it('settles the promise of a track that is stopped between two packets', function (string $play): void {
+    $vc = makeVcForMemoryTest();
+    connectMemoryTestVoice($vc);
+    $settled = 0;
+    $next = null;
+
+    $vc->{$play}(new ThroughStream())->then(function () use ($vc, &$settled, &$next): void {
+        $settled++;
+        $next = $vc->playOggStream(new ThroughStream());
+        $next->then(null, static fn () => null);
+    });
+    // The header has been read, so nothing is waiting on the buffer: only the frame timer is left.
+    $vc->buffer = null;
+    (new \ReflectionMethod($vc, 'scheduleFirstFrame'))->invoke($vc, static fn () => null);
+
+    $vc->stop();
+
+    expect($settled)->toBe(1)
+        ->and($next)->not->toBeNull()
+        ->and($vc->speaking)->toBe(VoiceClient::MICROPHONE, 'the next track must survive the stop');
+
+    $vc->stop();
+})->with(['playOggStream', 'playDCAStream']);
+
 // ---------------------------------------------------------------------------
 // Reconnecting
 // ---------------------------------------------------------------------------
