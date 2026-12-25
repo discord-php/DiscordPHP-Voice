@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+            <title>DiscordPHP-Voice Documentation</title>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="../">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png"/>
+    <link rel="icon" href="images/favicon.ico"/>
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/base.css">
+            <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/template.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.0/css/all.min.css" integrity="sha256-ybRkN9dBjhcS2qrW1z+hfCxq+1aBdwyQM5wlQoQVt/0=" crossorigin="anonymous" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/themes/prism-okaidia.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/plugins/line-numbers/prism-line-numbers.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/plugins/line-highlight/prism-line-highlight.css">
+                <script src="https://cdn.jsdelivr.net/npm/fuse.js@3.4.6"></script>
+        <script src="https://cdn.jsdelivr.net/npm/css-vars-ponyfill@2"></script>
+        <script src="js/template.js"></script>
+        <script src="js/search.js"></script>
+        <script defer src="js/searchIndex.js"></script>
+    </head>
+<body id="top">
+    <header class="phpdocumentor-header phpdocumentor-section">
+    <h1 class="phpdocumentor-title"><a href="" class="phpdocumentor-title__link">DiscordPHP-Voice Documentation</a></h1>
+    <input class="phpdocumentor-header__menu-button" type="checkbox" id="menu-button" name="menu-button" />
+    <label class="phpdocumentor-header__menu-icon" for="menu-button">
+        <i class="fas fa-bars"></i>
+    </label>
+    <section data-search-form class="phpdocumentor-search">
+    <label>
+        <span class="visually-hidden">Search for</span>
+        <svg class="phpdocumentor-search__icon" width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="7.5" cy="7.5" r="6.5" stroke="currentColor" stroke-width="2"/>
+            <line x1="12.4892" y1="12.2727" x2="19.1559" y2="18.9393" stroke="currentColor" stroke-width="3"/>
+        </svg>
+        <input type="search" class="phpdocumentor-field phpdocumentor-search__field" placeholder="Loading .." disabled />
+    </label>
+</section>
+
+    <nav class="phpdocumentor-topnav">
+    <ul class="phpdocumentor-topnav__menu">
+        </ul>
+</nav>
+</header>
+
+    <main class="phpdocumentor">
+        <div class="phpdocumentor-section">
+            <input class="phpdocumentor-sidebar__menu-button" type="checkbox" id="sidebar-button" name="sidebar-button" />
+<label class="phpdocumentor-sidebar__menu-icon" for="sidebar-button">
+    Menu
+</label>
+<aside class="phpdocumentor-column -three phpdocumentor-sidebar">
+                    <section class="phpdocumentor-sidebar__category -namespaces">
+            <h2 class="phpdocumentor-sidebar__category-header">Namespaces</h2>
+                                    <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="namespaces/discord.html" class="">Discord</a>
+</h4>
+    <ul class="phpdocumentor-list">
+                    <li>
+                <a href="namespaces/discord-factory.html" class="">Factory</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/discord-parts.html" class="">Parts</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/discord-voice.html" class="">Voice</a>
+                
+            </li>
+                    <li>
+                <a href="namespaces/discord-websockets.html" class="">WebSockets</a>
+                
+            </li>
+            </ul>
+
+                        </section>
+                <section class="phpdocumentor-sidebar__category -packages">
+            <h2 class="phpdocumentor-sidebar__category-header">Packages</h2>
+                                    <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="packages/Application.html" class="">Application</a>
+</h4>
+
+                        </section>
+            
+    <section class="phpdocumentor-sidebar__category -reports">
+        <h2 class="phpdocumentor-sidebar__category-header">Reports</h2>
+                <h3 class="phpdocumentor-sidebar__root-package"><a href="reports/deprecated.html">Deprecated</a></h3>
+        <h3 class="phpdocumentor-sidebar__root-package"><a href="reports/errors.html">Errors</a></h3>
+        <h3 class="phpdocumentor-sidebar__root-package"><a href="reports/markers.html">Markers</a></h3>
+    </section>
+
+    <section class="phpdocumentor-sidebar__category -indices">
+        <h2 class="phpdocumentor-sidebar__category-header">Indices</h2>
+        <h3 class="phpdocumentor-sidebar__root-package"><a href="indices/files.html">Files</a></h3>
+    </section>
+</aside>
+
+            <div class="phpdocumentor-column -nine phpdocumentor-content">
+                                <section>
+                                        <ul class="phpdocumentor-breadcrumbs">
+            <li class="phpdocumentor-breadcrumb"><a href="namespaces/discord.html">Discord</a></li>
+            <li class="phpdocumentor-breadcrumb"><a href="namespaces/discord-voice.html">Voice</a></li>
+            <li class="phpdocumentor-breadcrumb"><a href="namespaces/discord-voice-rigmesh.html">Rigmesh</a></li>
+    </ul>
+
+    <article class="phpdocumentor-element -class">
+        <h2 class="phpdocumentor-content__title">
+    RigmeshAudioBridge
+
+    
+            <div class="phpdocumentor-element__package">
+            in package
+            <ul class="phpdocumentor-breadcrumbs">
+                                    <li class="phpdocumentor-breadcrumb"><a href="packages/Application.html">Application</a></li>
+                            </ul>
+        </div>
+    
+    
+    </h2>
+
+<div class="phpdocumentor-label-line">
+
+
+</div>
+
+        <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">36</span>
+
+    </aside>
+
+            <p class="phpdocumentor-summary">Bidirectional PCM audio bridge between a DiscordPHP-Voice {@see VoiceClient}
+and a Rigmesh audio device or mixer bus (48 kHz, stereo, signed 16-bit LE).</p>
+
+
+    <section class="phpdocumentor-description"><p>Outbound pulls 20 ms frames from Rigmesh into <code class="prettyprint">VoiceClient::playRawStream()</code>.
+Inbound forwards decoded Discord PCM frames to a fixed device or per-user
+routed strip with bounded backpressure so the event loop never stalls.</p>
+</section>
+
+
+
+    
+    
+<h3 id="toc">
+    Table of Contents
+    <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#toc" class="headerlink"><i class="fas fa-link"></i></a>
+
+</h3>
+
+
+
+
+
+
+
+<h4 id="toc-constants">
+    Constants
+    <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#toc-constants" class="headerlink"><i class="fas fa-link"></i></a>
+
+</h4>
+<dl class="phpdocumentor-table-of-contents">
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_CHANNELS">CHANNELS</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 2                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_FRAME_BYTES">FRAME_BYTES</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 3840                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_FRAME_INTERVAL_SECONDS">FRAME_INTERVAL_SECONDS</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 0.02                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_FRAME_SAMPLES">FRAME_SAMPLES</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 960                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_MAX_CONSECUTIVE_ERRORS">MAX_CONSECUTIVE_ERRORS</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 10                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_MAX_PENDING_WRITES">MAX_PENDING_WRITES</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 8                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_SAMPLE_RATE_HZ">SAMPLE_RATE_HZ</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 48000                            </span>
+</dt>
+
+    </dl>
+
+
+<h4 id="toc-properties">
+    Properties
+    <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#toc-properties" class="headerlink"><i class="fas fa-link"></i></a>
+
+</h4>
+<dl class="phpdocumentor-table-of-contents">
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_framesDropped">$framesDropped</a>
+    <span>
+                        &nbsp;: int            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_framesRead">$framesRead</a>
+    <span>
+                        &nbsp;: int            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_framesWritten">$framesWritten</a>
+    <span>
+                        &nbsp;: int            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundAttached">$inboundAttached</a>
+    <span>
+                        &nbsp;: bool            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundChannels">$inboundChannels</a>
+    <span>
+                        &nbsp;: int            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundRouter">$inboundRouter</a>
+    <span>
+                        &nbsp;: <abbr title="\Closure">Closure</abbr>|null            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundSampleRateHz">$inboundSampleRateHz</a>
+    <span>
+                        &nbsp;: int            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_ipcClient">$ipcClient</a>
+    <span>
+                        &nbsp;: <a href="classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html"><abbr title="\Discord\Voice\Rigmesh\RigmeshIpcClient">RigmeshIpcClient</abbr></a>|null            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_localMixer">$localMixer</a>
+    <span>
+                        &nbsp;: <a href="classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html"><abbr title="\Discord\Voice\Rigmesh\RigmeshLocalMixerAdapter">RigmeshLocalMixerAdapter</abbr></a>|null            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_logger">$logger</a>
+    <span>
+                        &nbsp;: <abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>|null            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_loop">$loop</a>
+    <span>
+                        &nbsp;: <abbr title="\React\EventLoop\LoopInterface">LoopInterface</abbr>            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_outboundStreams">$outboundStreams</a>
+    <span>
+                        &nbsp;: array&lt;string|int, <abbr title="\React\Stream\ThroughStream">ThroughStream</abbr>&gt;            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_outboundTimers">$outboundTimers</a>
+    <span>
+                        &nbsp;: array&lt;string|int, <abbr title="\React\EventLoop\TimerInterface">TimerInterface</abbr>&gt;            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_pendingWrites">$pendingWrites</a>
+    <span>
+                        &nbsp;: int            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_readErrors">$readErrors</a>
+    <span>
+                        &nbsp;: int            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_silencePads">$silencePads</a>
+    <span>
+                        &nbsp;: int            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_writeErrors">$writeErrors</a>
+    <span>
+                        &nbsp;: int            </span>
+</dt>
+
+    </dl>
+
+<h4 id="toc-methods">
+    Methods
+    <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#toc-methods" class="headerlink"><i class="fas fa-link"></i></a>
+
+</h4>
+<dl class="phpdocumentor-table-of-contents">
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method___construct">__construct()</a>
+    <span>
+                                &nbsp;: mixed    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_attachInbound">attachInbound()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Attaches inbound Discord voice forwarding to a fixed Rigmesh device ID or a
+per-user router callback `fn (string $userId, int $ssrc): ?string`.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_createOutboundPcmStream">createOutboundPcmStream()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\Stream\ThroughStream">ThroughStream</abbr>    </span>
+</dt>
+<dd>Creates a readable 20 ms s16le stereo PCM stream fed from a Rigmesh audio device.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_detachInbound">detachInbound()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Detaches inbound Discord PCM forwarding without closing existing outbound streams.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_getStats">getStats()</a>
+    <span>
+                                &nbsp;: array{inbound_attached: bool, active_outbound_streams: int, pending_writes: int, frames_read: int, frames_written: int, frames_dropped: int, read_errors: int, write_errors: int, silence_pads: int}    </span>
+</dt>
+<dd>Returns bounded operational counters only — never audio bytes, user IDs, or tokens.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_handleInboundPcm">handleInboundPcm()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Forwards a decoded inbound Discord PCM frame to the configured Rigmesh device.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_stop">stop()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Detaches inbound forwarding and stops all active outbound timers and streams.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_streamDeviceToVoice">streamDeviceToVoice()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, mixed&gt;    </span>
+</dt>
+<dd>Streams audio from a Rigmesh device or bus into a DiscordPHP-Voice {@see VoiceClient}.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_configureOptionalMixMinus">configureOptionalMixMinus()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Applies optional mix-minus exclusion on either the local mixer adapter or IPC client.</dd>
+
+    </dl>
+
+
+
+        
+    <section class="phpdocumentor-constants">
+        <h3 class="phpdocumentor-elements__header" id="constants">
+            Constants
+            <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constants" class="headerlink"><i class="fas fa-link"></i></a>
+
+        </h3>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_CHANNELS">
+        CHANNELS
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_CHANNELS" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">39</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">CHANNELS</span>
+    = <span class="phpdocumentor-signature__default-value">2</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_FRAME_BYTES">
+        FRAME_BYTES
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_FRAME_BYTES" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">41</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">FRAME_BYTES</span>
+    = <span class="phpdocumentor-signature__default-value">3840</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_FRAME_INTERVAL_SECONDS">
+        FRAME_INTERVAL_SECONDS
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_FRAME_INTERVAL_SECONDS" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">42</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">FRAME_INTERVAL_SECONDS</span>
+    = <span class="phpdocumentor-signature__default-value">0.02</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_FRAME_SAMPLES">
+        FRAME_SAMPLES
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_FRAME_SAMPLES" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">40</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">FRAME_SAMPLES</span>
+    = <span class="phpdocumentor-signature__default-value">960</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_MAX_CONSECUTIVE_ERRORS">
+        MAX_CONSECUTIVE_ERRORS
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_MAX_CONSECUTIVE_ERRORS" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">44</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">MAX_CONSECUTIVE_ERRORS</span>
+    = <span class="phpdocumentor-signature__default-value">10</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_MAX_PENDING_WRITES">
+        MAX_PENDING_WRITES
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_MAX_PENDING_WRITES" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">43</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">MAX_PENDING_WRITES</span>
+    = <span class="phpdocumentor-signature__default-value">8</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_SAMPLE_RATE_HZ">
+        SAMPLE_RATE_HZ
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_SAMPLE_RATE_HZ" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">38</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">SAMPLE_RATE_HZ</span>
+    = <span class="phpdocumentor-signature__default-value">48000</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+            </section>
+
+        
+    <section class="phpdocumentor-properties">
+        <h3 class="phpdocumentor-elements__header" id="properties">
+            Properties
+            <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#properties" class="headerlink"><i class="fas fa-link"></i></a>
+
+        </h3>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_framesDropped">
+        $framesDropped
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_framesDropped" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">65</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">int</span>
+    <span class="phpdocumentor-signature__name">$framesDropped</span>
+     = <span class="phpdocumentor-signature__default-value">0</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_framesRead">
+        $framesRead
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_framesRead" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">63</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">int</span>
+    <span class="phpdocumentor-signature__name">$framesRead</span>
+     = <span class="phpdocumentor-signature__default-value">0</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_framesWritten">
+        $framesWritten
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_framesWritten" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">64</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">int</span>
+    <span class="phpdocumentor-signature__name">$framesWritten</span>
+     = <span class="phpdocumentor-signature__default-value">0</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_inboundAttached">
+        $inboundAttached
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundAttached" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">51</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">bool</span>
+    <span class="phpdocumentor-signature__name">$inboundAttached</span>
+     = <span class="phpdocumentor-signature__default-value">false</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_inboundChannels">
+        $inboundChannels
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundChannels" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">54</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">int</span>
+    <span class="phpdocumentor-signature__name">$inboundChannels</span>
+     = <span class="phpdocumentor-signature__default-value">self::CHANNELS</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_inboundRouter">
+        $inboundRouter
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundRouter" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">52</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type"><abbr title="\Closure">Closure</abbr>|null</span>
+    <span class="phpdocumentor-signature__name">$inboundRouter</span>
+     = <span class="phpdocumentor-signature__default-value">null</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_inboundSampleRateHz">
+        $inboundSampleRateHz
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundSampleRateHz" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">53</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">int</span>
+    <span class="phpdocumentor-signature__name">$inboundSampleRateHz</span>
+     = <span class="phpdocumentor-signature__default-value">self::SAMPLE_RATE_HZ</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_ipcClient">
+        $ipcClient
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_ipcClient" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">46</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type"><a href="classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html"><abbr title="\Discord\Voice\Rigmesh\RigmeshIpcClient">RigmeshIpcClient</abbr></a>|null</span>
+    <span class="phpdocumentor-signature__name">$ipcClient</span>
+    </code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_localMixer">
+        $localMixer
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_localMixer" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">47</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type"><a href="classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html"><abbr title="\Discord\Voice\Rigmesh\RigmeshLocalMixerAdapter">RigmeshLocalMixerAdapter</abbr></a>|null</span>
+    <span class="phpdocumentor-signature__name">$localMixer</span>
+    </code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_logger">
+        $logger
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_logger" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">49</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type"><abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>|null</span>
+    <span class="phpdocumentor-signature__name">$logger</span>
+    </code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_loop">
+        $loop
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_loop" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">48</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type"><abbr title="\React\EventLoop\LoopInterface">LoopInterface</abbr></span>
+    <span class="phpdocumentor-signature__name">$loop</span>
+    </code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_outboundStreams">
+        $outboundStreams
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_outboundStreams" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">61</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, <abbr title="\React\Stream\ThroughStream">ThroughStream</abbr>&gt;</span>
+    <span class="phpdocumentor-signature__name">$outboundStreams</span>
+     = <span class="phpdocumentor-signature__default-value">[]</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_outboundTimers">
+        $outboundTimers
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_outboundTimers" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">58</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, <abbr title="\React\EventLoop\TimerInterface">TimerInterface</abbr>&gt;</span>
+    <span class="phpdocumentor-signature__name">$outboundTimers</span>
+     = <span class="phpdocumentor-signature__default-value">[]</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_pendingWrites">
+        $pendingWrites
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_pendingWrites" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">55</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">int</span>
+    <span class="phpdocumentor-signature__name">$pendingWrites</span>
+     = <span class="phpdocumentor-signature__default-value">0</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_readErrors">
+        $readErrors
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_readErrors" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">66</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">int</span>
+    <span class="phpdocumentor-signature__name">$readErrors</span>
+     = <span class="phpdocumentor-signature__default-value">0</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_silencePads">
+        $silencePads
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_silencePads" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">68</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">int</span>
+    <span class="phpdocumentor-signature__name">$silencePads</span>
+     = <span class="phpdocumentor-signature__default-value">0</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_writeErrors">
+        $writeErrors
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_writeErrors" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">67</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">int</span>
+    <span class="phpdocumentor-signature__name">$writeErrors</span>
+     = <span class="phpdocumentor-signature__default-value">0</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+            </section>
+
+            <section class="phpdocumentor-methods">
+        <h3 class="phpdocumentor-elements__header" id="methods">
+            Methods
+            <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#methods" class="headerlink"><i class="fas fa-link"></i></a>
+
+        </h3>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method___construct">
+        __construct()
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method___construct" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">70</span>
+
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type"><a href="classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html"><abbr title="\Discord\Voice\Rigmesh\RigmeshIpcClient">RigmeshIpcClient</abbr></a>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$ipcClient</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\React\EventLoop\LoopInterface">LoopInterface</abbr>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$loop</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$logger</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html"><abbr title="\Discord\Voice\Rigmesh\RigmeshLocalMixerAdapter">RigmeshLocalMixerAdapter</abbr></a>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$localMixer</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$ipcClient</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html"><abbr title="\Discord\Voice\Rigmesh\RigmeshIpcClient">RigmeshIpcClient</abbr></a>|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$loop</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\React\EventLoop\LoopInterface">LoopInterface</abbr>|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$logger</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$localMixer</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html"><abbr title="\Discord\Voice\Rigmesh\RigmeshLocalMixerAdapter">RigmeshLocalMixerAdapter</abbr></a>|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_attachInbound">
+        attachInbound()
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_attachInbound" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">333</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Attaches inbound Discord voice forwarding to a fixed Rigmesh device ID or a
+per-user router callback `fn (string $userId, int $ssrc): ?string`.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">attachInbound</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string|callable(string, int): Array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$targetDevice</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$options</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$targetDevice</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|callable(string, int): Array</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$options</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, mixed&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_createOutboundPcmStream">
+        createOutboundPcmStream()
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_createOutboundPcmStream" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">97</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Creates a readable 20 ms s16le stereo PCM stream fed from a Rigmesh audio device.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">createOutboundPcmStream</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$deviceId</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$options</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Stream\ThroughStream">ThroughStream</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Options:</p>
+<ul>
+<li><code class="prettyprint">frame_samples</code> (int, default 960)</li>
+<li><code class="prettyprint">sample_rate_hz</code> (int, default 48000)</li>
+<li><code class="prettyprint">channels</code> (int, default 2)</li>
+<li><code class="prettyprint">interval_seconds</code> (float, default 0.02)</li>
+<li><code class="prettyprint">pad_silence</code> (bool, default true)</li>
+<li><code class="prettyprint">max_errors</code> (int, default 10)</li>
+<li><code class="prettyprint">read_handler</code> (callable(string, int, int, int): PromiseInterface|string) optional custom puller</li>
+</ul>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$deviceId</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Rigmesh device ID (e.g. <code class="prettyprint">virt-stream-out</code>, <code class="prettyprint">mic-1</code>).</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$options</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, mixed&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\Stream\ThroughStream">ThroughStream</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_detachInbound">
+        detachInbound()
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_detachInbound" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">424</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Detaches inbound Discord PCM forwarding without closing existing outbound streams.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">detachInbound</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getStats">
+        getStats()
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_getStats" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">467</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Returns bounded operational counters only — never audio bytes, user IDs, or tokens.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">getStats</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{inbound_attached: bool, active_outbound_streams: int, pending_writes: int, frames_read: int, frames_written: int, frames_dropped: int, read_errors: int, write_errors: int, silence_pads: int}</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array{inbound_attached: bool, active_outbound_streams: int, pending_writes: int, frames_read: int, frames_written: int, frames_dropped: int, read_errors: int, write_errors: int, silence_pads: int}</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_handleInboundPcm">
+        handleInboundPcm()
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_handleInboundPcm" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">362</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Forwards a decoded inbound Discord PCM frame to the configured Rigmesh device.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">handleInboundPcm</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pcmS16le</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$userId</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$ssrc</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Uses bounded backpressure (<abbr title="\Discord\Voice\Rigmesh\MAX_PENDING_WRITES">MAX_PENDING_WRITES</abbr>) so slow IPC writes drop
+excess frames instead of blocking or leaking memory on the DiscordPHP loop.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$pcmS16le</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$userId</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$ssrc</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_stop">
+        stop()
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_stop" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">433</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Detaches inbound forwarding and stops all active outbound timers and streams.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">stop</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_streamDeviceToVoice">
+        streamDeviceToVoice()
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_streamDeviceToVoice" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">288</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Streams audio from a Rigmesh device or bus into a DiscordPHP-Voice {@see VoiceClient}.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">streamDeviceToVoice</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Discord-Voice-VoiceClient.html"><abbr title="\Discord\Voice\VoiceClient">VoiceClient</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$vc</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$deviceId</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$options</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, mixed&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Optionally configures mix-minus exclusion before starting playback when both
+<code class="prettyprint">mix_minus_bus</code> and <code class="prettyprint">mix_minus_exclude_strip</code> options are provided.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$vc</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Discord-Voice-VoiceClient.html"><abbr title="\Discord\Voice\VoiceClient">VoiceClient</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$deviceId</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$options</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, mixed&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, mixed&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_configureOptionalMixMinus">
+        configureOptionalMixMinus()
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_configureOptionalMixMinus" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php"><a href="files/src-discord-voice-rigmesh-rigmeshaudiobridge.html"><abbr title="src/Discord/Voice/Rigmesh/RigmeshAudioBridge.php">RigmeshAudioBridge.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">487</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Applies optional mix-minus exclusion on either the local mixer adapter or IPC client.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">configureOptionalMixMinus</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$options</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$options</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+    
+</article>
+            </section>
+
+        
+    </article>
+                                </section>
+                <section class="phpdocumentor-on-this-page__sidebar">
+                                
+    <section class="phpdocumentor-on-this-page__content">
+        <strong class="phpdocumentor-on-this-page__title">On this page</strong>
+
+        <ul class="phpdocumentor-list -clean">
+            <li class="phpdocumentor-on-this-page-section__title">Table Of Contents</li>
+            <li>
+                <ul class="phpdocumentor-list -clean">
+                                        <li><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#toc-constants">Constants</a></li>
+                                                            <li><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#toc-properties">Properties</a></li>
+                                                            <li><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#toc-methods">Methods</a></li>
+                                    </ul>
+            </li>
+                            <li class="phpdocumentor-on-this-page-section__title">Constants</li>
+                <li>
+                    <ul class="phpdocumentor-list -clean">
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_CHANNELS">CHANNELS</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_FRAME_BYTES">FRAME_BYTES</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_FRAME_INTERVAL_SECONDS">FRAME_INTERVAL_SECONDS</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_FRAME_SAMPLES">FRAME_SAMPLES</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_MAX_CONSECUTIVE_ERRORS">MAX_CONSECUTIVE_ERRORS</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_MAX_PENDING_WRITES">MAX_PENDING_WRITES</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_SAMPLE_RATE_HZ">SAMPLE_RATE_HZ</a></li>
+                                            </ul>
+                </li>
+            
+                            <li class="phpdocumentor-on-this-page-section__title">Properties</li>
+                <li>
+                    <ul class="phpdocumentor-list -clean">
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_framesDropped">$framesDropped</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_framesRead">$framesRead</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_framesWritten">$framesWritten</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundAttached">$inboundAttached</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundChannels">$inboundChannels</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundRouter">$inboundRouter</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundSampleRateHz">$inboundSampleRateHz</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_ipcClient">$ipcClient</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_localMixer">$localMixer</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_logger">$logger</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_loop">$loop</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_outboundStreams">$outboundStreams</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_outboundTimers">$outboundTimers</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_pendingWrites">$pendingWrites</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_readErrors">$readErrors</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_silencePads">$silencePads</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_writeErrors">$writeErrors</a></li>
+                                            </ul>
+                </li>
+            
+                        <li class="phpdocumentor-on-this-page-section__title">Methods</li>
+            <li>
+                <ul class="phpdocumentor-list -clean">
+                                            <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method___construct">__construct()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_attachInbound">attachInbound()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_createOutboundPcmStream">createOutboundPcmStream()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_detachInbound">detachInbound()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_getStats">getStats()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_handleInboundPcm">handleInboundPcm()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_stop">stop()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_streamDeviceToVoice">streamDeviceToVoice()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_configureOptionalMixMinus">configureOptionalMixMinus()</a></li>
+                                    </ul>
+            </li>
+                    </ul>
+    </section>
+
+                </section>
+                            </div>
+            <section data-search-results class="phpdocumentor-search-results phpdocumentor-search-results--hidden">
+    <section class="phpdocumentor-search-results__dialog">
+        <header class="phpdocumentor-search-results__header">
+            <h2 class="phpdocumentor-search-results__title">Search results</h2>
+            <button class="phpdocumentor-search-results__close"><i class="fas fa-times"></i></button>
+        </header>
+        <section class="phpdocumentor-search-results__body">
+            <ul class="phpdocumentor-search-results__entries"></ul>
+        </section>
+    </section>
+</section>
+        </div>
+        <a href="classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#top" class="phpdocumentor-back-to-top"><i class="fas fa-chevron-circle-up"></i></a>
+
+    </main>
+
+    <script>
+        cssVars({});
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/plugins/line-highlight/prism-line-highlight.min.js"></script>
+</body>
+</html>

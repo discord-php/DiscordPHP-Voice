@@ -215,6 +215,21 @@ handling events, sending messages, and managing the voice connection state.</p>
 </dt>
 <dd>Dispatch table mapping Discord Voice Gateway opcodes to handler methods.</dd>
 
+            <dt class="phpdocumentor-table-of-contents__entry -constant -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#constant_CALL_ENDED_CLOSE_CODES">CALL_ENDED_CLOSE_CODES</a>
+    <span>
+        &nbsp;: mixed&nbsp;= [4014, 4021, 4022]                            </span>
+</dt>
+<dd>The close codes with which Discord takes the client out of the call, and says not to reconnect: disconnected,
+rate limited and call terminated.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#constant_VOICE_SERVER_CHANGE_TIMEOUT">VOICE_SERVER_CHANGE_TIMEOUT</a>
+    <span>
+        &nbsp;: mixed&nbsp;= 10                            </span>
+</dt>
+<dd>Seconds to wait for another voice server after one of {@see CALL_ENDED_CLOSE_CODES}.</dd>
+
     </dl>
 
 
@@ -251,6 +266,13 @@ handling events, sending messages, and managing the voice connection state.</p>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_closed">$closed</a>
+    <span>
+                        &nbsp;: bool            </span>
+</dt>
+<dd>Whether this connection has closed or been given up.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_coordinator">$coordinator</a>
     <span>
                         &nbsp;: <a href="classes/Discord-Voice-Dave-GatewayCoordinator.html"><abbr title="\Discord\Voice\Dave\GatewayCoordinator">GatewayCoordinator</abbr></a>|null            </span>
@@ -269,6 +291,13 @@ handling events, sending messages, and managing the voice connection state.</p>
     <span>
                         &nbsp;: <abbr title="\Discord\Discord">Discord</abbr>|null            </span>
 </dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_handedOver">$handedOver</a>
+    <span>
+                        &nbsp;: bool            </span>
+</dt>
+<dd>Whether a newer connection resumed this one&#039;s session and now owns its UDP connection and DAVE session.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_hbInterval">$hbInterval</a>
@@ -304,6 +333,13 @@ handling events, sending messages, and managing the voice connection state.</p>
                         &nbsp;: array&lt;string|int, mixed&gt;|null            </span>
 </dt>
 <dd>The raw secret key.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_retired">$retired</a>
+    <span>
+                        &nbsp;: bool            </span>
+</dt>
+<dd>Whether this connection was given up for good, so it must not reconnect.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#property_secretKey">$secretKey</a>
@@ -501,7 +537,15 @@ handling events, sending messages, and managing the voice connection state.</p>
                                 &nbsp;: bool    </span>
 </dt>
 <dd>Whether this connection should resume rather than identify: only a
-reconnect that still has its token and a voice session id may resume.</dd>
+reconnect that still has its token, a voice session id and the media
+session of the connection that closed may resume.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_closeMediaSession">closeMediaSession()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Closes the UDP connection, if it is this connection&#039;s, and the DAVE session.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_extractProtocolVersion">extractProtocolVersion()</a>
@@ -515,6 +559,13 @@ reconnect that still has its token and a voice session id may resume.</dd>
                                 &nbsp;: <a href="classes/Discord-Voice-Dave-GatewayCoordinator.html"><abbr title="\Discord\Voice\Dave\GatewayCoordinator">GatewayCoordinator</abbr></a>    </span>
 </dt>
 <dd>Returns the GatewayCoordinator, creating it lazily if needed.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_giveUp">giveUp()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Closes the client, which has no connection left.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_handleBinaryVoiceMessage">handleBinaryVoiceMessage()</a>
@@ -678,11 +729,25 @@ reconnect that still has its token and a voice session id may resume.</dd>
 <dd>Handles undocumented voice opcodes not intended for use by bots.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_hasMediaSession">hasMediaSession()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Whether this connection got as far as a session with a key and a UDP connection, which can be resumed.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_initializeDaveRuntimeState">initializeDaveRuntimeState()</a>
     <span>
                                 &nbsp;: bool    </span>
 </dt>
 <dd>Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::initializeDaveRuntimeState()}.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_isSuperseded">isSuperseded()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Whether the client has moved on to a newer voice gateway connection.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_logReceivedPart">logReceivedPart()</a>
@@ -734,6 +799,13 @@ reconnect that still has its token and a voice session id may resume.</dd>
 <dd>Delegates to {@see \Discord\Voice\Dave\GatewayCoordinator::sendDaveKeyPackage()}.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_takeOverMediaSession">takeOverMediaSession()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Takes over the UDP connection, keys and DAVE session of the closed connection being resumed.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Voice-Gateway-WS.html#method_withSeqAck">withSeqAck()</a>
     <span>
                                 &nbsp;: array&lt;string, mixed&gt;    </span>
@@ -762,7 +834,7 @@ resumes carry from voice gateway v8.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">68</span>
+    <span class="phpdocumentor-element-found-in__line">81</span>
 
     </aside>
 
@@ -793,7 +865,7 @@ resumes carry from voice gateway v8.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">76</span>
+    <span class="phpdocumentor-element-found-in__line">89</span>
 
     </aside>
 
@@ -839,7 +911,7 @@ resumes carry from voice gateway v8.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">83</span>
+    <span class="phpdocumentor-element-found-in__line">96</span>
 
     </aside>
 
@@ -858,6 +930,82 @@ resumes carry from voice gateway v8.</dd>
         <section class="phpdocumentor-description"><p>Method name indexed by opcode constant.</p>
 </section>
 
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -protected ">
+    <h4 class="phpdocumentor-element__name" id="constant_CALL_ENDED_CLOSE_CODES">
+        CALL_ENDED_CLOSE_CODES
+        <a href="classes/Discord-Voice-Gateway-WS.html#constant_CALL_ENDED_CLOSE_CODES" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">68</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The close codes with which Discord takes the client out of the call, and says not to reconnect: disconnected,
+rate limited and call terminated.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">CALL_ENDED_CLOSE_CODES</span>
+    = <span class="phpdocumentor-signature__default-value">[4014, 4021, 4022]</span>
+</code>
+
+
+    
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="constant_CALL_ENDED_CLOSE_CODES_tags">
+        Tags
+        <a href="classes/Discord-Voice-Gateway-WS.html#constant_CALL_ENDED_CLOSE_CODES_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">link</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                        <a class="phpdocumentor-tag-link" href="https://docs.discord.com/developers/topics/opcodes-and-status-codes#voice-voice-close-event-codes"> https://docs.discord.com/developers/topics/opcodes-and-status-codes#voice-voice-close-event-codes </a>
+                                    </dd>
+                        </dl>
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -protected ">
+    <h4 class="phpdocumentor-element__name" id="constant_VOICE_SERVER_CHANGE_TIMEOUT">
+        VOICE_SERVER_CHANGE_TIMEOUT
+        <a href="classes/Discord-Voice-Gateway-WS.html#constant_VOICE_SERVER_CHANGE_TIMEOUT" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">73</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Seconds to wait for another voice server after one of {@see CALL_ENDED_CLOSE_CODES}.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">VOICE_SERVER_CHANGE_TIMEOUT</span>
+    = <span class="phpdocumentor-signature__default-value">10</span>
+</code>
+
+
+    
+    
     
 
         
@@ -888,7 +1036,7 @@ resumes carry from voice gateway v8.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">197</span>
+    <span class="phpdocumentor-element-found-in__line">225</span>
 
     </aside>
 
@@ -925,7 +1073,7 @@ resumes carry from voice gateway v8.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">135</span>
+    <span class="phpdocumentor-element-found-in__line">148</span>
 
     </aside>
 
@@ -979,7 +1127,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">150</span>
+    <span class="phpdocumentor-element-found-in__line">163</span>
 
     </aside>
 
@@ -1017,7 +1165,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">195</span>
+    <span class="phpdocumentor-element-found-in__line">223</span>
 
     </aside>
 
@@ -1044,6 +1192,44 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
             -protected
                                                                     "
 >
+    <h4 class="phpdocumentor-element__name" id="property_closed">
+        $closed
+        <a href="classes/Discord-Voice-Gateway-WS.html#property_closed" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">205</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Whether this connection has closed or been given up.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">bool</span>
+    <span class="phpdocumentor-signature__name">$closed</span>
+     = <span class="phpdocumentor-signature__default-value">false</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
     <h4 class="phpdocumentor-element__name" id="property_coordinator">
         $coordinator
         <a href="classes/Discord-Voice-Gateway-WS.html#property_coordinator" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1054,7 +1240,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">187</span>
+    <span class="phpdocumentor-element-found-in__line">200</span>
 
     </aside>
 
@@ -1092,7 +1278,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">177</span>
+    <span class="phpdocumentor-element-found-in__line">190</span>
 
     </aside>
 
@@ -1130,7 +1316,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">196</span>
+    <span class="phpdocumentor-element-found-in__line">224</span>
 
     </aside>
 
@@ -1157,6 +1343,44 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
             -protected
                                                                     "
 >
+    <h4 class="phpdocumentor-element__name" id="property_handedOver">
+        $handedOver
+        <a href="classes/Discord-Voice-Gateway-WS.html#property_handedOver" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">210</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Whether a newer connection resumed this one&#039;s session and now owns its UDP connection and DAVE session.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">bool</span>
+    <span class="phpdocumentor-signature__name">$handedOver</span>
+     = <span class="phpdocumentor-signature__default-value">false</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
     <h4 class="phpdocumentor-element__name" id="property_hbInterval">
         $hbInterval
         <a href="classes/Discord-Voice-Gateway-WS.html#property_hbInterval" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1167,7 +1391,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">165</span>
+    <span class="phpdocumentor-element-found-in__line">178</span>
 
     </aside>
 
@@ -1205,7 +1429,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">172</span>
+    <span class="phpdocumentor-element-found-in__line">185</span>
 
     </aside>
 
@@ -1245,7 +1469,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">160</span>
+    <span class="phpdocumentor-element-found-in__line">173</span>
 
     </aside>
 
@@ -1283,7 +1507,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">182</span>
+    <span class="phpdocumentor-element-found-in__line">195</span>
 
     </aside>
 
@@ -1321,7 +1545,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">145</span>
+    <span class="phpdocumentor-element-found-in__line">158</span>
 
     </aside>
 
@@ -1332,7 +1556,45 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
         <span class="phpdocumentor-signature__visibility">protected</span>
             <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;|null</span>
     <span class="phpdocumentor-signature__name">$rawKey</span>
-    </code>
+     = <span class="phpdocumentor-signature__default-value">null</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_retired">
+        $retired
+        <a href="classes/Discord-Voice-Gateway-WS.html#property_retired" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">215</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Whether this connection was given up for good, so it must not reconnect.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">bool</span>
+    <span class="phpdocumentor-signature__name">$retired</span>
+     = <span class="phpdocumentor-signature__default-value">false</span></code>
 
     
     
@@ -1359,7 +1621,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">140</span>
+    <span class="phpdocumentor-element-found-in__line">153</span>
 
     </aside>
 
@@ -1370,7 +1632,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
         <span class="phpdocumentor-signature__visibility">protected</span>
             <span class="phpdocumentor-signature__type">string|null</span>
     <span class="phpdocumentor-signature__name">$secretKey</span>
-    </code>
+     = <span class="phpdocumentor-signature__default-value">null</span></code>
 
     
     
@@ -1397,7 +1659,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">155</span>
+    <span class="phpdocumentor-element-found-in__line">168</span>
 
     </aside>
 
@@ -1435,7 +1697,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">118</span>
+    <span class="phpdocumentor-element-found-in__line">131</span>
 
     </aside>
 
@@ -1473,7 +1735,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">113</span>
+    <span class="phpdocumentor-element-found-in__line">126</span>
 
     </aside>
 
@@ -1511,7 +1773,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">125</span>
+    <span class="phpdocumentor-element-found-in__line">138</span>
 
     </aside>
 
@@ -1568,7 +1830,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">194</span>
+    <span class="phpdocumentor-element-found-in__line">222</span>
 
     </aside>
 
@@ -1629,7 +1891,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">920</span>
+    <span class="phpdocumentor-element-found-in__line">1095</span>
 
     </aside>
 
@@ -1668,7 +1930,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">326</span>
+    <span class="phpdocumentor-element-found-in__line">369</span>
 
     </aside>
 
@@ -1703,7 +1965,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">682</span>
+    <span class="phpdocumentor-element-found-in__line">739</span>
 
     </aside>
 
@@ -1742,7 +2004,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">688</span>
+    <span class="phpdocumentor-element-found-in__line">745</span>
 
     </aside>
 
@@ -1898,7 +2160,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">342</span>
+    <span class="phpdocumentor-element-found-in__line">385</span>
 
     </aside>
 
@@ -1937,7 +2199,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">334</span>
+    <span class="phpdocumentor-element-found-in__line">377</span>
 
     </aside>
 
@@ -1976,7 +2238,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">578</span>
+    <span class="phpdocumentor-element-found-in__line">635</span>
 
     </aside>
 
@@ -2021,7 +2283,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">709</span>
+    <span class="phpdocumentor-element-found-in__line">766</span>
 
     </aside>
 
@@ -2077,7 +2339,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">665</span>
+    <span class="phpdocumentor-element-found-in__line">722</span>
 
     </aside>
 
@@ -2122,7 +2384,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">248</span>
+    <span class="phpdocumentor-element-found-in__line">285</span>
 
     </aside>
 
@@ -2167,7 +2429,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">501</span>
+    <span class="phpdocumentor-element-found-in__line">551</span>
 
     </aside>
 
@@ -2212,7 +2474,7 @@ description (op 4); see <a href="classes/Discord-Voice-Rtp-EncryptionMode.html#m
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">790</span>
+    <span class="phpdocumentor-element-found-in__line">959</span>
 
     </aside>
 
@@ -2263,7 +2525,7 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">240</span>
+    <span class="phpdocumentor-element-found-in__line">277</span>
 
     </aside>
 
@@ -2326,7 +2588,7 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">301</span>
+    <span class="phpdocumentor-element-found-in__line">344</span>
 
     </aside>
 
@@ -2371,7 +2633,7 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">309</span>
+    <span class="phpdocumentor-element-found-in__line">352</span>
 
     </aside>
 
@@ -2423,7 +2685,7 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">696</span>
+    <span class="phpdocumentor-element-found-in__line">753</span>
 
     </aside>
 
@@ -2458,7 +2720,7 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">769</span>
+    <span class="phpdocumentor-element-found-in__line">938</span>
 
     </aside>
 
@@ -2507,12 +2769,13 @@ to establish the voice connection.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">829</span>
+    <span class="phpdocumentor-element-found-in__line">1003</span>
 
     </aside>
 
         <p class="phpdocumentor-summary">Whether this connection should resume rather than identify: only a
-reconnect that still has its token and a voice session id may resume.</p>
+reconnect that still has its token, a voice session id and the media
+session of the connection that closed may resume.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
@@ -2553,6 +2816,41 @@ reconnect that still has its token and a voice session id may resume.</p>
             -protected
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_closeMediaSession">
+        closeMediaSession()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_closeMediaSession" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">900</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Closes the UDP connection, if it is this connection&#039;s, and the DAVE session.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">closeMediaSession</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_extractProtocolVersion">
         extractProtocolVersion()
         <a href="classes/Discord-Voice-Gateway-WS.html#method_extractProtocolVersion" class="headerlink"><i class="fas fa-link"></i></a>
@@ -2561,7 +2859,7 @@ reconnect that still has its token and a voice session id may resume.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">631</span>
+    <span class="phpdocumentor-element-found-in__line">688</span>
 
     </aside>
 
@@ -2609,7 +2907,7 @@ reconnect that still has its token and a voice session id may resume.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">353</span>
+    <span class="phpdocumentor-element-found-in__line">396</span>
 
     </aside>
 
@@ -2643,6 +2941,41 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
             -protected
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_giveUp">
+        giveUp()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_giveUp" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">842</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Closes the client, which has no connection left.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">giveUp</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_handleBinaryVoiceMessage">
         handleBinaryVoiceMessage()
         <a href="classes/Discord-Voice-Gateway-WS.html#method_handleBinaryVoiceMessage" class="headerlink"><i class="fas fa-link"></i></a>
@@ -2651,7 +2984,7 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">365</span>
+    <span class="phpdocumentor-element-found-in__line">408</span>
 
     </aside>
 
@@ -2696,7 +3029,7 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">550</span>
+    <span class="phpdocumentor-element-found-in__line">606</span>
 
     </aside>
 
@@ -2741,7 +3074,7 @@ exercise DAVE methods without explicitly injecting the coordinator.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">566</span>
+    <span class="phpdocumentor-element-found-in__line">622</span>
 
     </aside>
 
@@ -3291,7 +3624,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">588</span>
+    <span class="phpdocumentor-element-found-in__line">645</span>
 
     </aside>
 
@@ -3336,7 +3669,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">515</span>
+    <span class="phpdocumentor-element-found-in__line">565</span>
 
     </aside>
 
@@ -3381,7 +3714,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">598</span>
+    <span class="phpdocumentor-element-found-in__line">655</span>
 
     </aside>
 
@@ -3426,7 +3759,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">394</span>
+    <span class="phpdocumentor-element-found-in__line">437</span>
 
     </aside>
 
@@ -3479,7 +3812,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">869</span>
+    <span class="phpdocumentor-element-found-in__line">1044</span>
 
     </aside>
 
@@ -3514,7 +3847,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">533</span>
+    <span class="phpdocumentor-element-found-in__line">583</span>
 
     </aside>
 
@@ -3559,7 +3892,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">436</span>
+    <span class="phpdocumentor-element-found-in__line">485</span>
 
     </aside>
 
@@ -3604,7 +3937,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">485</span>
+    <span class="phpdocumentor-element-found-in__line">535</span>
 
     </aside>
 
@@ -3651,7 +3984,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">624</span>
+    <span class="phpdocumentor-element-found-in__line">681</span>
 
     </aside>
 
@@ -3688,6 +4021,45 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
             -protected
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_hasMediaSession">
+        hasMediaSession()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_hasMediaSession" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">892</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Whether this connection got as far as a session with a key and a UDP connection, which can be resumed.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">hasMediaSession</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_initializeDaveRuntimeState">
         initializeDaveRuntimeState()
         <a href="classes/Discord-Voice-Gateway-WS.html#method_initializeDaveRuntimeState" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3696,7 +4068,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">643</span>
+    <span class="phpdocumentor-element-found-in__line">700</span>
 
     </aside>
 
@@ -3744,6 +4116,45 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
             -protected
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_isSuperseded">
+        isSuperseded()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_isSuperseded" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">884</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Whether the client has moved on to a newer voice gateway connection.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">isSuperseded</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_logReceivedPart">
         logReceivedPart()
         <a href="classes/Discord-Voice-Gateway-WS.html#method_logReceivedPart" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3752,7 +4163,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">612</span>
+    <span class="phpdocumentor-element-found-in__line">669</span>
 
     </aside>
 
@@ -3831,7 +4242,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">841</span>
+    <span class="phpdocumentor-element-found-in__line">1016</span>
 
     </aside>
 
@@ -3880,7 +4291,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">759</span>
+    <span class="phpdocumentor-element-found-in__line">928</span>
 
     </aside>
 
@@ -3939,7 +4350,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">655</span>
+    <span class="phpdocumentor-element-found-in__line">712</span>
 
     </aside>
 
@@ -3984,7 +4395,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">671</span>
+    <span class="phpdocumentor-element-found-in__line">728</span>
 
     </aside>
 
@@ -4023,7 +4434,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">637</span>
+    <span class="phpdocumentor-element-found-in__line">694</span>
 
     </aside>
 
@@ -4072,7 +4483,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">649</span>
+    <span class="phpdocumentor-element-found-in__line">706</span>
 
     </aside>
 
@@ -4099,6 +4510,51 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
             -protected
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_takeOverMediaSession">
+        takeOverMediaSession()
+        <a href="classes/Discord-Voice-Gateway-WS.html#method_takeOverMediaSession" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">913</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Takes over the UDP connection, keys and DAVE session of the closed connection being resumed.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">takeOverMediaSession</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Discord-Voice-Gateway-WS.html"><abbr title="\Discord\Voice\Gateway\WS">WS</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$previous</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$previous</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Discord-Voice-Gateway-WS.html"><abbr title="\Discord\Voice\Gateway\WS">WS</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_withSeqAck">
         withSeqAck()
         <a href="classes/Discord-Voice-Gateway-WS.html#method_withSeqAck" class="headerlink"><i class="fas fa-link"></i></a>
@@ -4107,7 +4563,7 @@ need to join or rejoin a session we generate and send a fresh key package.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Voice/Gateway/WS.php"><a href="files/src-discord-voice-gateway-ws.html"><abbr title="src/Discord/Voice/Gateway/WS.php">WS.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">857</span>
+    <span class="phpdocumentor-element-found-in__line">1032</span>
 
     </aside>
 
@@ -4182,6 +4638,8 @@ resumes carry from voice gateway v8.</p>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#constant_MAX_DAVE_PROTOCOL_VERSION">MAX_DAVE_PROTOCOL_VERSION</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#constant_OP_MEDIA_SINK_WANTS">OP_MEDIA_SINK_WANTS</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#constant_VOICE_OP_HANDLERS">VOICE_OP_HANDLERS</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#constant_CALL_ENDED_CLOSE_CODES">CALL_ENDED_CLOSE_CODES</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#constant_VOICE_SERVER_CHANGE_TIMEOUT">VOICE_SERVER_CHANGE_TIMEOUT</a></li>
                                             </ul>
                 </li>
             
@@ -4192,14 +4650,17 @@ resumes carry from voice gateway v8.</p>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_mode">$mode</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_ssrc">$ssrc</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_vc">$vc</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_closed">$closed</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_coordinator">$coordinator</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_daveState">$daveState</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_discord">$discord</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_handedOver">$handedOver</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_hbInterval">$hbInterval</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_hbSequence">$hbSequence</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_heartbeat">$heartbeat</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_maxDaveProtocolVersion">$maxDaveProtocolVersion</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_rawKey">$rawKey</a></li>
+                                                    <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_retired">$retired</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_secretKey">$secretKey</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_sentLoginFrame">$sentLoginFrame</a></li>
                                                     <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#property_socket">$socket</a></li>
@@ -4233,8 +4694,10 @@ resumes carry from voice gateway v8.</p>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_sendHeartbeat">sendHeartbeat()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_cancelHeartbeats">cancelHeartbeats()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_canResume">canResume()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_closeMediaSession">closeMediaSession()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_extractProtocolVersion">extractProtocolVersion()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_getCoordinator">getCoordinator()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_giveUp">giveUp()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleBinaryVoiceMessage">handleBinaryVoiceMessage()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleClientConnect">handleClientConnect()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleClientDisconnect">handleClientDisconnect()</a></li>
@@ -4258,7 +4721,9 @@ resumes carry from voice gateway v8.</p>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleSessionDescription">handleSessionDescription()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleSpeaking">handleSpeaking()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_handleUndocumented">handleUndocumented()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_hasMediaSession">hasMediaSession()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_initializeDaveRuntimeState">initializeDaveRuntimeState()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_isSuperseded">isSuperseded()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_logReceivedPart">logReceivedPart()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_markLoginFrameSent">markLoginFrameSent()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_payloadDataForLog">payloadDataForLog()</a></li>
@@ -4266,6 +4731,7 @@ resumes carry from voice gateway v8.</p>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_resolveDaveGroupId">resolveDaveGroupId()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_resolveDaveProtocolVersion">resolveDaveProtocolVersion()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_sendDaveKeyPackage">sendDaveKeyPackage()</a></li>
+                                            <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_takeOverMediaSession">takeOverMediaSession()</a></li>
                                             <li class=""><a href="classes/Discord-Voice-Gateway-WS.html#method_withSeqAck">withSeqAck()</a></li>
                                     </ul>
             </li>

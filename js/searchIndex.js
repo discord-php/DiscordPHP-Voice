@@ -501,6 +501,71 @@ Search.appendIndex(
             "summary": "The\u0020Discord\u0020voice\u0020client.",
             "url": "classes/Discord-Voice-Client.html"
         },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh",
+            "name": "IntegratesRigmesh",
+            "summary": "Optional\u0020Rigmesh\u0020integration\u0020concern\u0020for\u0020\u007B\u0040see\u0020\\Discord\\Voice\\VoiceClient\u007D.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh\u003A\u003AsetRigmeshBridge\u0028\u0029",
+            "name": "setRigmeshBridge",
+            "summary": "Attaches\u0020\u0028or\u0020clears\u0029\u0020a\u0020\u007B\u0040see\u0020RigmeshAudioBridge\u007D\u0020on\u0020this\u0020voice\u0020client.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html#method_setRigmeshBridge"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh\u003A\u003AgetRigmeshBridge\u0028\u0029",
+            "name": "getRigmeshBridge",
+            "summary": "Returns\u0020the\u0020currently\u0020attached\u0020\u007B\u0040see\u0020RigmeshAudioBridge\u007D,\u0020if\u0020any.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html#method_getRigmeshBridge"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh\u003A\u003AdetachRigmeshBridge\u0028\u0029",
+            "name": "detachRigmeshBridge",
+            "summary": "Stops\u0020and\u0020detaches\u0020any\u0020attached\u0020\u007B\u0040see\u0020RigmeshAudioBridge\u007D.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html#method_detachRigmeshBridge"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh\u003A\u003AsetRigmeshOffload\u0028\u0029",
+            "name": "setRigmeshOffload",
+            "summary": "Attaches\u0020\u0028or\u0020clears\u0029\u0020a\u0020\u007B\u0040see\u0020RigmeshVoiceOffload\u007D\u0020helper\u0020on\u0020this\u0020voice\u0020client.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html#method_setRigmeshOffload"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh\u003A\u003AgetRigmeshOffload\u0028\u0029",
+            "name": "getRigmeshOffload",
+            "summary": "Returns\u0020the\u0020currently\u0020attached\u0020\u007B\u0040see\u0020RigmeshVoiceOffload\u007D\u0020helper,\u0020if\u0020any.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html#method_getRigmeshOffload"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh\u003A\u003AplayRigmeshDevice\u0028\u0029",
+            "name": "playRigmeshDevice",
+            "summary": "Streams\u0020a\u0020Rigmesh\u0020audio\u0020device\u0020or\u0020mixer\u0020bus\u0020into\u0020this\u0020Discord\u0020voice\u0020channel.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html#method_playRigmeshDevice"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh\u003A\u003AbridgeToRigmesh\u0028\u0029",
+            "name": "bridgeToRigmesh",
+            "summary": "Routes\u0020decoded\u0020inbound\u0020Discord\u0020voice\u0020PCM\u0020to\u0020a\u0020Rigmesh\u0020device\u0020or\u0020per\u002Duser\u0020strip\u0020callback.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html#method_bridgeToRigmesh"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh\u003A\u003AplayRigmeshTts\u0028\u0029",
+            "name": "playRigmeshTts",
+            "summary": "Synthesizes\u0020speech\u0020via\u0020an\u0020optional\u0020Rigmesh\u0020offload\u0020backend\u0020and\u0020plays\u0020it\u0020here.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html#method_playRigmeshTts"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh\u003A\u003AplayFileWithRigmeshOffload\u0028\u0029",
+            "name": "playFileWithRigmeshOffload",
+            "summary": "Plays\u0020a\u0020local\u0020file\u0020using\u0020Rigmesh\u0020offload\u0020transcoding\u0020when\u0020available,\u0020falling\nback\u0020seamlessly\u0020to\u0020\u007B\u0040see\u0020playFile\u0028\u0029\u007D\u0020on\u0020any\u0020offload\u0020miss,\u0020timeout,\u0020or\u0020URL.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html#method_playFileWithRigmeshOffload"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh\u003A\u003AforwardInboundPcmToRigmesh\u0028\u0029",
+            "name": "forwardInboundPcmToRigmesh",
+            "summary": "Fast\u0020no\u002Dop\u0020forwarding\u0020hook\u0020invoked\u0020by\u0020\u007B\u0040see\u0020ManagesReceiving\u007D\u0020on\u0020inbound\u0020PCM\u0020frames.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html#method_forwardInboundPcmToRigmesh"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh\u003A\u003A\u0024rigmeshBridge",
+            "name": "rigmeshBridge",
+            "summary": "Optional\u0020bidirectional\u0020PCM\u0020bridge\u0020to\u0020a\u0020Rigmesh\u0020node.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html#property_rigmeshBridge"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\IntegratesRigmesh\u003A\u003A\u0024rigmeshOffload",
+            "name": "rigmeshOffload",
+            "summary": "Optional\u0020fail\u002Dsoft\u0020TTS\/transcode\u0020offload\u0020helper.",
+            "url": "classes/Discord-Voice-Concerns-IntegratesRigmesh.html#property_rigmeshOffload"
+        },                {
             "fqsen": "\\Discord\\Voice\\Concerns\\InteractsWithDiscord",
             "name": "InteractsWithDiscord",
             "summary": "Shared\u0020access\u0020to\u0020the\u0020DiscordPHP\u0020client\u0027s\u0020runtime\u0020services\u0020for\u0020classes\u0020that\nhold\u0020it\u0020in\u0020a\u0020\u0060\u0024discord\u0060\u0020property\u003A\u0020the\u0020client\u0020itself,\u0020its\u0020logger\u0020and\u0020its\u0020loop.",
@@ -576,6 +641,16 @@ Search.appendIndex(
             "summary": "Starts\u0020the\u0020playback\u0020clock\u0020and\u0020sends\u0020the\u0020first\u0020frame\u0020after\u0020half\u0020a\u0020second,\nwhich\u0020gives\u0020the\u0020buffer\u0020time\u0020to\u0020fill.",
             "url": "classes/Discord-Voice-Concerns-ManagesPlayback.html#method_scheduleFirstFrame"
         },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\ManagesPlayback\u003A\u003AstopPlaybackProcess\u0028\u0029",
+            "name": "stopPlaybackProcess",
+            "summary": "Stops\u0020the\u0020ffmpeg\u0020process\u0020started\u0020by\u0020\u007B\u0040see\u0020playFile\u0028\u0029\u007D\u0020or\u0020\u007B\u0040see\u0020playRawStream\u0028\u0029\u007D,\u0020if\u0020any.",
+            "url": "classes/Discord-Voice-Concerns-ManagesPlayback.html#method_stopPlaybackProcess"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\ManagesPlayback\u003A\u003AendTrack\u0028\u0029",
+            "name": "endTrack",
+            "summary": "Ends\u0020the\u0020current\u0020track\u003A\u0020five\u0020frames\u0020of\u0020silence\u0020so\u0020listeners\u0027\u0020clients\u0020do\u0020not\u0020blur\u0020its\u0020last\u0020sound,\u0020then\u0020a\u0020reset.",
+            "url": "classes/Discord-Voice-Concerns-ManagesPlayback.html#method_endTrack"
+        },                {
             "fqsen": "\\Discord\\Voice\\Concerns\\ManagesPlayback\u003A\u003Areset\u0028\u0029",
             "name": "reset",
             "summary": "Resets\u0020the\u0020voice\u0020client.",
@@ -615,6 +690,11 @@ Search.appendIndex(
             "name": "stop",
             "summary": "Stops\u0020the\u0020current\u0020sound.",
             "url": "classes/Discord-Voice-Concerns-ManagesPlayback.html#method_stop"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Concerns\\ManagesPlayback\u003A\u003AdetachTrack\u0028\u0029",
+            "name": "detachTrack",
+            "summary": "Lets\u0020go\u0020of\u0020the\u0020current\u0020track.\u0020Calling\u0020what\u0020this\u0020returns\u0020settles\u0020the\u0020track\u0027s\u0020promise.",
+            "url": "classes/Discord-Voice-Concerns-ManagesPlayback.html#method_detachTrack"
         },                {
             "fqsen": "\\Discord\\Voice\\Concerns\\ManagesPlayback\u003A\u003AgetDbVolume\u0028\u0029",
             "name": "getDbVolume",
@@ -1786,6 +1866,26 @@ Search.appendIndex(
             "summary": "Thrown\u0020when\u0020the\u0020installed\u0020DCA\u0020version\u0020is\u0020outdated.",
             "url": "classes/Discord-Voice-Exceptions-Libraries-OutdatedDCAException.html"
         },                {
+            "fqsen": "\\Discord\\Voice\\Exceptions\\Libraries\\RigmeshNotAvailableException",
+            "name": "RigmeshNotAvailableException",
+            "summary": "Thrown\u0020when\u0020an\u0020optional\u0020Rigmesh\u0020integration\u0020feature\u0020is\u0020invoked\u0020while\u0020the\nlocal\u0020Rigmesh\u0020daemon\u0020IPC\u0020endpoint\u0020or\u0020optional\u0020Composer\u0020package\u0020is\u0020unavailable.",
+            "url": "classes/Discord-Voice-Exceptions-Libraries-RigmeshNotAvailableException.html"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Exceptions\\Libraries\\RigmeshNotAvailableException\u003A\u003AipcUnavailable\u0028\u0029",
+            "name": "ipcUnavailable",
+            "summary": "Creates\u0020an\u0020exception\u0020for\u0020an\u0020unavailable\u0020local\u0020Rigmesh\u0020IPC\u0020endpoint.",
+            "url": "classes/Discord-Voice-Exceptions-Libraries-RigmeshNotAvailableException.html#method_ipcUnavailable"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Exceptions\\Libraries\\RigmeshNotAvailableException\u003A\u003ApackageNotInstalled\u0028\u0029",
+            "name": "packageNotInstalled",
+            "summary": "Creates\u0020an\u0020exception\u0020when\u0020an\u0020optional\u0020PHP\u00208.6\u002B\u0020Rigmesh\u0020package\u0020is\u0020not\u0020installed.",
+            "url": "classes/Discord-Voice-Exceptions-Libraries-RigmeshNotAvailableException.html#method_packageNotInstalled"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Exceptions\\Libraries\\RigmeshNotAvailableException\u003A\u003AfromRuntimeError\u0028\u0029",
+            "name": "fromRuntimeError",
+            "summary": "Creates\u0020an\u0020exception\u0020from\u0020a\u0020runtime\u0020error\u0020description.",
+            "url": "classes/Discord-Voice-Exceptions-Libraries-RigmeshNotAvailableException.html#method_fromRuntimeError"
+        },                {
             "fqsen": "\\Discord\\Voice\\Exceptions\\VoiceException",
             "name": "VoiceException",
             "summary": "Marker\u0020interface\u0020for\u0020all\u0020DiscordPHP\u002DVoice\u0020exceptions.",
@@ -2026,6 +2126,31 @@ Search.appendIndex(
             "summary": "Handles\u0020the\u0020close\u0020event\u0020of\u0020the\u0020WebSocket\u0020connection.",
             "url": "classes/Discord-Voice-Gateway-WS.html#method_handleClose"
         },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AgiveUp\u0028\u0029",
+            "name": "giveUp",
+            "summary": "Closes\u0020the\u0020client,\u0020which\u0020has\u0020no\u0020connection\u0020left.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#method_giveUp"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AisSuperseded\u0028\u0029",
+            "name": "isSuperseded",
+            "summary": "Whether\u0020the\u0020client\u0020has\u0020moved\u0020on\u0020to\u0020a\u0020newer\u0020voice\u0020gateway\u0020connection.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#method_isSuperseded"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AhasMediaSession\u0028\u0029",
+            "name": "hasMediaSession",
+            "summary": "Whether\u0020this\u0020connection\u0020got\u0020as\u0020far\u0020as\u0020a\u0020session\u0020with\u0020a\u0020key\u0020and\u0020a\u0020UDP\u0020connection,\u0020which\u0020can\u0020be\u0020resumed.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#method_hasMediaSession"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AcloseMediaSession\u0028\u0029",
+            "name": "closeMediaSession",
+            "summary": "Closes\u0020the\u0020UDP\u0020connection,\u0020if\u0020it\u0020is\u0020this\u0020connection\u0027s,\u0020and\u0020the\u0020DAVE\u0020session.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#method_closeMediaSession"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AtakeOverMediaSession\u0028\u0029",
+            "name": "takeOverMediaSession",
+            "summary": "Takes\u0020over\u0020the\u0020UDP\u0020connection,\u0020keys\u0020and\u0020DAVE\u0020session\u0020of\u0020the\u0020closed\u0020connection\u0020being\u0020resumed.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#method_takeOverMediaSession"
+        },                {
             "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003ApayloadDataForLog\u0028\u0029",
             "name": "payloadDataForLog",
             "summary": "The\u0020payload\u0027s\u0020\u0060d\u0060\u0020as\u0020plain\u0020arrays,\u0020for\u0020log\u0020context.",
@@ -2043,7 +2168,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AcanResume\u0028\u0029",
             "name": "canResume",
-            "summary": "Whether\u0020this\u0020connection\u0020should\u0020resume\u0020rather\u0020than\u0020identify\u003A\u0020only\u0020a\nreconnect\u0020that\u0020still\u0020has\u0020its\u0020token\u0020and\u0020a\u0020voice\u0020session\u0020id\u0020may\u0020resume.",
+            "summary": "Whether\u0020this\u0020connection\u0020should\u0020resume\u0020rather\u0020than\u0020identify\u003A\u0020only\u0020a\nreconnect\u0020that\u0020still\u0020has\u0020its\u0020token,\u0020a\u0020voice\u0020session\u0020id\u0020and\u0020the\u0020media\nsession\u0020of\u0020the\u0020connection\u0020that\u0020closed\u0020may\u0020resume.",
             "url": "classes/Discord-Voice-Gateway-WS.html#method_canResume"
         },                {
             "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AmarkLoginFrameSent\u0028\u0029",
@@ -2065,6 +2190,16 @@ Search.appendIndex(
             "name": "__debugInfo",
             "summary": "Redacts\u0020sensitive\u0020cryptographic\u0020material\u0020from\u0020debug\u0020output.",
             "url": "classes/Discord-Voice-Gateway-WS.html#method___debugInfo"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003ACALL_ENDED_CLOSE_CODES",
+            "name": "CALL_ENDED_CLOSE_CODES",
+            "summary": "The\u0020close\u0020codes\u0020with\u0020which\u0020Discord\u0020takes\u0020the\u0020client\u0020out\u0020of\u0020the\u0020call,\u0020and\u0020says\u0020not\u0020to\u0020reconnect\u003A\u0020disconnected,\nrate\u0020limited\u0020and\u0020call\u0020terminated.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#constant_CALL_ENDED_CLOSE_CODES"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AVOICE_SERVER_CHANGE_TIMEOUT",
+            "name": "VOICE_SERVER_CHANGE_TIMEOUT",
+            "summary": "Seconds\u0020to\u0020wait\u0020for\u0020another\u0020voice\u0020server\u0020after\u0020one\u0020of\u0020\u007B\u0040see\u0020CALL_ENDED_CLOSE_CODES\u007D.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#constant_VOICE_SERVER_CHANGE_TIMEOUT"
         },                {
             "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003AMAX_DAVE_PROTOCOL_VERSION",
             "name": "MAX_DAVE_PROTOCOL_VERSION",
@@ -2151,6 +2286,21 @@ Search.appendIndex(
             "summary": "The\u0020DAVE\u0020gateway\u0020coordinator\u0020for\u0020this\u0020voice\u0020connection.",
             "url": "classes/Discord-Voice-Gateway-WS.html#property_coordinator"
         },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003A\u0024closed",
+            "name": "closed",
+            "summary": "Whether\u0020this\u0020connection\u0020has\u0020closed\u0020or\u0020been\u0020given\u0020up.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#property_closed"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003A\u0024handedOver",
+            "name": "handedOver",
+            "summary": "Whether\u0020a\u0020newer\u0020connection\u0020resumed\u0020this\u0020one\u0027s\u0020session\u0020and\u0020now\u0020owns\u0020its\u0020UDP\u0020connection\u0020and\u0020DAVE\u0020session.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#property_handedOver"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003A\u0024retired",
+            "name": "retired",
+            "summary": "Whether\u0020this\u0020connection\u0020was\u0020given\u0020up\u0020for\u0020good,\u0020so\u0020it\u0020must\u0020not\u0020reconnect.",
+            "url": "classes/Discord-Voice-Gateway-WS.html#property_retired"
+        },                {
             "fqsen": "\\Discord\\Voice\\Gateway\\WS\u003A\u003A\u0024vc",
             "name": "vc",
             "summary": "",
@@ -2201,6 +2351,11 @@ Search.appendIndex(
             "summary": "Removes\u0020all\u0020gateway\u0020listeners\u0020for\u0020a\u0020guild.",
             "url": "classes/Discord-Voice-Manager.html#method_removeAllListeners"
         },                {
+            "fqsen": "\\Discord\\Voice\\Manager\u003A\u003AlistenForServerChange\u0028\u0029",
+            "name": "listenForServerChange",
+            "summary": "Follows\u0020the\u0020connected\u0020client\u0020to\u0020another\u0020voice\u0020server\u0020when\u0020Discord\u0020moves\u0020the\u0020call.",
+            "url": "classes/Discord-Voice-Manager.html#method_listenForServerChange"
+        },                {
             "fqsen": "\\Discord\\Voice\\Manager\u003A\u003AstateUpdate\u0028\u0029",
             "name": "stateUpdate",
             "summary": "Handles\u0020the\u0020voice\u0020state\u0020update\u0020event\u0020to\u0020update\u0020session\u0020information\u0020for\u0020the\u0020voice\u0020client.",
@@ -2220,6 +2375,11 @@ Search.appendIndex(
             "name": "serverListeners",
             "summary": "",
             "url": "classes/Discord-Voice-Manager.html#property_serverListeners"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Manager\u003A\u003A\u0024serverChangeListeners",
+            "name": "serverChangeListeners",
+            "summary": "Listeners\u0020for\u0020a\u0020voice\u0020server\u0020change\u0020once\u0020connected,\u0020keyed\u0020by\u0020guild\u0020ID.",
+            "url": "classes/Discord-Voice-Manager.html#property_serverChangeListeners"
         },                {
             "fqsen": "\\Discord\\Voice\\Manager\u003A\u003A\u0024discord",
             "name": "discord",
@@ -2596,6 +2756,11 @@ Search.appendIndex(
             "summary": "The\u0020pause\u0020buffer.",
             "url": "classes/Discord-Voice-RecieveStream.html#property_opusPauseBuffer"
         },                {
+            "fqsen": "\\Discord\\Voice\\RecieveStream\u003A\u003A\u0024keepData",
+            "name": "keepData",
+            "summary": "Whether\u0020everything\u0020written\u0020is\u0020kept\u0020in\u0020\u0060\u0024pcmData\u0060\u0020and\u0020\u0060\u0024opusData\u0060.",
+            "url": "classes/Discord-Voice-RecieveStream.html#property_keepData"
+        },                {
             "fqsen": "\\Discord\\Voice\\Recording\\RecordingFormat",
             "name": "RecordingFormat",
             "summary": "Represents\u0020the\u0020output\u0020format\u0020for\u0020voice\u0020recording.",
@@ -2695,6 +2860,701 @@ Search.appendIndex(
             "name": "path",
             "summary": "",
             "url": "classes/Discord-Voice-Recording-WavWriter.html#property_path"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\IpcDiscovery",
+            "name": "IpcDiscovery",
+            "summary": "Discovers\u0020a\u0020running\u0020local\u0020Rigmesh\u0020node\u0027s\u0020loopback\u0020IPC\u0020endpoint\u0020\u0028\u0060rigmesh.ipc.v1\u0060\u0029.",
+            "url": "classes/Discord-Voice-Rigmesh-IpcDiscovery.html"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\IpcDiscovery\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-IpcDiscovery.html#method___construct"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\IpcDiscovery\u003A\u003AdefaultStateDir\u0028\u0029",
+            "name": "defaultStateDir",
+            "summary": "Resolves\u0020the\u0020default\u0020Rigmesh\u0020state\u0020directory\u0020using\u0020the\u0020same\u0020precedence\u0020as\n\u0060Valgorithms\\Rigmesh\\PersistentNodeState\u003A\u003AdefaultStateDir\u0028\u0029\u0060.",
+            "url": "classes/Discord-Voice-Rigmesh-IpcDiscovery.html#method_defaultStateDir"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\IpcDiscovery\u003A\u003AgetStateDir\u0028\u0029",
+            "name": "getStateDir",
+            "summary": "Returns\u0020the\u0020configured\u0020state\u0020directory\u0020or\u0020the\u0020platform\u0020default.",
+            "url": "classes/Discord-Voice-Rigmesh-IpcDiscovery.html#method_getStateDir"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\IpcDiscovery\u003A\u003Adiscover\u0028\u0029",
+            "name": "discover",
+            "summary": "Reads\u0020and\u0020validates\u0020\u0060ipc.json\u0060\u0020and\u0020its\u0020referenced\u0020token\u0020file.",
+            "url": "classes/Discord-Voice-Rigmesh-IpcDiscovery.html#method_discover"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\IpcDiscovery\u003A\u003AnormalizeLoopbackHost\u0028\u0029",
+            "name": "normalizeLoopbackHost",
+            "summary": "Normalizes\u0020loopback\u002Donly\u0020hosts,\u0020rejecting\u0020any\u0020non\u002Dloopback\u0020address\u0020or\u0020hostname.",
+            "url": "classes/Discord-Voice-Rigmesh-IpcDiscovery.html#method_normalizeLoopbackHost"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\IpcDiscovery\u003A\u003AisSafeBasename\u0028\u0029",
+            "name": "isSafeBasename",
+            "summary": "Ensures\u0020\u0060\u0024filename\u0060\u0020is\u0020a\u0020plain\u0020single\u002Dsegment\u0020basename\u0020without\u0020traversal\u0020or\u0020separators.",
+            "url": "classes/Discord-Voice-Rigmesh-IpcDiscovery.html#method_isSafeBasename"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\IpcDiscovery\u003A\u003ASCHEMA",
+            "name": "SCHEMA",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-IpcDiscovery.html#constant_SCHEMA"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\IpcDiscovery\u003A\u003AINFO_FILE",
+            "name": "INFO_FILE",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-IpcDiscovery.html#constant_INFO_FILE"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\IpcDiscovery\u003A\u003ATOKEN_FILE",
+            "name": "TOKEN_FILE",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-IpcDiscovery.html#constant_TOKEN_FILE"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\IpcDiscovery\u003A\u003AMIN_TOKEN_LENGTH",
+            "name": "MIN_TOKEN_LENGTH",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-IpcDiscovery.html#constant_MIN_TOKEN_LENGTH"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\IpcDiscovery\u003A\u003A\u0024stateDir",
+            "name": "stateDir",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-IpcDiscovery.html#property_stateDir"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge",
+            "name": "RigmeshAudioBridge",
+            "summary": "Bidirectional\u0020PCM\u0020audio\u0020bridge\u0020between\u0020a\u0020DiscordPHP\u002DVoice\u0020\u007B\u0040see\u0020VoiceClient\u007D\nand\u0020a\u0020Rigmesh\u0020audio\u0020device\u0020or\u0020mixer\u0020bus\u0020\u002848\u0020kHz,\u0020stereo,\u0020signed\u002016\u002Dbit\u0020LE\u0029.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method___construct"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003AcreateOutboundPcmStream\u0028\u0029",
+            "name": "createOutboundPcmStream",
+            "summary": "Creates\u0020a\u0020readable\u002020\u0020ms\u0020s16le\u0020stereo\u0020PCM\u0020stream\u0020fed\u0020from\u0020a\u0020Rigmesh\u0020audio\u0020device.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_createOutboundPcmStream"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003AstreamDeviceToVoice\u0028\u0029",
+            "name": "streamDeviceToVoice",
+            "summary": "Streams\u0020audio\u0020from\u0020a\u0020Rigmesh\u0020device\u0020or\u0020bus\u0020into\u0020a\u0020DiscordPHP\u002DVoice\u0020\u007B\u0040see\u0020VoiceClient\u007D.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_streamDeviceToVoice"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003AattachInbound\u0028\u0029",
+            "name": "attachInbound",
+            "summary": "Attaches\u0020inbound\u0020Discord\u0020voice\u0020forwarding\u0020to\u0020a\u0020fixed\u0020Rigmesh\u0020device\u0020ID\u0020or\u0020a\nper\u002Duser\u0020router\u0020callback\u0020\u0060fn\u0020\u0028string\u0020\u0024userId,\u0020int\u0020\u0024ssrc\u0029\u003A\u0020\u003Fstring\u0060.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_attachInbound"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003AhandleInboundPcm\u0028\u0029",
+            "name": "handleInboundPcm",
+            "summary": "Forwards\u0020a\u0020decoded\u0020inbound\u0020Discord\u0020PCM\u0020frame\u0020to\u0020the\u0020configured\u0020Rigmesh\u0020device.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_handleInboundPcm"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003AdetachInbound\u0028\u0029",
+            "name": "detachInbound",
+            "summary": "Detaches\u0020inbound\u0020Discord\u0020PCM\u0020forwarding\u0020without\u0020closing\u0020existing\u0020outbound\u0020streams.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_detachInbound"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003Astop\u0028\u0029",
+            "name": "stop",
+            "summary": "Detaches\u0020inbound\u0020forwarding\u0020and\u0020stops\u0020all\u0020active\u0020outbound\u0020timers\u0020and\u0020streams.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_stop"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003AgetStats\u0028\u0029",
+            "name": "getStats",
+            "summary": "Returns\u0020bounded\u0020operational\u0020counters\u0020only\u0020\u2014\u0020never\u0020audio\u0020bytes,\u0020user\u0020IDs,\u0020or\u0020tokens.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_getStats"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003AconfigureOptionalMixMinus\u0028\u0029",
+            "name": "configureOptionalMixMinus",
+            "summary": "Applies\u0020optional\u0020mix\u002Dminus\u0020exclusion\u0020on\u0020either\u0020the\u0020local\u0020mixer\u0020adapter\u0020or\u0020IPC\u0020client.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#method_configureOptionalMixMinus"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003ASAMPLE_RATE_HZ",
+            "name": "SAMPLE_RATE_HZ",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_SAMPLE_RATE_HZ"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003ACHANNELS",
+            "name": "CHANNELS",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_CHANNELS"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003AFRAME_SAMPLES",
+            "name": "FRAME_SAMPLES",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_FRAME_SAMPLES"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003AFRAME_BYTES",
+            "name": "FRAME_BYTES",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_FRAME_BYTES"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003AFRAME_INTERVAL_SECONDS",
+            "name": "FRAME_INTERVAL_SECONDS",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_FRAME_INTERVAL_SECONDS"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003AMAX_PENDING_WRITES",
+            "name": "MAX_PENDING_WRITES",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_MAX_PENDING_WRITES"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003AMAX_CONSECUTIVE_ERRORS",
+            "name": "MAX_CONSECUTIVE_ERRORS",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#constant_MAX_CONSECUTIVE_ERRORS"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024ipcClient",
+            "name": "ipcClient",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_ipcClient"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024localMixer",
+            "name": "localMixer",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_localMixer"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024loop",
+            "name": "loop",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_loop"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024logger",
+            "name": "logger",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_logger"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024inboundAttached",
+            "name": "inboundAttached",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundAttached"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024inboundRouter",
+            "name": "inboundRouter",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundRouter"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024inboundSampleRateHz",
+            "name": "inboundSampleRateHz",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundSampleRateHz"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024inboundChannels",
+            "name": "inboundChannels",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_inboundChannels"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024pendingWrites",
+            "name": "pendingWrites",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_pendingWrites"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024outboundTimers",
+            "name": "outboundTimers",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_outboundTimers"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024outboundStreams",
+            "name": "outboundStreams",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_outboundStreams"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024framesRead",
+            "name": "framesRead",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_framesRead"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024framesWritten",
+            "name": "framesWritten",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_framesWritten"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024framesDropped",
+            "name": "framesDropped",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_framesDropped"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024readErrors",
+            "name": "readErrors",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_readErrors"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024writeErrors",
+            "name": "writeErrors",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_writeErrors"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshAudioBridge\u003A\u003A\u0024silencePads",
+            "name": "silencePads",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshAudioBridge.html#property_silencePads"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient",
+            "name": "RigmeshIpcClient",
+            "summary": "Non\u002Dblocking\u0020loopback\u0020RM01\u0020IPC\u0020client\u0020for\u0020a\u0020local\u0020Rigmesh\u0020node\u0020\u0028\u0060rigmesh.ipc.v1\u0060\u0029.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method___construct"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AisAvailable\u0028\u0029",
+            "name": "isAvailable",
+            "summary": "Returns\u0020whether\u0020a\u0020valid\u0020local\u0020Rigmesh\u0020IPC\u0020endpoint\u0020is\u0020currently\u0020discoverable.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_isAvailable"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AgetEndpointInfo\u0028\u0029",
+            "name": "getEndpointInfo",
+            "summary": "Returns\u0020redacted\u0020endpoint\u0020metadata\u0020without\u0020exposing\u0020the\u0020IPC\u0020authentication\u0020token.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_getEndpointInfo"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003Arequest\u0028\u0029",
+            "name": "request",
+            "summary": "Sends\u0020a\u0020single\u0020authenticated\u0020RM01\u0020IPC\u0020request\u0020over\u0020loopback\u0020TCP.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_request"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003Astatus\u0028\u0029",
+            "name": "status",
+            "summary": "Queries\u0020node\u0020status.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_status"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AaudioDevices\u0028\u0029",
+            "name": "audioDevices",
+            "summary": "Lists\u0020audio\u0020devices\u0020exposed\u0020by\u0020the\u0020local\u0020Rigmesh\u0020node.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_audioDevices"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AaudioState\u0028\u0029",
+            "name": "audioState",
+            "summary": "Reads\u0020the\u0020current\u0020Rigmesh\u0020audio\u0020mixer\u0020state.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_audioState"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AaudioRead\u0028\u0029",
+            "name": "audioRead",
+            "summary": "Reads\u0020raw\u0020signed\u002016\u002Dbit\u0020little\u002Dendian\u0020PCM\u0020frames\u0020from\u0020a\u0020Rigmesh\u0020audio\u0020device.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_audioRead"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AaudioWrite\u0028\u0029",
+            "name": "audioWrite",
+            "summary": "Writes\u0020raw\u0020signed\u002016\u002Dbit\u0020little\u002Dendian\u0020PCM\u0020frames\u0020to\u0020a\u0020Rigmesh\u0020audio\u0020device.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_audioWrite"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AaudioStripSet\u0028\u0029",
+            "name": "audioStripSet",
+            "summary": "Updates\u0020a\u0020Rigmesh\u0020mixer\u0020input\u0020strip\u0020\u0028gain,\u0020pan,\u0020mute,\u0020solo,\u0020DSP,\u0020etc.\u0029.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_audioStripSet"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AaudioBusSet\u0028\u0029",
+            "name": "audioBusSet",
+            "summary": "Updates\u0020a\u0020Rigmesh\u0020mixer\u0020output\u0020bus.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_audioBusSet"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AaudioRouteSet\u0028\u0029",
+            "name": "audioRouteSet",
+            "summary": "Updates\u0020a\u0020routing\u0020matrix\u0020crosspoint\u0020between\u0020a\u0020strip\u0020and\u0020a\u0020bus.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_audioRouteSet"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AaudioMixMinus\u0028\u0029",
+            "name": "audioMixMinus",
+            "summary": "Configures\u0020mix\u002Dminus\u0020exclusion\u0020on\u0020a\u0020bus\u0020\u0028prevents\u0020hearing\u0020a\u0020caller\u0027s\u0020own\u0020voice\u0020back\u0029.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_audioMixMinus"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AaudioSceneLoad\u0028\u0029",
+            "name": "audioSceneLoad",
+            "summary": "Loads\u0020a\u0020named\u0020audio\u0020mixer\u0020scene.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_audioSceneLoad"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AaudioPanicMute\u0028\u0029",
+            "name": "audioPanicMute",
+            "summary": "Triggers\u0020master\u0020panic\u0020mute\u0020and\u0020emergency\u0020stop\u0020on\u0020the\u0020local\u0020Rigmesh\u0020audio\u0020server.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_audioPanicMute"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AaudioRecordStart\u0028\u0029",
+            "name": "audioRecordStart",
+            "summary": "Starts\u0020a\u0020server\u002Dside\u0020multi\u002Dtrack\u0020WAV\u0020recording\u0020session\u0020on\u0020the\u0020Rigmesh\u0020node.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_audioRecordStart"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AaudioRecordStop\u0028\u0029",
+            "name": "audioRecordStop",
+            "summary": "Stops\u0020the\u0020active\u0020server\u002Dside\u0020recording\u0020session\u0020on\u0020the\u0020Rigmesh\u0020node.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_audioRecordStop"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003Adelegate\u0028\u0029",
+            "name": "delegate",
+            "summary": "Dispatches\u0020a\u0020capability\u002Ddelegated\u0020workload\u0020through\u0020the\u0020local\u0020Rigmesh\u0020node.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_delegate"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003ArequestHeader\u0028\u0029",
+            "name": "requestHeader",
+            "summary": "Helper\u0020returning\u0020only\u0020the\u0020decoded\u0020RM01\u0020response\u0020header\u0020array.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#method_requestHeader"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003AOP_PATTERN",
+            "name": "OP_PATTERN",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#constant_OP_PATTERN"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003ADEFAULT_TIMEOUT_SECONDS",
+            "name": "DEFAULT_TIMEOUT_SECONDS",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#constant_DEFAULT_TIMEOUT_SECONDS"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003A\u0024discovery",
+            "name": "discovery",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#property_discovery"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003A\u0024loop",
+            "name": "loop",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#property_loop"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003A\u0024connector",
+            "name": "connector",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#property_connector"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003A\u0024codec",
+            "name": "codec",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#property_codec"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshIpcClient\u003A\u003A\u0024defaultTimeoutSeconds",
+            "name": "defaultTimeoutSeconds",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshIpcClient.html#property_defaultTimeoutSeconds"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter",
+            "name": "RigmeshLocalMixerAdapter",
+            "summary": "Optional\u0020zero\u002DIPC\u0020adapter\u0020wrapping\u0020\u0060Valgorithms\\Rigmesh\\Audio\\Dsp\\AudioMixerEngine\u0060\nwhen\u0020\u0060valgorithms\/rigmesh\u002Daudio\u0060\u0020is\u0020installed\u0020\u0028PHP\u00208.6\u002B\u0029.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method___construct"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003AisPackageAvailable\u0028\u0029",
+            "name": "isPackageAvailable",
+            "summary": "Returns\u0020whether\u0020\u0060valgorithms\/rigmesh\u002Daudio\u0060\u0020is\u0020installed\u0020and\u0020autoloadable.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method_isPackageAvailable"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003AcreateDefaultStudio\u0028\u0029",
+            "name": "createDefaultStudio",
+            "summary": "Instantiates\u0020the\u0020default\u0020RODE\u0020Unify\u0020\/\u0020VoiceMeeter\u002Dstyle\u0020studio\u0020mixer\u0020without\u0020IPC.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method_createDefaultStudio"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003ApcmS16leToFloats\u0028\u0029",
+            "name": "pcmS16leToFloats",
+            "summary": "Converts\u0020raw\u0020signed\u002016\u002Dbit\u0020little\u002Dendian\u0020PCM\u0020bytes\u0020into\u0020normalized\u0020floats\u0020in\u0020\u0060\u005B\u002D1.0,\u00201.0\u005D\u0060.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method_pcmS16leToFloats"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003AfloatsToPcmS16le\u0028\u0029",
+            "name": "floatsToPcmS16le",
+            "summary": "Converts\u0020normalized\u0020float\u0020samples\u0020in\u0020\u0060\u005B\u002D1.0,\u00201.0\u005D\u0060\u0020into\u0020signed\u002016\u002Dbit\u0020little\u002Dendian\u0020PCM\u0020bytes.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method_floatsToPcmS16le"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003AmixPcmBlock\u0028\u0029",
+            "name": "mixPcmBlock",
+            "summary": "Mixes\u0020interleaved\u0020stereo\u0020s16le\u0020PCM\u0020inputs\u0020across\u0020all\u0020strips\u0020and\u0020returns\u0020bus\u0020s16le\u0020buffers.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method_mixPcmBlock"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003AsetStrip\u0028\u0029",
+            "name": "setStrip",
+            "summary": "Updates\u0020a\u0020mixer\u0020input\u0020strip.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method_setStrip"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003AsetBus\u0028\u0029",
+            "name": "setBus",
+            "summary": "Updates\u0020a\u0020mixer\u0020output\u0020bus.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method_setBus"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003AsetRoute\u0028\u0029",
+            "name": "setRoute",
+            "summary": "Updates\u0020a\u0020strip\u002Dto\u002Dbus\u0020routing\u0020crosspoint.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method_setRoute"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003AapplyMixMinus\u0028\u0029",
+            "name": "applyMixMinus",
+            "summary": "Applies\u0020mix\u002Dminus\u0020exclusion\u0020on\u0020a\u0020bus.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method_applyMixMinus"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003ApanicMute\u0028\u0029",
+            "name": "panicMute",
+            "summary": "Mutes\u0020all\u0020outputs\u0020immediately.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method_panicMute"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003AgetMeters\u0028\u0029",
+            "name": "getMeters",
+            "summary": "Returns\u0020current\u0020strip\/bus\u0020peak\u0020and\u0020RMS\u0020meter\u0020readings.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method_getMeters"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003AgetMixer\u0028\u0029",
+            "name": "getMixer",
+            "summary": "Returns\u0020the\u0020underlying\u0020mixer\u0020instance.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#method_getMixer"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003AMIXER_CLASS",
+            "name": "MIXER_CLASS",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#constant_MIXER_CLASS"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003APACKAGE_NAME",
+            "name": "PACKAGE_NAME",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#constant_PACKAGE_NAME"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshLocalMixerAdapter\u003A\u003A\u0024mixer",
+            "name": "mixer",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshLocalMixerAdapter.html#property_mixer"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload",
+            "name": "RigmeshVoiceOffload",
+            "summary": "Opt\u002Din\u0020fail\u002Dsoft\u0020TTS\u0020and\u0020audio\u0020transcode\u0020offload\u0020bridge\u0020for\u0020DiscordPHP\u002DVoice.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method___construct"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AsynthesizeTts\u0028\u0029",
+            "name": "synthesizeTts",
+            "summary": "Offloads\u0020TTS\u0020synthesis\u0020with\u0020strict\u0020text\u0020caps\u0020and\u0020\u003C\u003D\u00201.5\u0020s\u0020first\u002Dchunk\u0020timeout.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_synthesizeTts"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003Atranscode\u0028\u0029",
+            "name": "transcode",
+            "summary": "Offloads\u0020audio\u0020transcoding\u0020with\u0020strict\u0020size\u0020caps,\u0020format\u0020allowlist,\u0020and\u0020\u003C\u003D\u00201.5\u0020s\u0020timeout.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_transcode"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AplayTts\u0028\u0029",
+            "name": "playTts",
+            "summary": "Synthesizes\u0020TTS\u0020over\u0020Rigmesh\u0020and\u0020plays\u0020it\u0020directly\u0020on\u0020a\u0020\u007B\u0040see\u0020VoiceClient\u007D.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_playTts"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AplayFileWithOffload\u0028\u0029",
+            "name": "playFileWithOffload",
+            "summary": "Attempts\u0020Rigmesh\u0020offload\u0020transcoding\u0020to\u0020Ogg\/Opus\u0020for\u0020small\u0020local\u0020files\u0020\u0028\u003C\u003D\u00204\u0020MiB\u0029,\nseamlessly\u0020falling\u0020back\u0020to\u0020\u0060\u0024vc\u002D\u003EplayFile\u0028\u0024file\u0029\u0060\u0020for\u0020URLs,\u0020oversized\u0020files,\u0020or\nany\u0020offload\u0020failure\/timeout.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_playFileWithOffload"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AplayBytesOnVoiceClient\u0028\u0029",
+            "name": "playBytesOnVoiceClient",
+            "summary": "Streams\u0020synthesized\u0020or\u0020transcoded\u0020bytes\u0020into\u0020the\u0020appropriate\u0020\u0060VoiceClient\u0060\u0020play\u0020method.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_playBytesOnVoiceClient"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AdispatchOffload\u0028\u0029",
+            "name": "dispatchOffload",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_dispatchOffload"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AawaitNormalized\u0028\u0029",
+            "name": "awaitNormalized",
+            "summary": "Wraps\u0020a\u0020sync\u0020or\u0020async\u0020backend\u0020response\u0020with\u0020a\u0020hard\u0020\u003C\u003D\u00201.5\u0020s\u0020first\u002Dchunk\u0020timeout.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_awaitNormalized"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AencodeIpcPayload\u0028\u0029",
+            "name": "encodeIpcPayload",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_encodeIpcPayload"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AnormalizeResponse\u0028\u0029",
+            "name": "normalizeResponse",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_normalizeResponse"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AfallbackResult\u0028\u0029",
+            "name": "fallbackResult",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_fallbackResult"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AlogFallback\u0028\u0029",
+            "name": "logFallback",
+            "summary": "Logs\u0020strictly\u0020bounded\u0020operational\u0020metadata\u0020\u2014\u0020never\u0020speech\u0020text,\u0020audio\u0020bytes,\u0020or\u0020tokens.",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_logFallback"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AresolveTimeout\u0028\u0029",
+            "name": "resolveTimeout",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_resolveTimeout"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AclampTimeout\u0028\u0029",
+            "name": "clampTimeout",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_clampTimeout"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AvalidateTtsText\u0028\u0029",
+            "name": "validateTtsText",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_validateTtsText"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AvalidateFormat\u0028\u0029",
+            "name": "validateFormat",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_validateFormat"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AvalidateOptionalFormat\u0028\u0029",
+            "name": "validateOptionalFormat",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_validateOptionalFormat"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AfilterTtsOptions\u0028\u0029",
+            "name": "filterTtsOptions",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_filterTtsOptions"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AfilterTranscodeOptions\u0028\u0029",
+            "name": "filterTranscodeOptions",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_filterTranscodeOptions"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AclassifyThrowable\u0028\u0029",
+            "name": "classifyThrowable",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_classifyThrowable"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AnormalizeReason\u0028\u0029",
+            "name": "normalizeReason",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#method_normalizeReason"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AOP_TTS_SYNTHESIZE",
+            "name": "OP_TTS_SYNTHESIZE",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#constant_OP_TTS_SYNTHESIZE"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AOP_TRANSCODE",
+            "name": "OP_TRANSCODE",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#constant_OP_TRANSCODE"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AMAX_TTS_TEXT_LENGTH",
+            "name": "MAX_TTS_TEXT_LENGTH",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#constant_MAX_TTS_TEXT_LENGTH"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AMAX_TTS_TEXT_BYTES",
+            "name": "MAX_TTS_TEXT_BYTES",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#constant_MAX_TTS_TEXT_BYTES"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AMAX_AUDIO_INPUT_BYTES",
+            "name": "MAX_AUDIO_INPUT_BYTES",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#constant_MAX_AUDIO_INPUT_BYTES"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AMAX_AUDIO_OUTPUT_BYTES",
+            "name": "MAX_AUDIO_OUTPUT_BYTES",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#constant_MAX_AUDIO_OUTPUT_BYTES"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AMAX_FIRST_CHUNK_TIMEOUT_SECONDS",
+            "name": "MAX_FIRST_CHUNK_TIMEOUT_SECONDS",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#constant_MAX_FIRST_CHUNK_TIMEOUT_SECONDS"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003ADEFAULT_TIMEOUT_SECONDS",
+            "name": "DEFAULT_TIMEOUT_SECONDS",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#constant_DEFAULT_TIMEOUT_SECONDS"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AALLOWED_FORMATS",
+            "name": "ALLOWED_FORMATS",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#constant_ALLOWED_FORMATS"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003AVOICE_PATTERN",
+            "name": "VOICE_PATTERN",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#constant_VOICE_PATTERN"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003A\u0024bridge",
+            "name": "bridge",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#property_bridge"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003A\u0024ipcClient",
+            "name": "ipcClient",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#property_ipcClient"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003A\u0024transport",
+            "name": "transport",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#property_transport"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003A\u0024loop",
+            "name": "loop",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#property_loop"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003A\u0024logger",
+            "name": "logger",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#property_logger"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\RigmeshVoiceOffload\u003A\u003A\u0024defaultTimeoutSeconds",
+            "name": "defaultTimeoutSeconds",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-RigmeshVoiceOffload.html#property_defaultTimeoutSeconds"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\Rm01Codec",
+            "name": "Rm01Codec",
+            "summary": "Pure\u002DPHP,\u0020PHP\u00208.3\u002B\u002Dcompatible\u0020codec\u0020for\u0020Rigmesh\u0020RM01\u0020binary\u0020framing.",
+            "url": "classes/Discord-Voice-Rigmesh-Rm01Codec.html"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\Rm01Codec\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-Rm01Codec.html#method___construct"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\Rm01Codec\u003A\u003Aencode\u0028\u0029",
+            "name": "encode",
+            "summary": "Encodes\u0020an\u0020RM01\u0020frame\u0020from\u0020a\u0020JSON\u002Dserializable\u0020header\u0020array\u0020and\u0020raw\u0020binary\u0020payload.",
+            "url": "classes/Discord-Voice-Rigmesh-Rm01Codec.html#method_encode"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\Rm01Codec\u003A\u003Adrain\u0028\u0029",
+            "name": "drain",
+            "summary": "Extracts\u0020all\u0020complete\u0020frames\u0020from\u0020a\u0020streaming\u0020byte\u0020buffer,\u0020mutating\u0020\u0060\u0024buffer\u0060\nto\u0020keep\u0020any\u0020trailing\u0020partial\u0020bytes.",
+            "url": "classes/Discord-Voice-Rigmesh-Rm01Codec.html#method_drain"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\Rm01Codec\u003A\u003AdecodeSingle\u0028\u0029",
+            "name": "decodeSingle",
+            "summary": "Decodes\u0020a\u0020byte\u0020string\u0020containing\u0020exactly\u0020one\u0020complete\u0020RM01\u0020frame.",
+            "url": "classes/Discord-Voice-Rigmesh-Rm01Codec.html#method_decodeSingle"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\Rm01Codec\u003A\u003AMAGIC",
+            "name": "MAGIC",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-Rm01Codec.html#constant_MAGIC"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\Rm01Codec\u003A\u003APREFIX_BYTES",
+            "name": "PREFIX_BYTES",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-Rm01Codec.html#constant_PREFIX_BYTES"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\Rm01Codec\u003A\u003ADEFAULT_MAX_HEADER_BYTES",
+            "name": "DEFAULT_MAX_HEADER_BYTES",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-Rm01Codec.html#constant_DEFAULT_MAX_HEADER_BYTES"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\Rm01Codec\u003A\u003ADEFAULT_MAX_PAYLOAD_BYTES",
+            "name": "DEFAULT_MAX_PAYLOAD_BYTES",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-Rm01Codec.html#constant_DEFAULT_MAX_PAYLOAD_BYTES"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\Rm01Codec\u003A\u003A\u0024maxHeaderBytes",
+            "name": "maxHeaderBytes",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-Rm01Codec.html#property_maxHeaderBytes"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh\\Rm01Codec\u003A\u003A\u0024maxPayloadBytes",
+            "name": "maxPayloadBytes",
+            "summary": "",
+            "url": "classes/Discord-Voice-Rigmesh-Rm01Codec.html#property_maxPayloadBytes"
         },                {
             "fqsen": "\\Discord\\Voice\\Rtp\\EncryptionMode",
             "name": "EncryptionMode",
@@ -3153,7 +4013,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Voice\\VoiceClient\u003A\u003AhandleVoiceServerChange\u0028\u0029",
             "name": "handleVoiceServerChange",
-            "summary": "Handles\u0020a\u0020voice\u0020server\u0020change.",
+            "summary": "Handles\u0020a\u0020voice\u0020server\u0020change\u003A\u0020leaves\u0020the\u0020old\u0020voice\u0020server\u0020and\u0020identifies\u0020with\u0020the\u0020new\u0020one.",
             "url": "classes/Discord-Voice-VoiceClient.html#method_handleVoiceServerChange"
         },                {
             "fqsen": "\\Discord\\Voice\\VoiceClient\u003A\u003AencryptDaveFrame\u0028\u0029",
@@ -3445,6 +4305,36 @@ Search.appendIndex(
             "name": "mediaCrypto",
             "summary": "DAVE\u0020media\u002Dlayer\u0020crypto\u0020service\u0020\u0028lazy\u002Dinitialized\u0020on\u0020first\u0020use\u0029.",
             "url": "classes/Discord-Voice-VoiceClient.html#property_mediaCrypto"
+        },                {
+            "fqsen": "\\Discord\\Voice\\VoiceClient\u003A\u003A\u0024mediaCryptoState",
+            "name": "mediaCryptoState",
+            "summary": "The\u0020DAVE\u0020state\u0020\u007B\u0040see\u0020\u0024mediaCrypto\u007D\u0020was\u0020made\u0020for.",
+            "url": "classes/Discord-Voice-VoiceClient.html#property_mediaCryptoState"
+        },                {
+            "fqsen": "\\Discord\\Voice\\VoiceClient\u003A\u003A\u0024playbackProcess",
+            "name": "playbackProcess",
+            "summary": "The\u0020ffmpeg\u0020process\u0020this\u0020client\u0020started\u0020for\u0020the\u0020current\u0020track.",
+            "url": "classes/Discord-Voice-VoiceClient.html#property_playbackProcess"
+        },                {
+            "fqsen": "\\Discord\\Voice\\VoiceClient\u003A\u003A\u0024playback",
+            "name": "playback",
+            "summary": "Settles\u0020the\u0020promise\u0020that\u0020the\u0020current\u0020track\u0027s\u0020play\u0020method\u0020returned.",
+            "url": "classes/Discord-Voice-VoiceClient.html#property_playback"
+        },                {
+            "fqsen": "\\Discord\\Voice\\VoiceClient\u003A\u003A\u0024bootListeners",
+            "name": "bootListeners",
+            "summary": "The\u0020listeners\u0020\u007B\u0040see\u0020boot\u0028\u0029\u007D\u0020registered\u0020last,\u0020by\u0020event.",
+            "url": "classes/Discord-Voice-VoiceClient.html#property_bootListeners"
+        },                {
+            "fqsen": "\\Discord\\Voice\\VoiceClient\u003A\u003A\u0024bootedWith",
+            "name": "bootedWith",
+            "summary": "The\u0020token\u0020and\u0020endpoint\u0020\u007B\u0040see\u0020setData\u0028\u0029\u007D\u0020last\u0020booted\u0020with.",
+            "url": "classes/Discord-Voice-VoiceClient.html#property_bootedWith"
+        },                {
+            "fqsen": "\\Discord\\Voice\\VoiceClient\u003A\u003A\u0024pausedAt",
+            "name": "pausedAt",
+            "summary": "When\u0020the\u0020current\u0020track\u0020was\u0020paused.",
+            "url": "classes/Discord-Voice-VoiceClient.html#property_pausedAt"
         },                {
             "fqsen": "\\Discord\\Voice\\VoiceClient\u003A\u003A\u0024discord",
             "name": "discord",
@@ -4020,6 +4910,11 @@ Search.appendIndex(
             "name": "Recording",
             "summary": "",
             "url": "namespaces/discord-voice-recording.html"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Rigmesh",
+            "name": "Rigmesh",
+            "summary": "",
+            "url": "namespaces/discord-voice-rigmesh.html"
         },                {
             "fqsen": "\\Discord\\Voice\\Rtp",
             "name": "Rtp",
