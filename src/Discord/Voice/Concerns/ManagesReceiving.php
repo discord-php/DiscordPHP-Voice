@@ -273,7 +273,11 @@ trait ManagesReceiving
             if (! isset($this->receiveStreams[$ss->ssrc])) {
                 $this->receiveStreams[$ss->ssrc] = new ReceiveStream(keepData: false);
 
-                $this->receiveStreams[$ss->ssrc]->on('pcm', fn ($d) => $this->emit('channel-pcm', [$d, $this]));
+                $ssrc = (int) $ss->ssrc;
+                $this->receiveStreams[$ss->ssrc]->on('pcm', function (string $d) use ($ssrc): void {
+                    $this->emit('channel-pcm', [$d, $this]);
+                    $this->forwardInboundPcmToRigmesh($d, $this->ssrcToUserId[$ssrc] ?? (string) $ssrc, $ssrc);
+                });
 
                 $this->receiveStreams[$ss->ssrc]->on('opus', fn ($d) => $this->emit('channel-opus', [$d, $this]));
 

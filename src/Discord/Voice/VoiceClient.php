@@ -18,6 +18,7 @@ namespace Discord\Voice;
 use Discord\Discord;
 use Discord\Voice\Dave\MediaCryptoService;
 use Discord\Voice\Dave\State as DaveState;
+use Discord\Voice\Concerns\IntegratesRigmesh;
 use Discord\Voice\Concerns\InteractsWithDiscord;
 use Discord\Voice\Concerns\ManagesPlayback;
 use Discord\Voice\Concerns\ManagesReceiving;
@@ -55,6 +56,7 @@ use React\Promise\Deferred;
 class VoiceClient
 {
     use EventEmitterTrait;
+    use IntegratesRigmesh;
     use InteractsWithDiscord;
     use ManagesPlayback;
     use ManagesReceiving;
@@ -681,6 +683,8 @@ class VoiceClient
         if ($settleTrack !== null) {
             $settleTrack();
         }
+
+        $this->detachRigmeshBridge();
 
         $this->emit('close');
     }

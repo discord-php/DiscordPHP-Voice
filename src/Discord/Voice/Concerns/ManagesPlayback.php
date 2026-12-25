@@ -108,9 +108,9 @@ trait ManagesPlayback
     /**
      * Plays a raw PCM16 stream.
      *
-     * @param resource|Stream $stream    The stream to be encoded and sent.
-     * @param int             $channels  How many audio channels the PCM16 was encoded with.
-     * @param int             $audioRate Audio sampling rate the PCM16 was encoded with.
+     * @param resource|Stream|ReadableStreamInterface $stream    The stream to be encoded and sent.
+     * @param int                                     $channels  How many audio channels the PCM16 was encoded with.
+     * @param int                                     $audioRate Audio sampling rate the PCM16 was encoded with.
      *
      * @throws \RuntimeException
      * @throws \InvalidArgumentException Thrown when the stream passed to playRawStream is not a valid resource.
@@ -123,7 +123,7 @@ trait ManagesPlayback
             return $rejected;
         }
 
-        if (! is_resource($stream) && ! $stream instanceof Stream) {
+        if (! is_resource($stream) && ! $stream instanceof Stream && ! $stream instanceof ReadableStreamInterface) {
             return reject(new \InvalidArgumentException('The stream passed to playRawStream was not an instance of resource or ReactPHP Stream.'));
         }
 
