@@ -169,4 +169,8 @@ Attach `$vc->on('error', ...)` in every bot so failures are logged.
 - Blocking the loop (`sleep`, synchronous HTTP, `file_get_contents` on a URL) inside handlers: audio is sent one frame per 20 ms from the same loop and will stutter.
 - Logging raw DAVE/MLS payloads, RTP payloads, secret keys or the bot token when reporting problems.
 
+## Optional Rigmesh integration
+
+`VoiceClient` also exposes opt-in helpers from `Concerns\IntegratesRigmesh` (zero required dependencies, PHP 8.3+ over loopback `rigmesh.ipc.v1`): `playRigmeshDevice()`, `bridgeToRigmesh()`, `playRigmeshTts()`, and `playFileWithRigmeshOffload()`, plus `RigmeshLocalMixerAdapter` when `valgorithms/rigmesh-audio` is installed on PHP 8.6+. See `docs/RIGMESH.md`. Never log IPC tokens, speech text, or raw PCM frames.
+
 When behaviour looks wrong, check `docs/TROUBLESHOOTING.md`, then `docs/AUDIO_PIPELINE.md` (playback state machine) and `docs/DAVE.md`. For protocol details use the `discord-voice-spec` skill.

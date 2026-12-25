@@ -38,7 +38,10 @@
         ]
     },
     "suggest": {
-        "ext-ffi": "Required for voice support."
+        "ext-ffi": "Required for voice support.",
+        "valgorithms/rigmesh-audio": "Optional (PHP 8.6+): in-process multi-bus software audio mixer, DSP chain, and WAV recorder via RigmeshLocalMixerAdapter.",
+        "valgorithms/rigmesh-discord": "Optional (PHP 8.6+): Rigmesh voice offload bridge (MeshVoiceOffloadBridge) and Discord control-plane integration.",
+        "valgorithms/rigmesh-protocol": "Optional (PHP 8.6+): Rigmesh RM01 protocol framing and DTOs."
     },
     "scripts": {
         "phpstan": ["./vendor/bin/phpstan analyse --no-progress"],

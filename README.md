@@ -20,6 +20,7 @@ Before you start using this Library, you **need** to know how PHP works, you nee
 - **[📊 Visual DAVE Protocol Guide →](docs/DAVE.md)** — Mermaid diagrams covering architecture, MLS lifecycle, media encryption pipeline, and all DAVE opcodes.
 - **[🎵 Audio Pipeline Guide →](docs/AUDIO_PIPELINE.md)** — Mermaid diagrams covering outbound/inbound audio flow, playback state machine, and format chain.
 - **[📡 Protocol Reference →](docs/PROTOCOL.md)** — Voice gateway opcodes, DAVE opcodes, and close codes reference table.
+- **[🎛️ Optional Rigmesh Integration →](docs/RIGMESH.md)** — Zero-dependency PHP 8.3+ local IPC bridging (`rigmesh.ipc.v1`), Mix-Minus routing, fail-soft TTS/transcode offload, and optional PHP 8.6+ `rigmesh-audio` / `rigmesh-discord` adapters.
 - DAVE protocol negotiation is now supported at the voice gateway layer.
 - Binary DAVE voice opcodes are parsed and routed.
 - **Required:** [`ext-ffi`](https://www.php.net/manual/en/book.ffi.php) must be enabled and `libdave` must be available — the runtime loads libdave session and media APIs and detects the maximum supported DAVE protocol version.

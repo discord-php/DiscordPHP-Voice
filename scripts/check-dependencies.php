@@ -198,11 +198,56 @@ if (extension_loaded('ffi') && class_exists(Runtime::class)) {
     }
 }
 
+// Optional Rigmesh integration (never required; never fails exit code)
+if (class_exists(\Discord\Voice\Rigmesh\IpcDiscovery::class)) {
+    $rigmeshDiscovery = new \Discord\Voice\Rigmesh\IpcDiscovery();
+    $rigmeshEndpoint = $rigmeshDiscovery->discover();
+    if ($rigmeshEndpoint !== null) {
+        report(
+            $results,
+            'ok',
+            'Rigmesh IPC (optional)',
+            "available at {$rigmeshEndpoint['host']}:{$rigmeshEndpoint['port']} (pid {$rigmeshEndpoint['pid']})"
+        );
+    } else {
+        report(
+            $results,
+            'info',
+            'Rigmesh IPC (optional)',
+            'not running (optional; install/start a Rigmesh node with rigmesh.ipc.v1 to bridge devices or offload TTS/transcoding)'
+        );
+    }
+
+    $optionalPackages = [];
+    if (class_exists('Valgorithms\\Rigmesh\\Audio\\Dsp\\AudioMixerEngine')) {
+        $optionalPackages[] = 'rigmesh-audio';
+    }
+    if (class_exists('Valgorithms\\Rigmesh\\Discord\\Voice\\MeshVoiceOffloadBridge')) {
+        $optionalPackages[] = 'rigmesh-discord';
+    }
+    if ($optionalPackages !== []) {
+        report(
+            $results,
+            'ok',
+            'Rigmesh packages (optional)',
+            'installed: '.implode(', ', $optionalPackages)
+        );
+    } else {
+        report(
+            $results,
+            'info',
+            'Rigmesh packages (optional)',
+            'not installed (optional PHP 8.6+ in-process mixer/offload packages)'
+        );
+    }
+}
+
 $failed = false;
 foreach ($results as $result) {
     $label = match ($result['status']) {
         'ok' => '[ OK ]',
         'warn' => '[WARN]',
+        'info' => '[INFO]',
         default => '[FAIL]',
     };
     echo "{$label} {$result['name']}: {$result['detail']}\n";
